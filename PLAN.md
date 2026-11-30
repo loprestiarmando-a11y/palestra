@@ -80,7 +80,7 @@ Alla fine di ogni fase: commit git e `[x]` qui sotto.
 - Revisione completa: accessibilità (contrasto, etichette), messaggi di errore, testi, prestazioni; revisione del codice.
 - **Verifica:** giro completo da profilo nuovo a diario sul telefono senza intoppi; tutti i test verdi.
 
-## Fase 16 — Pubblicazione su GitHub Pages  [ ]
+## Fase 16 — Pubblicazione su GitHub Pages  [x]
 - Crei tu il repository su GitHub (ti guido); colleghiamo la cartella e carichiamo i file (l'accesso lo fai tu nel browser).
 - Attiviamo GitHub Pages.
 - **Verifica:** apro `https://<tuonome>.github.io/<repo>/` dal telefono, compilo il profilo, ricarico: tutto funziona.

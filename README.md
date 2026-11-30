@@ -18,6 +18,8 @@ Ogni numero usato per scheda e dieta è spiegato, con la sua fonte scientifica, 
 
 Nessun server, nessun account, nessuna chiamata di rete per i dati: tutto resta nella memoria del browser (`localStorage`) del tuo dispositivo.
 
+Indirizzo: https://loprestiarmando-a11y.github.io/palestra/
+
 ## Provarla sul computer
 
 Serve Python. Nella cartella del progetto:
