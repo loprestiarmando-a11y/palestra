@@ -1,0 +1,81 @@
+# CLAUDE.md — App Palestra
+
+Regole del progetto per Claude Code. Leggile prima di ogni modifica.
+
+## Chi è l'utente
+- Non programma e sta imparando. **Spiega ogni scelta in italiano semplice**: cosa fai, perché, e come verificarlo.
+- Prima di ogni fase: di' in 2-3 righe cosa farai. Dopo: di' cosa è cambiato e come provarlo.
+- Niente gergo senza spiegazione (es. "localStorage = memoria del browser").
+
+## Cos'è l'app
+App web personale (un solo utente) per la palestra:
+1. **Questionario**: età, sesso, peso, altezza, obiettivo (ipertrofia / forza / dimagrimento / ricomposizione), livello, giorni disponibili, durata seduta, attrezzi, infortuni/dolori, preferenze alimentari e allergie.
+2. **Scheda di allenamento settimanale** generata da regole basate su evidenze.
+3. **Piano alimentare** di supporto: calorie, macronutrienti, giornate di esempio con grammature.
+4. **Diario allenamenti** con suggerimento di progressione del carico.
+5. **Timer di recupero** tra le serie.
+6. **Grafico progressi** (peso corporeo e carichi).
+7. **Backup**: esporta/importa tutti i dati in un file `.json`.
+
+## Vincoli tecnici (non negoziabili)
+- Solo **HTML, CSS, JavaScript puri**. Nessun framework, nessuna libreria esterna, nessun CDN, nessun `npm`.
+- **Nessun server, nessuna chiave API, nessuna chiamata di rete** per i dati. L'app funziona offline.
+- Dati salvati **solo in `localStorage`**, mai inviati altrove.
+- Pubblicazione su **GitHub Pages** (repository pubblico, gratuito). Quindi: percorsi **relativi** (`./css/style.css`, mai `/css/style.css`).
+- Interfaccia **in italiano**, unità metriche (kg, cm, kcal, g).
+
+## Design
+- **Mobile-first**: si progetta per uno schermo di 375 px di larghezza, poi si allarga per il computer.
+- **Tema sempre scuro** (niente modalità chiara).
+- Pulsanti e campi grandi (minimo 44×44 px), testo minimo 16 px nei campi (evita lo zoom automatico su iPhone).
+- Navigazione con barra in basso: Profilo · Scheda · Alimentazione · Diario · Progressi.
+- Colori e misure definiti come variabili CSS in `:root`, non ripetuti a mano.
+
+## Struttura dei file
+```
+index.html            pagina unica dell'app
+css/style.css         tutto lo stile
+js/app.js             avvio e navigazione tra le sezioni
+js/storage.js         lettura/scrittura localStorage + backup
+js/questionario.js    form del profilo
+js/motore-scheda.js   regole che generano la scheda (logica pura, niente DOM)
+js/nutrizione.js      calcolo calorie/macro e giornate esempio (logica pura)
+js/diario.js          diario e progressione
+js/timer.js           timer di recupero
+js/grafico.js         grafico disegnato a mano (SVG)
+js/data/esercizi.js   database esercizi
+js/data/alimenti.js   database alimenti (valori per 100 g)
+tests/test.html       pagina che esegue i test della logica
+docs/FONTI.md         ogni regola numerica con la sua fonte
+manifest.json, sw.js  installazione su telefono e funzionamento offline
+```
+- JavaScript con **moduli ES** (`import`/`export`). Per questo l'app si prova con un server locale (`python -m http.server`), non aprendo il file con doppio clic.
+- **Logica separata dall'interfaccia**: i calcoli (scheda, nutrizione, progressione) sono funzioni pure che ricevono dati e restituiscono dati, così si possono testare.
+
+## Regole scientifiche
+- Ogni numero che influenza scheda o dieta (serie, ripetizioni, recuperi, frequenza, calorie, proteine…) deve stare in `docs/FONTI.md` con la **fonte** (linea guida, position stand o meta-analisi peer-reviewed).
+- Fonti preferite: ACSM, ISSN, OMS/WHO, LARN (SINU), Linee guida CREA, meta-analisi su riviste indicizzate (es. Sports Medicine, J Strength Cond Res, BJSM).
+- Non inventare valori. Se una fonte non è certa, segnalarlo all'utente invece di indovinare.
+- Le costanti stanno in un unico punto nel codice (oggetto `REGOLE`), con il commento che rimanda a `docs/FONTI.md`.
+
+## Sicurezza e salute
+- Avviso ben visibile: l'app **non sostituisce medico, nutrizionista o personal trainer**.
+- Il questionario chiede infortuni/dolori e condizioni mediche: gli esercizi a rischio vengono **esclusi o sostituiti**.
+- Se l'utente segnala condizioni importanti (cardiopatie, dolore al petto, gravidanza, ecc.) l'app consiglia di **consultare un medico** prima di iniziare.
+- Mai scendere sotto soglie caloriche sicure; mai proporre perdite di peso più rapide di quanto indicato in `docs/FONTI.md`.
+
+## Dati (localStorage)
+- Una sola chiave: `palestra-app`, che contiene un oggetto con un campo `versione`.
+- Se cambia la struttura dei dati, si scrive una **migrazione** dalla versione vecchia: i dati dell'utente non si perdono mai.
+- Leggere sempre con `try/catch`: dati rovinati non devono bloccare l'app.
+
+## Come si lavora
+- Si segue `PLAN.md` **una fase alla volta**. Una fase è finita solo quando la sua verifica è superata.
+- Dopo ogni fase: test in `tests/test.html` verdi (se la fase ha logica) + prova nel browser in vista telefono (375 px).
+- Alla fine di ogni fase: un **commit git** con messaggio in italiano che descrive la fase.
+- Segna in `PLAN.md` le fasi completate (`[x]`).
+- Modifiche piccole e mirate: non riscrivere file interi senza motivo.
+
+## Comandi utili
+- Avviare l'app in locale: `python -m http.server 8000` nella cartella del progetto, poi aprire `http://localhost:8000`.
+- Test: aprire `http://localhost:8000/tests/test.html`.

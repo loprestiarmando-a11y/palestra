@@ -1,0 +1,16 @@
+# File di sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Impostazioni locali di Claude Code (personali, non vanno pubblicate)
+.claude/settings.local.json
+
+# Backup esportati dall'app (contengono dati personali)
+*-backup*.json
+palestra-backup*.json
