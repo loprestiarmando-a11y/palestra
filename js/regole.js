@@ -52,6 +52,9 @@ export const REGOLE = Object.freeze({
     scarico: { ogniSettimane: 5, fattoreSerie: 0.5, rirExtra: 2 },
     // Stima della durata di una seduta (FONTI.md §A10)
     durata: { secondiPerSerie: 40, minutiRiscaldamento: 8 },
+    // Muscoli senza volume minimo imposto, e durata delle serie "di tenuta" (FONTI.md §A11)
+    muscoliAccessori: ['polpacci', 'addome'],
+    isometricoSecondi: [20, 45],
   },
 
   nutrizione: {

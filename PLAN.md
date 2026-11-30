@@ -36,7 +36,7 @@ Alla fine di ogni fase: commit git e `[x]` qui sotto.
 - ~60 esercizi: nome italiano, muscoli, multiarticolare/monoarticolare, attrezzi richiesti, articolazioni sollecitate (per escluderli con gli infortuni), alternative, breve descrizione e errori comuni.
 - **Verifica:** test: ogni esercizio ha tutti i campi; per ogni gruppo muscolare esiste almeno un'alternativa a corpo libero o con manubri.
 
-## Fase 6 — Motore della scheda  [ ]
+## Fase 6 — Motore della scheda  [x]
 - Sceglie la divisione in base ai giorni (es. 2–3 gg full body, 4 gg upper/lower, 5–6 gg push/pull/legs o ibridi).
 - Sceglie esercizi compatibili con attrezzi e infortuni; serie/ripetizioni/recuperi/RIR secondo obiettivo e livello; rispetta la durata della seduta.
 - Ciclo di 4–6 settimane con settimana di scarico.

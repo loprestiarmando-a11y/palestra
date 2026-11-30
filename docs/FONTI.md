@@ -46,6 +46,8 @@ ed è spiegato qui, con la stessa **chiave**. Un test automatico controlla che o
 | A9 | `allenamento.scarico.rirExtra` | RIR +2 durante lo scarico | [R11] | ⚠️ **Evidenza debole**: gli atleti riducono lo sforzo aumentando il RIR; il +2 è una scelta dell'app. |
 | A10 | `allenamento.durata.secondiPerSerie` | 40 s per serie (esecuzione) | — | Stima pratica dell'app per far stare la seduta nel tempo scelto. |
 | A10 | `allenamento.durata.minutiRiscaldamento` | 8 minuti | — | Stima pratica dell'app. |
+| A11 | `allenamento.muscoliAccessori` | polpacci, addome | — | Scelta pratica dell'app: per questi muscoli il volume minimo non viene imposto. Ricevono 1 esercizio quando c'è tempo e sono i primi a essere tolti se la seduta è troppo lunga (l'addome lavora anche negli esercizi multiarticolari). |
+| A11 | `allenamento.isometricoSecondi` | 20–45 secondi per serie (es. plank) | — | Dato pratico per gli esercizi di tenuta, al posto delle ripetizioni. |
 
 ## Nutrizione
 
