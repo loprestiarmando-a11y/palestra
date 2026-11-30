@@ -1,0 +1,69 @@
+import { test, vero, uguale } from './mini-test.js';
+import { ESERCIZI, MUSCOLI, esercizio } from '../js/data/esercizi.js';
+import { ATTREZZI, ZONE_DOLORE } from '../js/data/opzioni.js';
+
+const idMuscoli = MUSCOLI.map((m) => m.id);
+const idAttrezzi = ATTREZZI.map((a) => a.id);
+const idZone = ZONE_DOLORE.map((z) => z.id);
+
+test('ci sono circa 60 esercizi o più', () => {
+  vero(ESERCIZI.length >= 60, `sono ${ESERCIZI.length}`);
+});
+
+test('gli id sono tutti diversi', () => {
+  uguale(new Set(ESERCIZI.map((e) => e.id)).size, ESERCIZI.length);
+});
+
+test('ogni esercizio ha tutti i campi compilati', () => {
+  for (const e of ESERCIZI) {
+    vero(e.nome && e.descrizione && e.schema, `${e.id}: testo mancante`);
+    vero(e.primari.length > 0, `${e.id}: nessun muscolo principale`);
+    vero(Array.isArray(e.secondari), `${e.id}: secondari`);
+    vero(['multi', 'mono'].includes(e.tipo), `${e.id}: tipo`);
+    vero(e.attrezzi.length > 0, `${e.id}: attrezzi`);
+    vero(Array.isArray(e.articolazioni), `${e.id}: articolazioni`);
+    vero([1, 2, 3].includes(e.difficolta), `${e.id}: difficoltà`);
+    vero(e.errori.length > 0, `${e.id}: errori comuni`);
+    vero(Array.isArray(e.alternative), `${e.id}: alternative`);
+  }
+});
+
+test('muscoli, attrezzi e articolazioni usano solo id conosciuti', () => {
+  for (const e of ESERCIZI) {
+    for (const m of [...e.primari, ...e.secondari]) vero(idMuscoli.includes(m), `${e.id}: muscolo ${m}`);
+    for (const a of e.attrezzi) vero(idAttrezzi.includes(a), `${e.id}: attrezzo ${a}`);
+    for (const z of e.articolazioni) vero(idZone.includes(z), `${e.id}: zona ${z}`);
+  }
+});
+
+test('le alternative esistono e lavorano lo stesso muscolo', () => {
+  for (const e of ESERCIZI) {
+    for (const id of e.alternative) {
+      const a = esercizio(id);
+      vero(a, `${e.id}: alternativa ${id} inesistente`);
+      vero(a.primari[0] === e.primari[0], `${e.id} → ${id}: muscolo diverso`);
+    }
+  }
+});
+
+test('per ogni gruppo muscolare c\'è un esercizio a corpo libero o con soli manubri', () => {
+  for (const m of idMuscoli) {
+    const ok = ESERCIZI.some((e) => e.primari.includes(m)
+      && e.attrezzi.every((a) => a === 'corpo_libero' || a === 'manubri'));
+    vero(ok, `manca per ${m}`);
+  }
+});
+
+test('per ogni gruppo muscolare c\'è un esercizio a SOLO corpo libero', () => {
+  for (const m of idMuscoli) {
+    if (m === 'bicipiti') continue; // senza attrezzi i bicipiti lavorano nei rematori (come secondari)
+    vero(ESERCIZI.some((e) => e.primari.includes(m) && e.attrezzi.every((a) => a === 'corpo_libero')), `manca per ${m}`);
+  }
+});
+
+test('per ogni gruppo muscolare c\'è almeno un esercizio senza articolazioni a rischio comuni', () => {
+  // utile quando l'utente ha dolori: deve restare almeno un'opzione
+  for (const m of idMuscoli) {
+    vero(ESERCIZI.some((e) => e.primari.includes(m) && !e.articolazioni.includes('schiena')), `${m}: tutti caricano la schiena`);
+  }
+});

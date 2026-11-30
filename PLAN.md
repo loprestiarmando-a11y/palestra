@@ -32,7 +32,7 @@ Alla fine di ogni fase: commit git e `[x]` qui sotto.
 - Oggetto `REGOLE` in JS con gli stessi valori.
 - **Verifica:** ogni valore in `REGOLE` compare in `FONTI.md` con fonte citata (autore, anno, rivista/ente); ti mostro la tabella e la approvi.
 
-## Fase 5 — Database esercizi  [ ]
+## Fase 5 — Database esercizi  [x]
 - ~60 esercizi: nome italiano, muscoli, multiarticolare/monoarticolare, attrezzi richiesti, articolazioni sollecitate (per escluderli con gli infortuni), alternative, breve descrizione e errori comuni.
 - **Verifica:** test: ogni esercizio ha tutti i campi; per ogni gruppo muscolare esiste almeno un'alternativa a corpo libero o con manubri.
 
