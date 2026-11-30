@@ -68,7 +68,7 @@ Alla fine di ogni fase: commit git e `[x]` qui sotto.
 - Si avvia dal diario con il recupero previsto dall'esercizio; vibrazione/suono alla fine; funziona anche se cambio sezione.
 - **Verifica:** sul telefono il timer parte, si mette in pausa, suona/vibra alla fine.
 
-## Fase 13 — Grafico progressi  [ ]
+## Fase 13 — Grafico progressi  [x]
 - Registro del peso corporeo; grafico SVG fatto a mano di peso e carico massimo per esercizio.
 - **Verifica:** con dati di prova il grafico mostra i punti corretti; leggibile su telefono.
 

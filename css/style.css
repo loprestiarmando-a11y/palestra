@@ -293,6 +293,14 @@ details.giornata > summary { display: flex; flex-direction: column; align-items:
 .serie-numero { text-align: center; font-weight: 600; }
 .esercizio-diario .campo { margin-top: var(--spazio-m); }
 
+/* ---------- Grafici ---------- */
+.grafico { width: 100%; height: auto; display: block; margin: var(--spazio-s) 0; }
+.grafico__griglia { stroke: var(--colore-bordo); stroke-width: 1; }
+.grafico__testo { fill: var(--colore-testo-tenue); font-size: 11px; font-family: var(--font); }
+.grafico__linea { fill: none; stroke: var(--colore-primario); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.grafico__punto { fill: var(--colore-sfondo); stroke: var(--colore-primario); stroke-width: 2; }
+.btn--piccolo { min-height: var(--tocco-min); min-width: var(--tocco-min); padding: 0; margin-left: var(--spazio-s); }
+
 /* ---------- Timer di recupero (sopra la barra di navigazione) ---------- */
 .timer {
   position: fixed;
