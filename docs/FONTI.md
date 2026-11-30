@@ -74,6 +74,7 @@ ed è spiegato qui, con la stessa **chiave**. Un test automatico controlla che o
 | N10 | `nutrizione.fibre.minimo` | almeno 25 g/giorno | LARN [R25]; EFSA 2010 | ✅ |
 | N11 | `nutrizione.acqua` | uomo 2,5 L · donna 2 L al giorno (da bevande e cibi) | EFSA 2010, Dietary Reference Values for water [R26] | ✅ Assunzioni adeguate di acqua totale. Con l'allenamento serve bere di più (evitare cali di peso > 2% per sudore). |
 | N12 | `nutrizione.kcalPerGrammo` | proteine 4 · carboidrati 4 · grassi 9 · fibre 2 kcal/g | Regolamento UE 1169/2011, Allegato XIV [R27] | ✅ Coefficienti di legge per le etichette. |
+| N13 | (database `js/data/alimenti.js`) | valori nutrizionali per 100 g di circa 80 alimenti | Tabelle di composizione degli alimenti CREA [R29] | ⚠️ **Valori arrotondati basati sulle tabelle CREA, non verificati uno per uno sul sito ufficiale.** Adatti a giornate *di esempio* (tolleranza ±10%), non a etichette o diete cliniche. Porzioni minime/massime: dato pratico, adattato alle calorie del piano. |
 
 ## Salute
 
@@ -120,3 +121,4 @@ ed è spiegato qui, con la stessa **chiave**. Un test automatico controlla che o
 - **[R26]** EFSA Panel on Dietetic Products, Nutrition and Allergies. Scientific Opinion on Dietary Reference Values for water. *EFSA Journal*. 2010;8(3):1459.
 - **[R27]** Regolamento (UE) n. 1169/2011 relativo alla fornitura di informazioni sugli alimenti ai consumatori, Allegati II e XIV.
 - **[R28]** Bull FC, Al-Ansari SS, Biddle S, et al. World Health Organization 2020 guidelines on physical activity and sedentary behaviour. *Br J Sports Med*. 2020;54(24):1451–1462.
+- **[R29]** CREA — Centro di ricerca Alimenti e Nutrizione. *Tabelle di composizione degli alimenti* (alimentinutrizione.it). ⚠️ Valori riportati in modo approssimato.

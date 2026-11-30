@@ -50,7 +50,7 @@ Alla fine di ogni fase: commit git e `[x]` qui sotto.
 - Metabolismo basale, dispendio giornaliero, calorie obiettivo, proteine/grassi/carboidrati, con limiti di sicurezza.
 - **Verifica:** test con esempi calcolati a mano (es. uomo 30 anni, 80 kg, 180 cm) → risultati uguali entro 1 kcal; le calorie non scendono mai sotto la soglia di sicurezza.
 
-## Fase 9 — Alimenti e giornate di esempio  [ ]
+## Fase 9 — Alimenti e giornate di esempio  [x]
 - `alimenti.js`: ~80 alimenti comuni italiani con valori per 100 g (fonte: Tabelle di composizione CREA), con etichette (vegano, senza lattosio, senza glutine, allergeni).
 - Generatore di 3 giornate di esempio che rispettano preferenze ed esclusioni.
 - **Verifica:** test: ogni giornata è entro ±10% delle calorie e delle proteine obiettivo; con "vegano" non compare nessun prodotto animale; con un'allergia l'alimento non compare mai.

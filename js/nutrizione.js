@@ -2,6 +2,7 @@
 // Logica pura: riceve dati, restituisce dati. Tutti i numeri vengono da REGOLE (→ docs/FONTI.md).
 
 import { REGOLE } from './regole.js';
+import { ALIMENTI } from './data/alimenti.js';
 
 const N = REGOLE.nutrizione;
 
@@ -103,4 +104,153 @@ export function pianoCalorico(p) {
     variazioneSettimanaleKg: Math.round(variazioneSettimanaleKg * 100) / 100,
     avvisi,
   };
+}
+
+// =====================================================================
+// Giornate di esempio
+// =====================================================================
+
+/** L'alimento rispetta dieta, allergie, intolleranze e cibi esclusi del profilo? */
+export function alimentoPermesso(cibo, p) {
+  if (p.dieta === 'vegano' && !cibo.vegano) return false;
+  if (p.dieta === 'vegetariano' && !cibo.vegetariano) return false;
+  if ((p.allergie ?? []).some((x) => cibo.allergeni.includes(x))) return false;
+  const intolleranze = p.intolleranze ?? [];
+  if (intolleranze.includes('lattosio') && cibo.lattosio) return false;
+  if (intolleranze.includes('glutine') && cibo.glutine) return false;
+  const nome = cibo.nome.toLowerCase();
+  if ((p.esclusi ?? []).some((t) => t && (nome.includes(t) || cibo.id.includes(t)))) return false;
+  return true;
+}
+
+// Struttura dei pasti: quali "ruoli" di alimento compaiono in ogni pasto
+const PASTI_TIPO = {
+  colazione: { nome: 'Colazione', ruoli: ['colazione_p', 'colazione_c', 'frutta', 'colazione_g'] },
+  pranzo: { nome: 'Pranzo', ruoli: ['principale_c', 'principale_p', 'verdura', 'condimento'] },
+  cena: { nome: 'Cena', ruoli: ['principale_p', 'principale_c', 'verdura', 'condimento'] },
+  spuntino: { nome: 'Spuntino', ruoli: ['spuntino_p', 'frutta'] },
+};
+const SEQUENZA_PASTI = {
+  3: ['colazione', 'pranzo', 'cena'],
+  4: ['colazione', 'pranzo', 'spuntino', 'cena'],
+  5: ['colazione', 'spuntino', 'pranzo', 'spuntino', 'cena'],
+};
+
+// Ruoli le cui quantità vengono regolate per centrare gli obiettivi
+const REGOLA_PROTEINE = ['principale_p', 'colazione_p', 'spuntino_p'];
+const REGOLA_GRASSI = ['condimento', 'colazione_g'];
+const REGOLA_CALORIE = ['principale_c', 'colazione_c'];
+
+function totali(voci) {
+  const t = { kcal: 0, proteine: 0, carboidrati: 0, grassi: 0, fibre: 0 };
+  for (const v of voci) {
+    for (const k of Object.keys(t)) t[k] += (v.cibo[k] * v.g) / 100;
+  }
+  return t;
+}
+
+function limita(v, g) {
+  return Math.min(v.max, Math.max(v.min, g));
+}
+
+/** Corregge le grammature di un gruppo di voci per ridurre l'errore su un nutriente. */
+function correggi(voci, ruoli, nutriente, errore) {
+  const regolabili = voci.filter((v) => ruoli.includes(v.ruolo) && v.cibo[nutriente] > 0);
+  if (!regolabili.length) return;
+  const quota = (errore * 0.7) / regolabili.length; // 0,7 = passo "smorzato" per non oscillare
+  for (const v of regolabili) v.g = limita(v, v.g + (quota / v.cibo[nutriente]) * 100);
+}
+
+/** Quota delle calorie di un alimento che viene dalle proteine (0–1). */
+function quotaProteica(c) {
+  return c.kcal > 0 ? (c.proteine * N.kcalPerGrammo.proteine) / c.kcal : 0;
+}
+
+function componiGiornata(p, indiceGiorno, permessi, piano) {
+  // Se il piano chiede molte proteine rispetto alle calorie (oltre il 25% delle kcal),
+  // per le parti proteiche si usano le fonti più "magre" (più proteine per caloria).
+  // Se invece ne chiede poche (sotto il 18%), si preferiscono carboidrati e fonti proteiche meno concentrati.
+  const richiesta = (piano.proteine * N.kcalPerGrammo.proteine) / piano.kcal;
+  // Le porzioni si adattano al fabbisogno: più grandi per chi ha bisogno di più energia, più piccole per chi ne ha bisogno meno.
+  const scala = piano.kcal / 2500;
+  const contatori = {};
+  const pasti = (SEQUENZA_PASTI[p.pasti] ?? SEQUENZA_PASTI[4]).map((tipo) => {
+    const modello = PASTI_TIPO[tipo];
+    const usatiNelPasto = new Set();
+    const voci = [];
+    for (const ruolo of modello.ruoli) {
+      let pool = permessi.filter((c) => c.ruoli.includes(ruolo) && !usatiNelPasto.has(c.id));
+      if (richiesta > 0.25 && REGOLA_PROTEINE.includes(ruolo) && pool.length > 3) {
+        const magri = pool.filter((c) => quotaProteica(c) >= richiesta * 1.5);
+        pool = magri.length >= 2
+          ? magri
+          : [...pool].sort((x, y) => quotaProteica(y) - quotaProteica(x)).slice(0, 3);
+      }
+      if (richiesta < 0.18) {
+        const soglia = REGOLA_PROTEINE.includes(ruolo) ? 0.45 : 0.12;
+        const pocoProteici = pool.filter((c) => quotaProteica(c) <= soglia);
+        if (pocoProteici.length >= 2) pool = pocoProteici;
+      }
+      if (!pool.length) continue;
+      const k = contatori[ruolo] ?? 0;
+      contatori[ruolo] = k + 1;
+      // giorni diversi → alimenti diversi; due usi nello stesso giorno → alimenti diversi
+      const cibo = pool[(indiceGiorno * 3 + k * 7) % pool.length];
+      usatiNelPasto.add(cibo.id);
+      const min = cibo.porzione[0] * Math.min(1, scala) * (richiesta < 0.18 && REGOLA_PROTEINE.includes(ruolo) ? 0.5 : 1);
+      const max = cibo.porzione[1] * Math.max(1, scala);
+      // frutta e verdura partono dalla porzione minima, il resto da metà porzione
+      voci.push({ cibo, ruolo, min, max, g: ['frutta', 'verdura'].includes(ruolo) ? min : (min + max) / 2 });
+    }
+    return { tipo, nome: modello.nome, voci };
+  });
+  return pasti;
+}
+
+/**
+ * Genera giornate di esempio che rispettano preferenze ed esclusioni
+ * e si avvicinano alle calorie e alle proteine del piano.
+ */
+export function generaGiornate(p, piano, quante = 3) {
+  if (!piano?.disponibile) return [];
+  const permessi = ALIMENTI.filter((c) => alimentoPermesso(c, p));
+  const giornate = [];
+  for (let d = 0; d < quante; d += 1) {
+    const pasti = componiGiornata(p, d, permessi, piano);
+    const voci = pasti.flatMap((x) => x.voci);
+    for (let i = 0; i < 80; i += 1) {
+      correggi(voci, REGOLA_PROTEINE, 'proteine', piano.proteine - totali(voci).proteine);
+      correggi(voci, REGOLA_GRASSI, 'grassi', piano.grassi - totali(voci).grassi);
+      correggi(voci, REGOLA_CALORIE, 'kcal', piano.kcal - totali(voci).kcal);
+      // piano B: se i carboidrati sono al limite e le calorie restano lontane (>3%), si regolano anche condimenti e frutta
+      const errore = piano.kcal - totali(voci).kcal;
+      if (Math.abs(errore) > piano.kcal * 0.03) correggi(voci, [...REGOLA_GRASSI, 'frutta', 'verdura'], 'kcal', errore);
+    }
+    // grammi "da cucina": multipli di 5
+    for (const v of voci) v.g = Math.max(5, Math.round(limita(v, v.g) / 5) * 5);
+    const t = totali(voci);
+    giornate.push({
+      nome: `Giornata ${d + 1}`,
+      pasti: pasti.map((x) => ({
+        nome: x.nome,
+        alimenti: x.voci.map((v) => ({
+          id: v.cibo.id,
+          nome: v.cibo.nome,
+          g: v.g,
+          kcal: Math.round((v.cibo.kcal * v.g) / 100),
+          proteine: Math.round((v.cibo.proteine * v.g) / 10) / 10,
+        })),
+      })),
+      totali: Object.fromEntries(Object.entries(t).map(([k, v]) => [k, Math.round(v)])),
+    });
+  }
+  return giornate;
+}
+
+/** Avviso se le giornate restano sotto le proteine obiettivo (succede con molte esclusioni). */
+export function avvisiGiornate(giornate, piano) {
+  const basse = giornate.filter((g) => g.totali.proteine < piano.proteine * 0.9);
+  if (!basse.length) return [];
+  return ['Con le tue preferenze ed esclusioni le giornate di esempio restano un po’ sotto le proteine obiettivo. '
+    + 'Puoi aumentare le porzioni di legumi, tofu, tempeh o latticini (se li mangi), oppure chiedere consiglio a un nutrizionista.'];
 }
