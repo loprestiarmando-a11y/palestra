@@ -15,7 +15,7 @@ Alla fine di ogni fase: commit git e `[x]` qui sotto.
 - Avviso medico visibile.
 - **Verifica:** in vista telefono (375 px) le 5 sezioni si aprono toccando la barra; nessuno scorrimento orizzontale; su computer il layout è centrato e leggibile.
 
-## Fase 2 — Memoria e backup  [ ]
+## Fase 2 — Memoria e backup  [x]
 - `storage.js`: salva/legge con versione e `try/catch`; pulsanti **Esporta** e **Importa** backup.
 - Pagina `tests/test.html` con i primi test.
 - **Verifica:** test verdi; dato salvato → ricarico la pagina → c'è ancora; esporto un file, cancello i dati, importo → tutto torna.

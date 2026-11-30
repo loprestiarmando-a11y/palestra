@@ -2,17 +2,19 @@
 // La sezione visibile dipende dall'indirizzo dopo il "#" (es. #scheda),
 // così il tasto "indietro" del telefono funziona e il ricaricamento resta sulla stessa sezione.
 
+import { disegnaBackup } from './backup.js';
+
 const SEZIONI = ['profilo', 'scheda', 'alimentazione', 'diario', 'progressi'];
 const SEZIONE_INIZIALE = 'profilo';
 
-// Funzioni che "disegnano" una sezione quando viene aperta (riempite nelle fasi successive)
-const disegnatori = {};
+// Funzione che "disegna" ogni sezione quando viene aperta
+const disegnatori = {
+  profilo: () => {
+    disegnaBackup(document.getElementById('profilo-backup'), () => mostraSezione(sezioneAttuale()));
+  },
+};
 
-export function registraSezione(nome, funzione) {
-  disegnatori[nome] = funzione;
-}
-
-function sezioneDaIndirizzo() {
+function sezioneAttuale() {
   const nome = location.hash.replace('#', '');
   return SEZIONI.includes(nome) ? nome : SEZIONE_INIZIALE;
 }
@@ -26,16 +28,19 @@ function mostraSezione(nome) {
     else voce.removeAttribute('aria-current');
   }
   document.title = `${document.getElementById(nome).dataset.titolo} · Palestra`;
-  if (disegnatori[nome]) disegnatori[nome]();
+  try {
+    disegnatori[nome]?.();
+  } catch (errore) {
+    console.error(errore);
+    document.getElementById(`${nome}-contenuto`).innerHTML =
+      '<p class="msg msg--errore">Si è verificato un errore nel mostrare questa sezione. Prova a ricaricare la pagina.</p>';
+  }
+}
+
+window.addEventListener('hashchange', () => {
+  mostraSezione(sezioneAttuale());
   window.scrollTo(0, 0);
-}
-
-export function vaiA(nome) {
-  if (location.hash === `#${nome}`) mostraSezione(nome);
-  else location.hash = nome;
-}
-
-window.addEventListener('hashchange', () => mostraSezione(sezioneDaIndirizzo()));
+});
 
 // Avvio
-mostraSezione(sezioneDaIndirizzo());
+mostraSezione(sezioneAttuale());

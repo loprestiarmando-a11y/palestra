@@ -1,0 +1,65 @@
+import { test, uguale, vero, lancia, memoriaFinta } from './mini-test.js';
+import { CHIAVE, VERSIONE, datiVuoti, leggi, salva, aggiorna, migra, esportaJSON, importaJSON, cancellaTutto, nomeFileBackup } from '../js/storage.js';
+
+test('memoria vuota → dati vuoti con versione', () => {
+  const d = leggi(memoriaFinta());
+  uguale(d, datiVuoti());
+  uguale(d.versione, VERSIONE);
+});
+
+test('salvo e rileggo → stessi dati', () => {
+  const m = memoriaFinta();
+  const d = datiVuoti();
+  d.profilo = { eta: 30 };
+  vero(salva(d, m));
+  uguale(leggi(m).profilo, { eta: 30 });
+});
+
+test('dati rovinati non bloccano: restituiscono dati vuoti', () => {
+  const m = memoriaFinta({ [CHIAVE]: '{non è json' });
+  uguale(leggi(m), datiVuoti());
+});
+
+test('dati senza alcuni campi vengono completati', () => {
+  const m = memoriaFinta({ [CHIAVE]: JSON.stringify({ versione: 1, profilo: { eta: 40 } }) });
+  const d = leggi(m);
+  uguale(d.profilo, { eta: 40 });
+  uguale(d.diario, []);
+  uguale(d.pesi, []);
+});
+
+test('dati di una versione futura vengono rifiutati da migra', () => {
+  lancia(() => migra({ versione: VERSIONE + 1 }));
+});
+
+test('aggiorna modifica e salva', () => {
+  const m = memoriaFinta();
+  aggiorna((d) => { d.pesi.push({ data: '2026-01-01', kg: 80 }); }, m);
+  uguale(leggi(m).pesi, [{ data: '2026-01-01', kg: 80 }]);
+});
+
+test('esporta → importa restituisce gli stessi dati', () => {
+  const d = datiVuoti();
+  d.profilo = { eta: 25, sesso: 'F' };
+  d.diario = [{ data: '2026-02-01', esercizi: [] }];
+  uguale(importaJSON(esportaJSON(d)), d);
+});
+
+test('importa rifiuta un file che non è JSON', () => {
+  lancia(() => importaJSON('ciao'));
+});
+
+test('importa rifiuta un JSON di un\'altra app', () => {
+  lancia(() => importaJSON(JSON.stringify({ versione: 1 })));
+});
+
+test('cancellaTutto svuota la memoria', () => {
+  const m = memoriaFinta();
+  salva({ ...datiVuoti(), profilo: { eta: 1 } }, m);
+  cancellaTutto(m);
+  uguale(leggi(m), datiVuoti());
+});
+
+test('nome del file di backup contiene la data', () => {
+  uguale(nomeFileBackup(new Date('2026-03-05T10:00:00Z')), 'palestra-backup-2026-03-05.json');
+});

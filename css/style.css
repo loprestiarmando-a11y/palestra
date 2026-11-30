@@ -194,6 +194,24 @@ fieldset { border: 0; padding: 0; margin: 0 0 var(--spazio-m); }
 .msg--ok { border-color: var(--colore-ok); }
 .errore-campo { color: var(--colore-errore); font-size: var(--testo-piccolo); margin-top: var(--spazio-xs); display: block; }
 
+/* Messaggio breve che compare sopra la barra e sparisce da solo */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--altezza-barra) + env(safe-area-inset-bottom) + var(--spazio-m));
+  transform: translateX(-50%) translateY(20px);
+  max-width: calc(100% - 2 * var(--spazio-m));
+  padding: var(--spazio-s) var(--spazio-m);
+  background: var(--colore-superficie-2);
+  border: 1px solid var(--colore-primario);
+  border-radius: var(--raggio);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s, transform .2s;
+  z-index: 20;
+}
+.toast--visibile { opacity: 1; transform: translateX(-50%) translateY(0); }
+
 /* ---------- Questionario a passi ---------- */
 .passi__indicatore { color: var(--colore-testo-tenue); font-size: var(--testo-piccolo); margin-bottom: var(--spazio-s); }
 .passi__barra { height: 6px; background: var(--colore-superficie-2); border-radius: 3px; margin-bottom: var(--spazio-m); overflow: hidden; }
