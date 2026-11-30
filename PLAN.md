@@ -25,7 +25,7 @@ Alla fine di ogni fase: commit git e `[x]` qui sotto.
 - Validazione (es. età 16–90, valori plausibili) con messaggi chiari.
 - **Verifica:** compilo tutto dal telefono → riapro → i dati sono precompilati; un valore impossibile viene bloccato con spiegazione; una condizione medica seria mostra l'invito a consultare il medico.
 
-## Fase 4 — Fonti e regole  [ ]
+## Fase 4 — Fonti e regole  [x]
 - `docs/FONTI.md`: tabella regole → valore → fonte. Contenuto minimo:
   - volume settimanale per gruppo muscolare, frequenza, range di ripetizioni e intensità per forza/ipertrofia, recuperi, progressione, RIR/RPE, deload;
   - fabbisogno basale (Mifflin-St Jeor), livelli di attività, deficit/surplus, velocità massima di dimagrimento, proteine, grassi minimi, fibre, acqua.

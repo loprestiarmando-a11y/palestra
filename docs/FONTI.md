@@ -3,6 +3,8 @@
 Ogni numero che influenza la scheda o la dieta sta nell'oggetto `REGOLE` in [`js/regole.js`](../js/regole.js)
 ed è spiegato qui, con la stessa **chiave**. Un test automatico controlla che ogni valore del codice compaia in questa tabella.
 
+> **Approvato dall'utente il 30/11/2026**, compresi i punti ⚠️ così come proposti.
+
 **Legenda affidabilità**
 - ✅ **Diretta**: il valore è scritto esplicitamente nella fonte.
 - 🟡 **Scelta nell'intervallo**: la fonte dà un intervallo; l'app sceglie un punto dentro quell'intervallo.
