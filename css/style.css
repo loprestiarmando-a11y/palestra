@@ -235,6 +235,33 @@ fieldset { border: 0; padding: 0; margin: 0 0 var(--spazio-m); }
 .riepilogo__riga > span { color: var(--colore-testo-tenue); flex-shrink: 0; }
 .riepilogo__riga > strong { text-align: right; font-weight: 600; }
 
+/* ---------- Scheda ---------- */
+.testo-avviso { color: var(--colore-avviso); font-weight: 600; }
+.giorno h3 { margin-bottom: var(--spazio-xs); }
+.esercizio { border-top: 1px solid var(--colore-bordo); }
+.esercizio > summary {
+  list-style: none;
+  cursor: pointer;
+  min-height: var(--tocco-min);
+  padding: var(--spazio-s) 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.esercizio > summary::-webkit-details-marker { display: none; }
+.esercizio > summary::after { content: "Dettagli ▾"; font-size: var(--testo-piccolo); color: var(--colore-primario); }
+.esercizio[open] > summary::after { content: "Chiudi ▴"; }
+.esercizio__nome { font-weight: 600; }
+.esercizio__dati { color: var(--colore-testo-tenue); font-size: var(--testo-piccolo); }
+.esercizio__dettagli { padding-bottom: var(--spazio-m); }
+.esercizio__dettagli ul { margin: 0 0 var(--spazio-m); padding-left: 20px; }
+.etichetta-ruolo {
+  font-size: 12px; font-weight: 600;
+  color: var(--colore-primario-testo); background: var(--colore-primario);
+  border-radius: 6px; padding: 1px 6px; vertical-align: middle;
+}
+details.card > summary { cursor: pointer; min-height: var(--tocco-min); display: flex; align-items: center; }
+
 /* ---------- Barra di navigazione in basso ---------- */
 .barra {
   position: fixed;

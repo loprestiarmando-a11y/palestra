@@ -42,7 +42,7 @@ Alla fine di ogni fase: commit git e `[x]` qui sotto.
 - Ciclo di 4–6 settimane con settimana di scarico.
 - **Verifica:** test automatici su profili di esempio (principiante 3 gg solo manubri; avanzato 5 gg forza; mal di schiena → niente stacchi da terra, ecc.): volume settimanale per muscolo dentro i limiti di `REGOLE`.
 
-## Fase 7 — Pagina Scheda  [ ]
+## Fase 7 — Pagina Scheda  [x]
 - Mostra la settimana giorno per giorno; tocco su un esercizio → spiegazione; pulsante "Rigenera" e "Sostituisci esercizio".
 - **Verifica:** dal telefono vedo la mia scheda, leggibile senza zoom; dopo il ricaricamento la scheda è la stessa (salvata).
 
