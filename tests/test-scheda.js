@@ -94,6 +94,13 @@ test('poco tempo (2 giorni da 30 min): la scheda rispetta il tempo e avvisa del 
   vero(s.avvisi.length > 0);
 });
 
+test('dolore al ginocchio: nessun esercizio che carica il ginocchio, e avviso che rimanda al fisioterapista', () => {
+  const p = { ...base, esperienza: 'intermedio', giorni: 4, dolori: ['ginocchio'] };
+  const s = generaScheda(p);
+  for (const x of tuttiGliEsercizi(s)) vero(!esercizio(x.id).articolazioni.includes('ginocchio'), x.id);
+  vero(s.avvisi.some((a) => a.includes('fisioterapista') && a.includes('ginocchio')), s.avvisi.join(' / '));
+});
+
 test('solo corpo libero: la scheda si genera comunque', () => {
   const s = generaScheda({ ...base, attrezzi: ['corpo_libero'] });
   vero(s.giorni.every((g) => g.esercizi.length > 0));

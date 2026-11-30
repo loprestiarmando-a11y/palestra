@@ -5,6 +5,7 @@ import { leggi } from './storage.js';
 import { esc, num } from './util.js';
 import { pianoCalorico, generaGiornate, avvisiGiornate } from './nutrizione.js';
 import { REGOLE } from './regole.js';
+import { serveMedico } from './questionario.js';
 
 const NOMI_OBIETTIVO = {
   ipertrofia: 'leggero surplus per aumentare la massa muscolare',
@@ -60,6 +61,7 @@ export function disegnaAlimentazione(contenitore) {
   const [aerMin, aerMax] = REGOLE.salute.attivitaAerobica;
 
   contenitore.innerHTML = `
+    ${serveMedico(profilo) ? '<p class="msg msg--errore">Hai segnalato condizioni di salute importanti: prima di cambiare alimentazione parlane con il tuo medico o con un nutrizionista.</p>' : ''}
     <div class="card piano">
       <p class="piano__kcal"><strong>${num(piano.kcal)}</strong> kcal al giorno</p>
       <p class="campo__aiuto">Obiettivo: ${esc(NOMI_OBIETTIVO[piano.obiettivo] ?? piano.obiettivo)}.

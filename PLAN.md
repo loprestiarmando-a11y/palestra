@@ -76,7 +76,7 @@ Alla fine di ogni fase: commit git e `[x]` qui sotto.
 - `manifest.json`, icone, service worker: l'app si aggiunge alla schermata Home e funziona senza internet.
 - **Verifica:** "Aggiungi a schermata Home" funziona; in modalità aereo l'app si apre e mostra i dati.
 
-## Fase 15 — Rifinitura  [ ]
+## Fase 15 — Rifinitura  [x]
 - Revisione completa: accessibilità (contrasto, etichette), messaggi di errore, testi, prestazioni; revisione del codice.
 - **Verifica:** giro completo da profilo nuovo a diario sul telefono senza intoppi; tutti i test verdi.
 

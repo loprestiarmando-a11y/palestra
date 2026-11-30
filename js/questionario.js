@@ -353,7 +353,13 @@ export function disegnaQuestionario(contenitore, alSalvataggio) {
   const ultimo = passoAttuale === PASSI.length - 1;
   const percento = Math.round(((passoAttuale + 1) / PASSI.length) * 100);
 
+  const benvenuto = !p.completo && passoAttuale === 0
+    ? `<p class="campo__aiuto">Ciao! Rispondi a qualche domanda (circa 3 minuti): l'app preparerà la tua scheda di allenamento
+       e un piano alimentare di esempio. Le risposte restano solo su questo dispositivo.</p>`
+    : '';
+
   contenitore.innerHTML = `
+    ${benvenuto}
     <form class="passi" novalidate>
       <p class="passi__indicatore">Passo ${passoAttuale + 1} di ${PASSI.length}</p>
       <div class="passi__barra" aria-hidden="true"><span style="width:${percento}%"></span></div>

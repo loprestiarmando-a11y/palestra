@@ -356,11 +356,19 @@ export function generaScheda(profilo, opzioni = {}) {
   const volume = volumeSettimanale(giorni);
   for (const m of MUSCOLI_PRINCIPALI) {
     const nome = MUSCOLI.find((x) => x.id === m).nome.toLowerCase();
+    // esercizi per questo muscolo che si potrebbero fare con gli attrezzi, ma sono esclusi per un dolore
+    const senzaDolori = { ...profilo, dolori: [] };
+    const zoneEscluse = [...new Set(ESERCIZI
+      .filter((e) => e.primari.includes(m) && esercizioAdatto(e, senzaDolori) && !esercizioAdatto(e, profilo))
+      .flatMap((e) => e.articolazioni.filter((z) => (profilo.dolori ?? []).includes(z))))];
+    const colpaDolore = zoneEscluse.length > 0 && frequenzaMuscolo(giorni, m) < R.frequenzaMinimaMuscolo;
     if (volume[m] < R.volumeMinimo) {
-      avvisi.push(`${nome}: ${formatta(volume[m])} serie a settimana, sotto il minimo consigliato di ${R.volumeMinimo}. Con più tempo, più giorni o più attrezzi la scheda sarebbe più completa.`);
+      avvisi.push(colpaDolore
+        ? `${nome}: quasi tutti gli esercizi sono stati esclusi per il dolore segnalato (${zoneEscluse.join(', ')}). Chiedi a un fisioterapista quali esercizi puoi fare in sicurezza; quando il dolore è passato, toglilo dal profilo e rigenera la scheda.`
+        : `${nome}: ${formatta(volume[m])} serie a settimana, sotto il minimo consigliato di ${R.volumeMinimo}. Con più tempo, più giorni o più attrezzi la scheda sarebbe più completa.`);
     }
     const f = frequenzaMuscolo(giorni, m);
-    if (volume[m] > 0 && f < R.frequenzaMinimaMuscolo) {
+    if (volume[m] > 0 && f < R.frequenzaMinimaMuscolo && !colpaDolore) {
       avvisi.push(`${nome}: allenato ${f} volta a settimana (consigliate almeno ${R.frequenzaMinimaMuscolo}).`);
     }
   }
