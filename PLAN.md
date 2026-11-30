@@ -64,7 +64,7 @@ Alla fine di ogni fase: commit git e `[x]` qui sotto.
 - Progressione "doppia": raggiunto il massimo delle ripetizioni a RIR corretto → suggerisce di aumentare il carico.
 - **Verifica:** test sulla regola di progressione; registro due allenamenti finti → il secondo mostra il suggerimento giusto.
 
-## Fase 12 — Timer di recupero  [ ]
+## Fase 12 — Timer di recupero  [x]
 - Si avvia dal diario con il recupero previsto dall'esercizio; vibrazione/suono alla fine; funziona anche se cambio sezione.
 - **Verifica:** sul telefono il timer parte, si mette in pausa, suona/vibra alla fine.
 

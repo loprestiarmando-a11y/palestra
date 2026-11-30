@@ -1,4 +1,168 @@
-// timer.js — timer di recupero (provvisorio: completato nella Fase 12).
+// timer.js — timer di recupero tra le serie.
+// Il timer vive fuori dalle sezioni (barra fissa in basso), quindi continua anche cambiando sezione.
+// Il tempo si calcola dall'orario di fine: resta preciso anche se il browser rallenta la pagina.
+// Lo stato è salvato in impostazioni.timer, così sopravvive anche a un ricaricamento.
+
+import { leggi, aggiorna } from './storage.js';
+
+// ---------- Logica pura ----------
+
+/** Secondi che mancano. stato = { fine (ms) } oppure { inPausa: true, restanti (s) } */
+export function secondiRestanti(stato, ora = Date.now()) {
+  if (!stato) return 0;
+  if (stato.inPausa) return Math.max(0, Math.ceil(stato.restanti));
+  return Math.max(0, Math.ceil((stato.fine - ora) / 1000));
+}
+
+export function formattaTempo(secondi) {
+  const s = Math.max(0, Math.round(secondi));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+}
+
+export function nuovoStato(secondi, ora = Date.now()) {
+  return { fine: ora + secondi * 1000, totale: secondi };
+}
+
+export function pausa(stato, ora = Date.now()) {
+  return stato.inPausa ? stato : { inPausa: true, restanti: secondiRestanti(stato, ora), totale: stato.totale };
+}
+
+export function riprendi(stato, ora = Date.now()) {
+  return stato.inPausa ? { fine: ora + stato.restanti * 1000, totale: stato.totale } : stato;
+}
+
+export function aggiungi(stato, secondi, ora = Date.now()) {
+  return stato.inPausa
+    ? { ...stato, restanti: stato.restanti + secondi, totale: stato.totale + secondi }
+    : { ...stato, fine: Math.max(stato.fine, ora) + secondi * 1000, totale: stato.totale + secondi };
+}
+
+// ---------- Interfaccia ----------
+
+let stato = null;
+let intervallo = null;
+let audio = null;
+
+function salvaStato() {
+  aggiorna((d) => {
+    d.impostazioni = { ...d.impostazioni };
+    if (stato) d.impostazioni.timer = stato;
+    else delete d.impostazioni.timer;
+  });
+}
+
+function barra() {
+  let el = document.getElementById('timer');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'timer';
+    el.className = 'timer';
+    el.setAttribute('role', 'timer');
+    el.innerHTML = `
+      <div class="timer__progresso"><span></span></div>
+      <div class="timer__riga">
+        <span class="timer__tempo" aria-live="off">0:00</span>
+        <button type="button" class="btn" data-t="pausa">Pausa</button>
+        <button type="button" class="btn" data-t="piu">+15 s</button>
+        <button type="button" class="btn" data-t="stop" aria-label="Ferma il timer">Stop</button>
+      </div>`;
+    document.body.append(el);
+    el.querySelector('[data-t="pausa"]').addEventListener('click', () => {
+      stato = stato?.inPausa ? riprendi(stato) : pausa(stato);
+      salvaStato();
+      aggiornaVista();
+    });
+    el.querySelector('[data-t="piu"]').addEventListener('click', () => {
+      stato = aggiungi(stato, 15);
+      salvaStato();
+      aggiornaVista();
+    });
+    el.querySelector('[data-t="stop"]').addEventListener('click', ferma);
+  }
+  return el;
+}
+
+function aggiornaVista() {
+  const el = barra();
+  if (!stato) {
+    el.hidden = true;
+    document.body.classList.remove('con-timer');
+    return;
+  }
+  el.hidden = false;
+  document.body.classList.add('con-timer');
+  const restanti = secondiRestanti(stato);
+  el.querySelector('.timer__tempo').textContent = formattaTempo(restanti);
+  el.querySelector('[data-t="pausa"]').textContent = stato.inPausa ? 'Riprendi' : 'Pausa';
+  el.querySelector('.timer__progresso > span').style.width = `${Math.min(100, (100 * restanti) / (stato.totale || 1))}%`;
+  el.classList.toggle('timer--finito', restanti === 0);
+  if (restanti === 0 && !stato.inPausa) fine();
+}
+
+function suona() {
+  try {
+    if (!audio) return;
+    const ora = audio.currentTime;
+    for (const [inizio, freq] of [[0, 880], [0.3, 880], [0.6, 1320]]) {
+      const osc = audio.createOscillator();
+      const vol = audio.createGain();
+      osc.frequency.value = freq;
+      vol.gain.setValueAtTime(0.3, ora + inizio);
+      vol.gain.exponentialRampToValueAtTime(0.001, ora + inizio + 0.25);
+      osc.connect(vol).connect(audio.destination);
+      osc.start(ora + inizio);
+      osc.stop(ora + inizio + 0.25);
+    }
+  } catch { /* audio non disponibile */ }
+}
+
+function fine() {
+  clearInterval(intervallo);
+  intervallo = null;
+  suona();
+  // vibrazione: funziona su Android; su iPhone il browser non la permette
+  try { navigator.vibrate?.([300, 150, 300, 150, 500]); } catch { /* niente */ }
+  barra().querySelector('.timer__tempo').textContent = 'Recupero finito!';
+  stato = null;
+  salvaStato();
+  setTimeout(() => { if (!stato) aggiornaVista(); }, 4000);
+}
+
+function ferma() {
+  clearInterval(intervallo);
+  intervallo = null;
+  stato = null;
+  salvaStato();
+  aggiornaVista();
+}
+
+function avviaGiro() {
+  clearInterval(intervallo);
+  intervallo = setInterval(aggiornaVista, 250);
+  aggiornaVista();
+}
+
+/** Avvia il timer (chiamato dal pulsante "Avvia recupero" del diario). */
 export function avviaTimer(secondi) {
-  console.info(`Timer di recupero: ${secondi} s`);
+  // il suono va "sbloccato" durante un tocco dell'utente (regola dei browser)
+  try {
+    audio = audio ?? new (window.AudioContext || window.webkitAudioContext)();
+    audio.resume?.();
+  } catch { audio = null; }
+  stato = nuovoStato(secondi);
+  salvaStato();
+  avviaGiro();
+}
+
+/** All'avvio dell'app: riprende un timer rimasto attivo. */
+export function ripristinaTimer() {
+  const salvato = leggi().impostazioni?.timer;
+  if (!salvato) return;
+  stato = salvato;
+  if (secondiRestanti(stato) === 0 && !stato.inPausa) {
+    stato = null;
+    salvaStato();
+    return;
+  }
+  avviaGiro();
 }

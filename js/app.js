@@ -7,6 +7,7 @@ import { disegnaQuestionario } from './questionario.js';
 import { disegnaScheda } from './scheda.js';
 import { disegnaAlimentazione } from './alimentazione.js';
 import { disegnaDiario } from './diario.js';
+import { ripristinaTimer } from './timer.js';
 
 const SEZIONI = ['profilo', 'scheda', 'alimentazione', 'diario', 'progressi'];
 const SEZIONE_INIZIALE = 'profilo';
@@ -52,3 +53,4 @@ window.addEventListener('hashchange', () => {
 
 // Avvio
 mostraSezione(sezioneAttuale());
+ripristinaTimer();

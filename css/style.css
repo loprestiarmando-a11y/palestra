@@ -293,6 +293,31 @@ details.giornata > summary { display: flex; flex-direction: column; align-items:
 .serie-numero { text-align: center; font-weight: 600; }
 .esercizio-diario .campo { margin-top: var(--spazio-m); }
 
+/* ---------- Timer di recupero (sopra la barra di navigazione) ---------- */
+.timer {
+  position: fixed;
+  left: 0; right: 0;
+  bottom: calc(var(--altezza-barra) + env(safe-area-inset-bottom));
+  background: var(--colore-superficie-2);
+  border-top: 2px solid var(--colore-primario);
+  z-index: 11;
+}
+.timer__progresso { height: 4px; background: var(--colore-bordo); }
+.timer__progresso > span { display: block; height: 100%; background: var(--colore-primario); transition: width .25s linear; }
+.timer__riga {
+  display: flex;
+  align-items: center;
+  gap: var(--spazio-s);
+  max-width: var(--larghezza-max);
+  margin: 0 auto;
+  padding: var(--spazio-s) var(--spazio-m);
+}
+.timer__tempo { flex: 1; font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.timer--finito { border-top-color: var(--colore-avviso); }
+.timer--finito .timer__tempo { color: var(--colore-avviso); font-size: var(--testo-grande); }
+body.con-timer { padding-bottom: calc(var(--altezza-barra) + env(safe-area-inset-bottom) + 90px); }
+body.con-timer .toast { bottom: calc(var(--altezza-barra) + env(safe-area-inset-bottom) + 90px); }
+
 /* ---------- Barra di navigazione in basso ---------- */
 .barra {
   position: fixed;
