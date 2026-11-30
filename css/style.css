@@ -1,0 +1,238 @@
+/* =========================================================
+   App Palestra — stile unico
+   Mobile-first: le regole base valgono per il telefono (375 px),
+   le @media in fondo allargano il layout per schermi grandi.
+   Tutti i colori e le misure stanno nelle variabili qui sotto.
+   ========================================================= */
+
+:root {
+  /* Colori (tema sempre scuro) */
+  --colore-sfondo: #0f1115;
+  --colore-superficie: #181b22;
+  --colore-superficie-2: #222632;
+  --colore-bordo: #2e3341;
+  --colore-testo: #eceff4;
+  --colore-testo-tenue: #a3aab8;
+  --colore-primario: #4cc38a;
+  --colore-primario-testo: #08140e;
+  --colore-avviso: #f2b84b;
+  --colore-avviso-sfondo: #2b2414;
+  --colore-errore: #ff7b72;
+  --colore-errore-sfondo: #2d1615;
+  --colore-ok: #4cc38a;
+
+  /* Testo */
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --testo-base: 16px;
+  --testo-piccolo: 14px;
+  --testo-grande: 20px;
+  --testo-titolo: 24px;
+
+  /* Misure */
+  --spazio-xs: 4px;
+  --spazio-s: 8px;
+  --spazio-m: 16px;
+  --spazio-l: 24px;
+  --raggio: 12px;
+  --tocco-min: 44px;          /* minimo per un dito (linee guida Apple/Google) */
+  --larghezza-max: 720px;     /* larghezza massima del contenuto su computer */
+  --altezza-barra: 64px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--colore-sfondo);
+  color: var(--colore-testo);
+  font-family: var(--font);
+  font-size: var(--testo-base);
+  line-height: 1.5;
+  /* spazio in fondo per non finire sotto la barra di navigazione */
+  padding-bottom: calc(var(--altezza-barra) + env(safe-area-inset-bottom) + var(--spazio-m));
+  overflow-x: hidden;
+}
+
+h1, h2, h3 { line-height: 1.25; margin: 0 0 var(--spazio-m); }
+h2 { font-size: var(--testo-titolo); }
+h3 { font-size: var(--testo-grande); }
+p { margin: 0 0 var(--spazio-m); }
+a { color: var(--colore-primario); }
+
+[hidden] { display: none !important; }
+
+/* ---------- Intestazione e avviso ---------- */
+.intestazione {
+  padding: var(--spazio-m);
+  padding-top: calc(var(--spazio-m) + env(safe-area-inset-top));
+  max-width: var(--larghezza-max);
+  margin: 0 auto;
+}
+.intestazione__titolo { font-size: var(--testo-grande); margin: 0; }
+
+.avviso-medico {
+  max-width: calc(var(--larghezza-max) - 2 * var(--spazio-m));
+  margin: 0 var(--spazio-m) var(--spazio-m);
+  padding: var(--spazio-s) var(--spazio-m);
+  background: var(--colore-avviso-sfondo);
+  border: 1px solid var(--colore-avviso);
+  border-radius: var(--raggio);
+  font-size: var(--testo-piccolo);
+}
+
+main {
+  max-width: var(--larghezza-max);
+  margin: 0 auto;
+  padding: 0 var(--spazio-m);
+}
+
+.vuoto { color: var(--colore-testo-tenue); }
+
+/* ---------- Schede (card) ---------- */
+.card {
+  background: var(--colore-superficie);
+  border: 1px solid var(--colore-bordo);
+  border-radius: var(--raggio);
+  padding: var(--spazio-m);
+  margin-bottom: var(--spazio-m);
+}
+
+/* ---------- Pulsanti ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spazio-s);
+  min-height: var(--tocco-min);
+  min-width: var(--tocco-min);
+  padding: var(--spazio-s) var(--spazio-m);
+  border: 1px solid var(--colore-bordo);
+  border-radius: var(--raggio);
+  background: var(--colore-superficie-2);
+  color: var(--colore-testo);
+  font: inherit;
+  font-size: var(--testo-base);
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn:hover { border-color: var(--colore-testo-tenue); }
+.btn--primario {
+  background: var(--colore-primario);
+  border-color: var(--colore-primario);
+  color: var(--colore-primario-testo);
+  font-weight: 600;
+}
+.btn--pericolo { border-color: var(--colore-errore); color: var(--colore-errore); }
+.btn--blocco { width: 100%; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+
+.riga-pulsanti {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spazio-s);
+  margin-top: var(--spazio-m);
+}
+.riga-pulsanti > .btn { flex: 1 1 auto; }
+
+/* ---------- Campi dei moduli ---------- */
+.campo { margin-bottom: var(--spazio-m); }
+.campo > label, .campo > .etichetta, fieldset > legend {
+  display: block;
+  font-weight: 600;
+  margin-bottom: var(--spazio-xs);
+}
+.campo__aiuto { display: block; font-size: var(--testo-piccolo); color: var(--colore-testo-tenue); margin-top: var(--spazio-xs); }
+
+input[type="number"], input[type="text"], input[type="date"], select, textarea {
+  width: 100%;
+  min-height: var(--tocco-min);
+  padding: var(--spazio-s) var(--spazio-m);
+  background: var(--colore-superficie-2);
+  color: var(--colore-testo);
+  border: 1px solid var(--colore-bordo);
+  border-radius: var(--raggio);
+  font: inherit;
+  font-size: var(--testo-base); /* almeno 16px: evita lo zoom automatico su iPhone */
+}
+textarea { min-height: 88px; resize: vertical; }
+input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-visible, .barra__voce:focus-visible {
+  outline: 2px solid var(--colore-primario);
+  outline-offset: 2px;
+}
+input[aria-invalid="true"] { border-color: var(--colore-errore); }
+
+fieldset { border: 0; padding: 0; margin: 0 0 var(--spazio-m); }
+
+/* Scelte (radio / checkbox) come grandi bottoni */
+.scelte { display: grid; gap: var(--spazio-s); }
+.scelta {
+  display: flex;
+  align-items: center;
+  gap: var(--spazio-s);
+  min-height: var(--tocco-min);
+  padding: var(--spazio-s) var(--spazio-m);
+  background: var(--colore-superficie-2);
+  border: 1px solid var(--colore-bordo);
+  border-radius: var(--raggio);
+  cursor: pointer;
+}
+.scelta input { width: 20px; height: 20px; accent-color: var(--colore-primario); flex-shrink: 0; margin: 0; }
+.scelta:has(input:checked) { border-color: var(--colore-primario); }
+.scelta small { display: block; color: var(--colore-testo-tenue); font-size: var(--testo-piccolo); }
+
+/* ---------- Messaggi ---------- */
+.msg {
+  padding: var(--spazio-s) var(--spazio-m);
+  border-radius: var(--raggio);
+  margin-bottom: var(--spazio-m);
+  border: 1px solid;
+}
+.msg--errore { color: var(--colore-errore); background: var(--colore-errore-sfondo); border-color: var(--colore-errore); }
+.msg--avviso { background: var(--colore-avviso-sfondo); border-color: var(--colore-avviso); }
+.msg--ok { border-color: var(--colore-ok); }
+.errore-campo { color: var(--colore-errore); font-size: var(--testo-piccolo); margin-top: var(--spazio-xs); display: block; }
+
+/* ---------- Questionario a passi ---------- */
+.passi__indicatore { color: var(--colore-testo-tenue); font-size: var(--testo-piccolo); margin-bottom: var(--spazio-s); }
+.passi__barra { height: 6px; background: var(--colore-superficie-2); border-radius: 3px; margin-bottom: var(--spazio-m); overflow: hidden; }
+.passi__barra > span { display: block; height: 100%; background: var(--colore-primario); transition: width .2s; }
+
+.griglia-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spazio-s); }
+
+/* ---------- Barra di navigazione in basso ---------- */
+.barra {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  display: flex;
+  justify-content: center;
+  background: var(--colore-superficie);
+  border-top: 1px solid var(--colore-bordo);
+  padding-bottom: env(safe-area-inset-bottom);
+  z-index: 10;
+}
+.barra__voce {
+  flex: 1 1 0;
+  max-width: 140px;
+  min-height: var(--altezza-barra);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: var(--colore-testo-tenue);
+  text-decoration: none;
+  font-size: 12px;
+}
+.barra__voce svg {
+  width: 24px; height: 24px;
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.barra__voce[aria-current="page"] { color: var(--colore-primario); font-weight: 600; }
+
+/* ---------- Schermi più grandi (tablet / computer) ---------- */
+@media (min-width: 768px) {
+  .avviso-medico { margin: 0 auto var(--spazio-m); }
+  .barra__voce { font-size: var(--testo-piccolo); }
+}

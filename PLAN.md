@@ -10,7 +10,7 @@ Alla fine di ogni fase: commit git e `[x]` qui sotto.
 - Creare `.gitignore`, `index.html` minimo ("Ciao palestra"), configurazione per l'anteprima nel browser.
 - **Verifica:** `http://localhost:8000` mostra la pagina; `git log` mostra il primo commit.
 
-## Fase 1 — Scheletro dell'interfaccia  [ ]
+## Fase 1 — Scheletro dell'interfaccia  [x]
 - Tema scuro, variabili CSS, barra di navigazione in basso con 5 sezioni (vuote).
 - Avviso medico visibile.
 - **Verifica:** in vista telefono (375 px) le 5 sezioni si aprono toccando la barra; nessuno scorrimento orizzontale; su computer il layout è centrato e leggibile.

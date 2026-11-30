@@ -1,0 +1,3 @@
+# Fine riga sempre "LF" (stile Unix) nel repository, così i file sono identici su ogni computer
+* text=auto eol=lf
+*.png binary

@@ -2,10 +2,73 @@
 <html lang="it">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1115">
+  <meta name="color-scheme" content="dark">
   <title>Palestra</title>
+  <link rel="stylesheet" href="./css/style.css">
 </head>
-<body style="background:#111;color:#eee;font-family:system-ui,sans-serif">
-  <h1>Ciao palestra</h1>
+<body>
+  <header class="intestazione">
+    <h1 class="intestazione__titolo">Palestra</h1>
+  </header>
+
+  <aside class="avviso-medico" role="note">
+    <strong>Attenzione:</strong> quest'app dà indicazioni generali e
+    <strong>non sostituisce medico, nutrizionista o personal trainer</strong>.
+    In caso di dubbi o problemi di salute, chiedi a un professionista.
+  </aside>
+
+  <main id="contenuto">
+    <section id="profilo" class="sezione" data-titolo="Profilo">
+      <h2>Profilo</h2>
+      <div id="profilo-contenuto"><p class="vuoto">Il questionario arriverà nella prossima fase.</p></div>
+    </section>
+
+    <section id="scheda" class="sezione" data-titolo="Scheda" hidden>
+      <h2>Scheda</h2>
+      <div id="scheda-contenuto"><p class="vuoto">Qui comparirà la tua scheda settimanale.</p></div>
+    </section>
+
+    <section id="alimentazione" class="sezione" data-titolo="Alimentazione" hidden>
+      <h2>Alimentazione</h2>
+      <div id="alimentazione-contenuto"><p class="vuoto">Qui comparirà il tuo piano alimentare.</p></div>
+    </section>
+
+    <section id="diario" class="sezione" data-titolo="Diario" hidden>
+      <h2>Diario</h2>
+      <div id="diario-contenuto"><p class="vuoto">Qui registrerai i tuoi allenamenti.</p></div>
+    </section>
+
+    <section id="progressi" class="sezione" data-titolo="Progressi" hidden>
+      <h2>Progressi</h2>
+      <div id="progressi-contenuto"><p class="vuoto">Qui vedrai i grafici dei tuoi progressi.</p></div>
+    </section>
+  </main>
+
+  <nav class="barra" aria-label="Sezioni dell'app">
+    <a href="#profilo" class="barra__voce" data-sezione="profilo">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+      <span>Profilo</span>
+    </a>
+    <a href="#scheda" class="barra__voce" data-sezione="scheda">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/></svg>
+      <span>Scheda</span>
+    </a>
+    <a href="#alimentazione" class="barra__voce" data-sezione="alimentazione">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M17 3c-2 0-3 2-3 6s1 5 3 5v7"/></svg>
+      <span>Cibo</span>
+    </a>
+    <a href="#diario" class="barra__voce" data-sezione="diario">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>
+      <span>Diario</span>
+    </a>
+    <a href="#progressi" class="barra__voce" data-sezione="progressi">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 20h18M5 16l5-5 4 3 6-7"/></svg>
+      <span>Progressi</span>
+    </a>
+  </nav>
+
+  <script type="module" src="./js/app.js"></script>
 </body>
 </html>
