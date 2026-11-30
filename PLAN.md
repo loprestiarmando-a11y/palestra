@@ -72,7 +72,7 @@ Alla fine di ogni fase: commit git e `[x]` qui sotto.
 - Registro del peso corporeo; grafico SVG fatto a mano di peso e carico massimo per esercizio.
 - **Verifica:** con dati di prova il grafico mostra i punti corretti; leggibile su telefono.
 
-## Fase 14 — Installabile e offline  [ ]
+## Fase 14 — Installabile e offline  [x]
 - `manifest.json`, icone, service worker: l'app si aggiunge alla schermata Home e funziona senza internet.
 - **Verifica:** "Aggiungi a schermata Home" funziona; in modalità aereo l'app si apre e mostra i dati.
 

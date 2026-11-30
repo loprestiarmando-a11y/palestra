@@ -56,3 +56,8 @@ window.addEventListener('hashchange', () => {
 // Avvio
 mostraSezione(sezioneAttuale());
 ripristinaTimer();
+
+// Funzionamento offline: registra il service worker (percorso relativo, va bene anche su GitHub Pages)
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch((errore) => console.warn('Service worker non registrato:', errore));
+}
