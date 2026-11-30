@@ -219,6 +219,22 @@ fieldset { border: 0; padding: 0; margin: 0 0 var(--spazio-m); }
 
 .griglia-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spazio-s); }
 
+/* Scelte brevi (numeri, sì/no) affiancate in riga */
+.scelte--riga > .scelte { grid-template-columns: repeat(auto-fit, minmax(56px, 1fr)); }
+.scelte--riga .scelta { justify-content: center; }
+
+/* Riepilogo del profilo */
+.riepilogo__riga {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spazio-m);
+  padding: var(--spazio-s) 0;
+  border-bottom: 1px solid var(--colore-bordo);
+}
+.riepilogo__riga:last-child { border-bottom: 0; }
+.riepilogo__riga > span { color: var(--colore-testo-tenue); flex-shrink: 0; }
+.riepilogo__riga > strong { text-align: right; font-weight: 600; }
+
 /* ---------- Barra di navigazione in basso ---------- */
 .barra {
   position: fixed;

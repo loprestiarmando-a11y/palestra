@@ -20,7 +20,7 @@ Alla fine di ogni fase: commit git e `[x]` qui sotto.
 - Pagina `tests/test.html` con i primi test.
 - **Verifica:** test verdi; dato salvato → ricarico la pagina → c'è ancora; esporto un file, cancello i dati, importo → tutto torna.
 
-## Fase 3 — Questionario  [ ]
+## Fase 3 — Questionario  [x]
 - Form a passi (un argomento per schermata): dati fisici, obiettivo (ipertrofia/forza/dimagrimento/ricomposizione), livello, giorni e durata, attrezzi, infortuni e condizioni mediche (screening ispirato al PAR-Q+), alimentazione (onnivoro/vegetariano/vegano, intolleranze, allergie, cibi esclusi, numero pasti).
 - Validazione (es. età 16–90, valori plausibili) con messaggi chiari.
 - **Verifica:** compilo tutto dal telefono → riapro → i dati sono precompilati; un valore impossibile viene bloccato con spiegazione; una condizione medica seria mostra l'invito a consultare il medico.

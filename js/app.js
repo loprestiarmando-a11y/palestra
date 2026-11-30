@@ -3,6 +3,7 @@
 // così il tasto "indietro" del telefono funziona e il ricaricamento resta sulla stessa sezione.
 
 import { disegnaBackup } from './backup.js';
+import { disegnaQuestionario } from './questionario.js';
 
 const SEZIONI = ['profilo', 'scheda', 'alimentazione', 'diario', 'progressi'];
 const SEZIONE_INIZIALE = 'profilo';
@@ -10,6 +11,7 @@ const SEZIONE_INIZIALE = 'profilo';
 // Funzione che "disegna" ogni sezione quando viene aperta
 const disegnatori = {
   profilo: () => {
+    disegnaQuestionario(document.getElementById('profilo-contenuto'));
     disegnaBackup(document.getElementById('profilo-backup'), () => mostraSezione(sezioneAttuale()));
   },
 };
