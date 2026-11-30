@@ -174,6 +174,7 @@ function componiGiornata(p, indiceGiorno, permessi, piano) {
   // Le porzioni si adattano al fabbisogno: più grandi per chi ha bisogno di più energia, più piccole per chi ne ha bisogno meno.
   const scala = piano.kcal / 2500;
   const contatori = {};
+  const usatiNelGiorno = new Set();
   const pasti = (SEQUENZA_PASTI[p.pasti] ?? SEQUENZA_PASTI[4]).map((tipo) => {
     const modello = PASTI_TIPO[tipo];
     const usatiNelPasto = new Set();
@@ -186,17 +187,21 @@ function componiGiornata(p, indiceGiorno, permessi, piano) {
           ? magri
           : [...pool].sort((x, y) => quotaProteica(y) - quotaProteica(x)).slice(0, 3);
       }
-      if (richiesta < 0.18) {
+      if (richiesta < 0.18 && [...REGOLA_PROTEINE, ...REGOLA_CALORIE].includes(ruolo)) {
         const soglia = REGOLA_PROTEINE.includes(ruolo) ? 0.45 : 0.12;
         const pocoProteici = pool.filter((c) => quotaProteica(c) <= soglia);
         if (pocoProteici.length >= 2) pool = pocoProteici;
       }
+      // evitare lo stesso alimento due volte nella giornata, se ci sono alternative
+      const nuovi = pool.filter((c) => !usatiNelGiorno.has(c.id));
+      if (nuovi.length) pool = nuovi;
       if (!pool.length) continue;
       const k = contatori[ruolo] ?? 0;
       contatori[ruolo] = k + 1;
       // giorni diversi → alimenti diversi; due usi nello stesso giorno → alimenti diversi
-      const cibo = pool[(indiceGiorno * 3 + k * 7) % pool.length];
+      const cibo = pool[(indiceGiorno * 3 + k * Math.max(1, Math.floor(pool.length / 2))) % pool.length];
       usatiNelPasto.add(cibo.id);
+      usatiNelGiorno.add(cibo.id);
       const min = cibo.porzione[0] * Math.min(1, scala) * (richiesta < 0.18 && REGOLA_PROTEINE.includes(ruolo) ? 0.5 : 1);
       const max = cibo.porzione[1] * Math.max(1, scala);
       // frutta e verdura partono dalla porzione minima, il resto da metà porzione

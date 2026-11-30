@@ -83,6 +83,16 @@ test('le tre giornate non sono identiche', () => {
   vero(firma(g[0]) !== firma(g[1]) && firma(g[1]) !== firma(g[2]));
 });
 
+test('nessun alimento ripetuto due volte nello stesso giorno (frutta, verdura, proteine)', () => {
+  for (const p of Object.values(PROFILI)) {
+    for (const g of generaGiornate(p, pianoCalorico(p))) {
+      const ids = g.pasti.flatMap((x) => x.alimenti.map((a) => a.id)).filter((id) => id !== 'olio');
+      const doppi = ids.filter((id, i) => ids.indexOf(id) !== i);
+      vero(doppi.length === 0, `${p.dieta} ${g.nome}: ${doppi.join(',')}`);
+    }
+  }
+});
+
 test('grammature in multipli di 5', () => {
   for (const g of generaGiornate(base, pianoCalorico(base))) {
     for (const x of g.pasti.flatMap((y) => y.alimenti)) vero(x.g % 5 === 0, `${x.id}: ${x.g}`);

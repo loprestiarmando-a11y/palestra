@@ -55,7 +55,7 @@ Alla fine di ogni fase: commit git e `[x]` qui sotto.
 - Generatore di 3 giornate di esempio che rispettano preferenze ed esclusioni.
 - **Verifica:** test: ogni giornata è entro ±10% delle calorie e delle proteine obiettivo; con "vegano" non compare nessun prodotto animale; con un'allergia l'alimento non compare mai.
 
-## Fase 10 — Pagina Alimentazione  [ ]
+## Fase 10 — Pagina Alimentazione  [x]
 - Calorie e macro in evidenza, giornate di esempio con grammature, consigli generali (idratazione, fibre, distribuzione proteine nei pasti).
 - **Verifica:** dal telefono leggo il piano; cambio preferenza nel profilo → il piano si aggiorna.
 

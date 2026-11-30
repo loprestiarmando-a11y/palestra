@@ -20,6 +20,7 @@
   --colore-errore: #ff7b72;
   --colore-errore-sfondo: #2d1615;
   --colore-ok: #4cc38a;
+  --colore-carboidrati: #6ea8fe;
 
   /* Testo */
   --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -261,6 +262,23 @@ fieldset { border: 0; padding: 0; margin: 0 0 var(--spazio-m); }
   border-radius: 6px; padding: 1px 6px; vertical-align: middle;
 }
 details.card > summary { cursor: pointer; min-height: var(--tocco-min); display: flex; align-items: center; }
+
+/* ---------- Alimentazione ---------- */
+.piano__kcal { font-size: var(--testo-grande); margin-bottom: var(--spazio-xs); }
+.piano__kcal strong { font-size: 36px; color: var(--colore-primario); }
+.macro { margin: var(--spazio-m) 0; }
+.macro__testa { display: flex; justify-content: space-between; }
+.macro__barra { height: 10px; background: var(--colore-superficie-2); border-radius: 5px; overflow: hidden; margin: var(--spazio-xs) 0; }
+.macro__barra > span { display: block; height: 100%; }
+.macro--proteine { background: var(--colore-primario); }
+.macro--carboidrati { background: var(--colore-carboidrati); }
+.macro--grassi { background: var(--colore-avviso); }
+details.giornata > summary { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; }
+.giornata h4 { margin: var(--spazio-m) 0 var(--spazio-xs); }
+.lista-alimenti { list-style: none; margin: 0; padding: 0; }
+.lista-alimenti li { display: flex; justify-content: space-between; gap: var(--spazio-m); padding: 6px 0; border-bottom: 1px solid var(--colore-bordo); }
+.consigli { padding-left: 20px; margin: 0; }
+.consigli li { margin-bottom: var(--spazio-s); }
 
 /* ---------- Barra di navigazione in basso ---------- */
 .barra {
