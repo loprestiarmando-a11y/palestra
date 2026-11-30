@@ -59,7 +59,7 @@ Alla fine di ogni fase: commit git e `[x]` qui sotto.
 - Calorie e macro in evidenza, giornate di esempio con grammature, consigli generali (idratazione, fibre, distribuzione proteine nei pasti).
 - **Verifica:** dal telefono leggo il piano; cambio preferenza nel profilo → il piano si aggiorna.
 
-## Fase 11 — Diario allenamenti  [ ]
+## Fase 11 — Diario allenamenti  [x]
 - Per ogni seduta: segno carico e ripetizioni di ogni serie; storico consultabile.
 - Progressione "doppia": raggiunto il massimo delle ripetizioni a RIR corretto → suggerisce di aumentare il carico.
 - **Verifica:** test sulla regola di progressione; registro due allenamenti finti → il secondo mostra il suggerimento giusto.

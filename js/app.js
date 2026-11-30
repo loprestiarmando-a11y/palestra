@@ -6,6 +6,7 @@ import { disegnaBackup } from './backup.js';
 import { disegnaQuestionario } from './questionario.js';
 import { disegnaScheda } from './scheda.js';
 import { disegnaAlimentazione } from './alimentazione.js';
+import { disegnaDiario } from './diario.js';
 
 const SEZIONI = ['profilo', 'scheda', 'alimentazione', 'diario', 'progressi'];
 const SEZIONE_INIZIALE = 'profilo';
@@ -18,6 +19,7 @@ const disegnatori = {
   },
   scheda: () => disegnaScheda(document.getElementById('scheda-contenuto')),
   alimentazione: () => disegnaAlimentazione(document.getElementById('alimentazione-contenuto')),
+  diario: () => disegnaDiario(document.getElementById('diario-contenuto')),
 };
 
 function sezioneAttuale() {

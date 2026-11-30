@@ -280,6 +280,19 @@ details.giornata > summary { display: flex; flex-direction: column; align-items:
 .consigli { padding-left: 20px; margin: 0; }
 .consigli li { margin-bottom: var(--spazio-s); }
 
+/* ---------- Diario ---------- */
+.suggerimento { font-size: var(--testo-piccolo); }
+.serie-intestazione, .serie-riga {
+  display: grid;
+  grid-template-columns: 48px 1fr 1fr;
+  gap: var(--spazio-s);
+  align-items: center;
+}
+.serie-intestazione { font-size: var(--testo-piccolo); color: var(--colore-testo-tenue); margin-bottom: var(--spazio-xs); }
+.serie-riga { margin-bottom: var(--spazio-s); }
+.serie-numero { text-align: center; font-weight: 600; }
+.esercizio-diario .campo { margin-top: var(--spazio-m); }
+
 /* ---------- Barra di navigazione in basso ---------- */
 .barra {
   position: fixed;
