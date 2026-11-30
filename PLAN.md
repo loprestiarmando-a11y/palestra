@@ -46,7 +46,7 @@ Alla fine di ogni fase: commit git e `[x]` qui sotto.
 - Mostra la settimana giorno per giorno; tocco su un esercizio → spiegazione; pulsante "Rigenera" e "Sostituisci esercizio".
 - **Verifica:** dal telefono vedo la mia scheda, leggibile senza zoom; dopo il ricaricamento la scheda è la stessa (salvata).
 
-## Fase 8 — Calcolo nutrizionale  [ ]
+## Fase 8 — Calcolo nutrizionale  [x]
 - Metabolismo basale, dispendio giornaliero, calorie obiettivo, proteine/grassi/carboidrati, con limiti di sicurezza.
 - **Verifica:** test con esempi calcolati a mano (es. uomo 30 anni, 80 kg, 180 cm) → risultati uguali entro 1 kcal; le calorie non scendono mai sotto la soglia di sicurezza.
 
