@@ -87,7 +87,7 @@ export function disegnaAlimentazione(contenitore) {
       <ul class="consigli">
         <li><strong>Acqua:</strong> circa ${num(piano.acqua, 1)} litri al giorno in tutto (bevande e cibi); di più nei giorni di allenamento e quando fa caldo.</li>
         <li><strong>Fibre:</strong> almeno ${num(piano.fibre)} g al giorno: verdura, frutta, legumi e cereali integrali.</li>
-        <li><strong>Proteine nei pasti:</strong> distribuiscile in più pasti, circa ${num(piano.proteinePerPasto)} g per pasto.</li>
+        <li><strong>Proteine nei pasti:</strong> distribuiscile in più pasti, circa ${num(piano.proteinePerPasto[0])}–${num(piano.proteinePerPasto[1])} g per pasto, ogni 3–4 ore.</li>
         <li><strong>Grassi saturi:</strong> meno di ${num(piano.saturiMaxG)} g al giorno; preferisci olio extravergine, frutta secca e pesce.</li>
         <li><strong>Movimento:</strong> oltre ai pesi, l'OMS consiglia ${aerMin}–${aerMax} minuti a settimana di attività aerobica moderata (es. camminata veloce).</li>
       </ul>

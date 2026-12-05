@@ -99,7 +99,10 @@ export function pianoCalorico(p) {
     carboidrati: Math.round(carboidrati),
     fibre: Math.round(Math.max(N.fibre.minimo, (kcal / 1000) * N.fibre.per1000kcal)),
     acqua: N.acqua[p.sesso] ?? N.acqua.F,
-    proteinePerPasto: Math.round(pesoRif * N.proteinePerPasto),
+    // 0,25–0,40 g/kg per pasto, entro 20–40 g (ISSN)
+    proteinePerPasto: N.proteinePerPasto.gPerKg.map((gk) => Math.round(Math.min(
+      N.proteinePerPasto.grammi[1], Math.max(N.proteinePerPasto.grammi[0], gk * pesoRif),
+    ))),
     saturiMaxG: Math.round((kcal * N.saturiMassimo) / N.kcalPerGrammo.grassi),
     variazioneSettimanaleKg: Math.round(variazioneSettimanaleKg * 100) / 100,
     avvisi,

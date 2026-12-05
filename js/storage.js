@@ -3,7 +3,10 @@
 // Le funzioni accettano una "memoria" opzionale: nell'app è localStorage, nei test un finto oggetto.
 
 export const CHIAVE = 'palestra-app';
-export const VERSIONE = 1;
+export const VERSIONE = 2;
+
+/** Versione del motore che genera la scheda: se la scheda salvata è più vecchia, l'app propone di aggiornarla. */
+export const VERSIONE_MOTORE = 2;
 
 /** Dati di partenza per un utente nuovo. */
 export function datiVuoti() {
@@ -19,9 +22,17 @@ export function datiVuoti() {
 
 /**
  * Migrazioni: per ogni versione vecchia, una funzione che porta i dati alla versione successiva.
- * Esempio futuro:  1: (d) => ({ ...d, versione: 2, nuovoCampo: [] })
+ * Non si perde mai nulla: profilo, diario, pesi e impostazioni restano com'erano.
  */
-const MIGRAZIONI = {};
+const MIGRAZIONI = {
+  // v1 → v2 (app versione 2): la scheda salvata viene marcata come generata dal motore vecchio,
+  // così l'app propone di aggiornarla con le regole nuove (il diario resta intatto).
+  1: (d) => ({
+    ...d,
+    versione: 2,
+    scheda: d.scheda ? { ...d.scheda, versioneMotore: d.scheda.versioneMotore ?? 1 } : d.scheda,
+  }),
+};
 
 /** Porta dati di qualunque versione nota alla versione attuale, completando i campi mancanti. */
 export function migra(dati) {

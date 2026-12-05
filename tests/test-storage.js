@@ -60,6 +60,29 @@ test('cancellaTutto svuota la memoria', () => {
   uguale(leggi(m), datiVuoti());
 });
 
+test('migrazione v1 → v2: profilo, diario e pesi restano; la scheda vecchia è marcata da aggiornare', () => {
+  const v1 = {
+    versione: 1,
+    profilo: { eta: 30, obiettivo: 'ricomposizione' },
+    scheda: { giorni: [{ nome: 'Giorno 1', esercizi: [] }] },
+    diario: [{ data: '2026-11-01', esercizi: [] }],
+    pesi: [{ data: '2026-11-01', kg: 80 }],
+    impostazioni: { bozzaDiario: null },
+  };
+  const d = migra(v1);
+  uguale(d.versione, VERSIONE);
+  uguale(d.profilo, v1.profilo);
+  uguale(d.diario, v1.diario);
+  uguale(d.pesi, v1.pesi);
+  uguale(d.scheda.versioneMotore, 1);
+  uguale(d.scheda.giorni, v1.scheda.giorni);
+});
+
+test('un backup della versione 1 si importa nella versione 2', () => {
+  const testo = JSON.stringify({ app: 'palestra', versione: 1, profilo: { eta: 40 }, diario: [], pesi: [] });
+  uguale(importaJSON(testo).versione, VERSIONE);
+});
+
 test('nome del file di backup contiene la data', () => {
   uguale(nomeFileBackup(new Date('2026-03-05T10:00:00Z')), 'palestra-backup-2026-03-05.json');
 });
