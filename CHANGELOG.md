@@ -1,5 +1,9 @@
 # Novità
 
+## Versione 2.1 — dicembre 2026
+
+- Tolta la **sagoma dei muscoli** dalle schede degli esercizi, su richiesta: restano i passaggi di esecuzione, gli errori da evitare e i disegni del movimento (inizio e fine) dove disponibili.
+
 ## Versione 2 — dicembre 2026
 
 Obiettivo: schede e piani alimentari basati sulle linee guida scientifiche, **mai generati a caso**.

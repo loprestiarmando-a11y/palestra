@@ -3,7 +3,7 @@
 // senza rete, o se la rete non risponde entro 3 secondi, si usa la copia salvata.
 // Se aggiungi un file all'app, aggiungilo anche a FILE (un test in tests/ lo controlla).
 
-const CACHE = 'palestra-v5';
+const CACHE = 'palestra-v6';
 const ATTESA_RETE_MS = 3000;
 
 const FILE = [

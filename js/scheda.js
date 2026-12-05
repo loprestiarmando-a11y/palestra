@@ -10,7 +10,7 @@ import { esercizio, MUSCOLI, ESERCIZI_EQUILIBRIO } from './data/esercizi.js';
 import { PASSI } from './data/passi-esercizi.js';
 import { bloccoSicurezza } from './sicurezza.js';
 import { htmlPerche } from './perche.js';
-import { mappaMuscoli, fotoEsercizio } from './immagini.js';
+import { fotoEsercizio } from './immagini.js';
 
 /** Crea e salva una scheda nuova per il profilo (se lo screening di sicurezza lo permette). */
 export function creaESalvaScheda(profilo) {
@@ -39,7 +39,6 @@ function htmlEsercizio(x, indiceGiorno, indice, profilo) {
       </summary>
       <div class="esercizio__dettagli">
         ${fotoEsercizio(x.id)}
-        ${mappaMuscoli(e)}
         <p><strong>Come si esegue</strong></p>
         <ol class="passi-esecuzione">${passi.map((t) => `<li>${esc(t)}</li>`).join('')}</ol>
         <p><strong>Errori da evitare</strong></p>

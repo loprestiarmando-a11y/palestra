@@ -3,7 +3,7 @@
 App web personale per la palestra, in italiano, che funziona anche offline.
 
 - **Profilo**: questionario su dati fisici, obiettivo, esperienza, giorni e durata, attrezzi, dolori e salute (ispirato al PAR-Q+), alimentazione e allergie.
-- **Scheda**: allenamento settimanale generato da regole basate su linee guida (ACSM 2026, OMS 2020) e meta-analisi, con sagoma dei muscoli, passaggi di esecuzione, disegni del movimento e settimana di scarico ogni 5.
+- **Scheda**: allenamento settimanale generato da regole basate su linee guida (ACSM 2026, OMS 2020) e meta-analisi, con passaggi di esecuzione, disegni del movimento (dove disponibili) e settimana di scarico ogni 5.
 - **Alimentazione**: calorie (Mifflin-St Jeor), macronutrienti e proteine secondo ISSN, 3 giornate di esempio con grammature e sostituti, integratori con prove solide.
 - **Diario**: carichi e ripetizioni di ogni serie, con suggerimento di progressione del carico.
 - **Timer** di recupero tra le serie.
