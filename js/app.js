@@ -9,6 +9,7 @@ import { disegnaAlimentazione } from './alimentazione.js';
 import { disegnaDiario } from './diario.js';
 import { ripristinaTimer } from './timer.js';
 import { disegnaProgressi } from './grafico.js';
+import { htmlTutteLeRegole } from './perche.js';
 
 const SEZIONI = ['profilo', 'scheda', 'alimentazione', 'diario', 'progressi'];
 const SEZIONE_INIZIALE = 'profilo';
@@ -18,6 +19,8 @@ const disegnatori = {
   profilo: () => {
     disegnaQuestionario(document.getElementById('profilo-contenuto'));
     disegnaBackup(document.getElementById('profilo-backup'), () => mostraSezione(sezioneAttuale()));
+    const regole = document.querySelector('#profilo-regole [data-regole]');
+    if (!regole.innerHTML) regole.innerHTML = htmlTutteLeRegole();
   },
   scheda: () => disegnaScheda(document.getElementById('scheda-contenuto')),
   alimentazione: () => disegnaAlimentazione(document.getElementById('alimentazione-contenuto')),

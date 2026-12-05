@@ -306,13 +306,16 @@ export function generaGiornate(p, piano, quante = 3) {
       nome: `Giornata ${d + 1}`,
       pasti: pasti.map((x) => ({
         nome: x.nome,
+        tipo: x.tipo,
         alimenti: x.voci.map((v) => ({
           id: v.cibo.id,
           nome: v.cibo.nome,
+          ruolo: v.ruolo,
           g: v.g,
           kcal: Math.round((v.cibo.kcal * v.g) / 100),
           proteine: Math.round((v.cibo.proteine * v.g) / 10) / 10,
         })),
+        totali: Object.fromEntries(Object.entries(totali(x.voci)).map(([k, val]) => [k, Math.round(val)])),
       })),
       totali: Object.fromEntries(Object.entries(t).map(([k, v]) => [k, Math.round(v)])),
     });
@@ -326,4 +329,39 @@ export function avvisiGiornate(giornate, piano) {
   if (!basse.length) return [];
   return ['Con le tue preferenze ed esclusioni le giornate di esempio restano un po’ sotto le proteine obiettivo. '
     + 'Puoi aumentare le porzioni di legumi, tofu, tempeh o latticini (se li mangi), oppure chiedere consiglio a un nutrizionista.'];
+}
+
+/**
+ * Alimenti che possono sostituirne uno nella giornata: stesso ruolo nel pasto, compatibili con il profilo.
+ * Grammi ricalcolati per avere le stesse proteine (fonti proteiche) o le stesse calorie (gli altri).
+ * Ordinati dal più simile (quote di proteine e grassi sulle calorie).
+ */
+export function sostitutiAlimento(idAlimento, ruolo, grammi, p, quanti = 4) {
+  const orig = ALIMENTI.find((c) => c.id === idAlimento);
+  if (!orig) return [];
+  const base = REGOLA_PROTEINE.includes(ruolo) ? 'proteine' : 'kcal';
+  const obiettivo = (orig[base] * grammi) / 100;
+  const quota = (c, n) => (c.kcal > 0 ? (c[n] * (n === 'grassi' ? 9 : 4)) / c.kcal : 0);
+  const distanza = (c) => Math.abs(quota(c, 'proteine') - quota(orig, 'proteine')) + Math.abs(quota(c, 'grassi') - quota(orig, 'grassi'));
+  return ALIMENTI
+    .filter((c) => c.id !== orig.id && c.ruoli.includes(ruolo) && c[base] > 0 && alimentoPermesso(c, p))
+    .map((c) => {
+      const g = Math.max(5, Math.round(((obiettivo / c[base]) * 100) / 5) * 5);
+      return {
+        id: c.id, nome: c.nome, g,
+        kcal: Math.round((c.kcal * g) / 100),
+        proteine: Math.round((c.proteine * g) / 10) / 10,
+        realistico: g <= c.porzione[1] * 1.5,
+        distanza: distanza(c),
+      };
+    })
+    .filter((x) => x.realistico)
+    .sort((a, b) => a.distanza - b.distanza || a.nome.localeCompare(b.nome))
+    .slice(0, quanti)
+    .map(({ realistico, distanza: d, ...resto }) => resto);
+}
+
+/** Su cosa si basa l'equivalenza dei sostituti per questo ruolo. */
+export function baseSostituzione(ruolo) {
+  return REGOLA_PROTEINE.includes(ruolo) ? 'proteine' : 'calorie';
 }

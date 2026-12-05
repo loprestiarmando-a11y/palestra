@@ -81,6 +81,7 @@ Legenda: ✅ verificato = scritto nella fonte · 🟡 scelta = l'app sceglie un 
 | `salute.etaMinimaPianoCalorico` | 18 | anni | piano alimentare con calorie e integratori | 🔧 pratico | — | Sotto i 18 anni l'app non calcola calorie né propone integratori: solo consigli generali e invito a parlarne con un professionista (scelta prudente). |
 | `salute.attivitaAerobica` | 150–300 | minuti a settimana di attività moderata | adulti | ✅ verificato | [oms2020](#oms2020) | OMS: 150-300 minuti di attività aerobica moderata a settimana, più rinforzo muscolare ≥2 giorni. |
 | `salute.attivitaVigorosa` | 75–150 | minuti a settimana di attività vigorosa | adulti (in alternativa alla moderata) | ✅ verificato | [oms2020](#oms2020) | OMS: in alternativa, 75-150 minuti di attività vigorosa, o una combinazione equivalente. |
+| `salute.attivitaGiovani` | 60 | minuti al giorno (media settimanale) di attività moderata-vigorosa | ragazzi dai 5 ai 17 anni | ✅ verificato | [oms2020](#oms2020) | OMS: tra i 5 e i 17 anni in media almeno 60 minuti al giorno di attività moderata-vigorosa, soprattutto aerobica, più attività che rinforzano muscoli e ossa almeno 3 giorni a settimana. |
 
 ## Bibliografia
 

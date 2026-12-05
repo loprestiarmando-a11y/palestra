@@ -21,6 +21,7 @@
   --colore-errore-sfondo: #2d1615;
   --colore-ok: #4cc38a;
   --colore-carboidrati: #6ea8fe;
+  --colore-muscolo-secondario: #a6e3c6;
 
   /* Testo */
   --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -263,6 +264,37 @@ fieldset { border: 0; padding: 0; margin: 0 0 var(--spazio-m); }
 }
 details.card > summary { cursor: pointer; min-height: var(--tocco-min); display: flex; align-items: center; }
 
+/* ---------- Perché? ---------- */
+.perche { margin-top: var(--spazio-s); border-top: 1px dashed var(--colore-bordo); }
+.perche > summary {
+  cursor: pointer; min-height: var(--tocco-min); display: flex; align-items: center;
+  color: var(--colore-primario); font-weight: 600;
+}
+.perche > summary::before { content: "?"; display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: var(--spazio-s);
+  border-radius: 50%; border: 1px solid var(--colore-primario); font-size: 13px; }
+.regola { padding: var(--spazio-s) 0; border-bottom: 1px solid var(--colore-bordo); }
+.regola:last-child { border-bottom: 0; }
+.regola p { margin-bottom: var(--spazio-xs); }
+.fonti { margin: var(--spazio-xs) 0 0; padding-left: 20px; font-size: var(--testo-piccolo); color: var(--colore-testo-tenue); }
+.fonti a { color: var(--colore-testo-tenue); }
+code { font-size: var(--testo-piccolo); }
+
+/* ---------- Immagini esercizi ---------- */
+.mappa { margin: var(--spazio-s) 0 var(--spazio-m); }
+.mappa svg { width: 100%; max-width: 320px; height: auto; display: block; margin: 0 auto; }
+.mappa__corpo { fill: var(--colore-superficie-2); stroke: var(--colore-bordo); stroke-width: 1; }
+.mappa__primario { fill: var(--colore-primario); }
+.mappa__secondario { fill: var(--colore-muscolo-secondario); }
+.mappa__testo { fill: var(--colore-testo-tenue); font-size: 11px; font-family: var(--font); }
+.mappa__legenda { display: flex; flex-wrap: wrap; gap: var(--spazio-s) var(--spazio-m); justify-content: center; font-size: var(--testo-piccolo); color: var(--colore-testo-tenue); }
+.mappa__punto { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+.mappa__punto--primario { background: var(--colore-primario); }
+.mappa__punto--secondario { background: var(--colore-muscolo-secondario); }
+.foto-esercizio { margin: var(--spazio-s) 0; }
+.foto-esercizio img { width: 100%; height: auto; border-radius: var(--raggio); background: #fff; }
+.passi-esecuzione { padding-left: 22px; margin: 0 0 var(--spazio-m); }
+.passi-esecuzione li { margin-bottom: var(--spazio-xs); }
+
 /* ---------- Alimentazione ---------- */
 .piano__kcal { font-size: var(--testo-grande); margin-bottom: var(--spazio-xs); }
 .piano__kcal strong { font-size: 36px; color: var(--colore-primario); }
@@ -277,6 +309,15 @@ details.giornata > summary { display: flex; flex-direction: column; align-items:
 .giornata h4 { margin: var(--spazio-m) 0 var(--spazio-xs); }
 .lista-alimenti { list-style: none; margin: 0; padding: 0; }
 .lista-alimenti li { display: flex; justify-content: space-between; gap: var(--spazio-m); padding: 6px 0; border-bottom: 1px solid var(--colore-bordo); }
+.lista-alimenti li.alimento { display: block; padding: 0; }
+.alimento > details > summary { display: flex; justify-content: space-between; gap: var(--spazio-m); min-height: var(--tocco-min); align-items: center; cursor: pointer; list-style: none; }
+.alimento > details > summary::-webkit-details-marker { display: none; }
+.alimento > details > summary > span { text-decoration: underline dotted var(--colore-testo-tenue); text-underline-offset: 3px; }
+.sostituti { list-style: none; margin: 0 0 var(--spazio-s); padding: 0; font-size: var(--testo-piccolo); }
+.sostituti li { display: flex; justify-content: space-between; gap: var(--spazio-s); padding: 4px 0 4px var(--spazio-m); border-left: 2px solid var(--colore-primario); margin-bottom: 4px; }
+.sostituti li > span:last-child { color: var(--colore-testo-tenue); text-align: right; }
+.integratore { border-top: 1px solid var(--colore-bordo); }
+.integratore > summary { min-height: var(--tocco-min); display: flex; align-items: center; gap: var(--spazio-s); cursor: pointer; }
 .consigli { padding-left: 20px; margin: 0; }
 .consigli li { margin-bottom: var(--spazio-s); }
 

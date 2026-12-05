@@ -3,97 +3,1116 @@
   "aggiornato": "2026-12-05",
   "nota": "Knowledge base dell'app: OGNI numero che influenza scheda e dieta sta qui. affidabilita: verificato = scritto nella fonte (testo letto); scelta = l'app sceglie un punto dentro quanto dice la fonte; debole = evidenza debole o non verificata sul testo originale; pratico = dato pratico, non scientifico.",
   "fonti": {
-    "acsm2026": { "titolo": "American College of Sports Medicine Position Stand. Resistance Training Prescription for Muscle Function, Hypertrophy, and Physical Performance in Healthy Adults: An Overview of Reviews", "autori": "Currier BS et al.", "anno": 2026, "rivista": "Med Sci Sports Exerc 58(4):851-872", "doi": "10.1249/MSS.0000000000003897", "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12965823/" },
-    "acsm2009": { "titolo": "ACSM Position Stand. Progression models in resistance training for healthy adults", "autori": "Ratamess NA et al.", "anno": 2009, "rivista": "Med Sci Sports Exerc 41(3):687-708", "doi": "10.1249/MSS.0b013e3181915670", "link": "https://pubmed.ncbi.nlm.nih.gov/19204579/" },
-    "schoenfeld2016": { "titolo": "Effects of resistance training frequency on measures of muscle hypertrophy: a systematic review and meta-analysis", "autori": "Schoenfeld BJ, Ogborn D, Krieger JW", "anno": 2016, "rivista": "Sports Med 46(11):1689-1697", "doi": "10.1007/s40279-016-0543-8", "link": "https://pubmed.ncbi.nlm.nih.gov/27102172/" },
-    "bazvalle2022": { "titolo": "A systematic review of the effects of different resistance training volumes on muscle hypertrophy", "autori": "Baz-Valle E et al.", "anno": 2022, "rivista": "J Hum Kinet 81:199-210", "doi": "10.2478/hukin-2022-0017", "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8884877/" },
-    "singer2024": { "titolo": "Give it a rest: a systematic review with Bayesian meta-analysis on the effect of inter-set rest interval duration on muscle hypertrophy", "autori": "Singer A et al.", "anno": 2024, "rivista": "Front Sports Act Living 6:1429789", "doi": "10.3389/fspor.2024.1429789", "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11349676/" },
-    "rogerson2024": { "titolo": "Deloading practices in strength and physique sports: a cross-sectional survey", "autori": "Rogerson D et al.", "anno": 2024, "rivista": "Sports Med Open 10:26", "doi": "10.1186/s40798-024-00691-y", "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10948666/" },
-    "oms2020": { "titolo": "World Health Organization 2020 guidelines on physical activity and sedentary behaviour", "autori": "Bull FC et al.", "anno": 2020, "rivista": "Br J Sports Med 54:1451-1462", "doi": "10.1136/bjsports-2020-102955", "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7719906/" },
-    "mifflin1990": { "titolo": "A new predictive equation for resting energy expenditure in healthy individuals", "autori": "Mifflin MD et al.", "anno": 1990, "rivista": "Am J Clin Nutr 51(2):241-247", "doi": "10.1093/ajcn/51.2.241", "link": "https://pubmed.ncbi.nlm.nih.gov/2305711/" },
-    "fao2004": { "titolo": "Human energy requirements. Report of a Joint FAO/WHO/UNU Expert Consultation", "autori": "FAO/WHO/UNU", "anno": 2004, "rivista": "FAO Food and Nutrition Technical Report Series 1", "link": "https://www.fao.org/4/y5686e/y5686e00.htm" },
-    "ainsworth2011": { "titolo": "2011 Compendium of Physical Activities: a second update of codes and MET values", "autori": "Ainsworth BE et al.", "anno": 2011, "rivista": "Med Sci Sports Exerc 43(8):1575-1581", "doi": "10.1249/MSS.0b013e31821ece12", "link": "https://pubmed.ncbi.nlm.nih.gov/21681120/" },
-    "hall2008": { "titolo": "What is the required energy deficit per unit weight loss?", "autori": "Hall KD", "anno": 2008, "rivista": "Int J Obes 32(3):573-576", "doi": "10.1038/sj.ijo.0803720", "link": "https://pubmed.ncbi.nlm.nih.gov/17848938/" },
-    "issnDiete2017": { "titolo": "International society of sports nutrition position stand: diets and body composition", "autori": "Aragon AA et al.", "anno": 2017, "rivista": "J Int Soc Sports Nutr 14:16", "doi": "10.1186/s12970-017-0174-y", "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5470183/" },
-    "helms2014": { "titolo": "Evidence-based recommendations for natural bodybuilding contest preparation: nutrition and supplementation", "autori": "Helms ER, Aragon AA, Fitschen PJ", "anno": 2014, "rivista": "J Int Soc Sports Nutr 11:20", "doi": "10.1186/1550-2783-11-20", "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4033492/" },
-    "iraki2019": { "titolo": "Nutrition recommendations for bodybuilders in the off-season: a narrative review", "autori": "Iraki J et al.", "anno": 2019, "rivista": "Sports (Basel) 7(7):154", "doi": "10.3390/sports7070154", "link": "https://pubmed.ncbi.nlm.nih.gov/31247944/" },
-    "nhlbi1998": { "titolo": "Clinical Guidelines on the Identification, Evaluation, and Treatment of Overweight and Obesity in Adults: The Evidence Report", "autori": "National Heart, Lung, and Blood Institute", "anno": 1998, "rivista": "NIH", "link": "https://www.ncbi.nlm.nih.gov/books/NBK2003/" },
-    "issnProteine2017": { "titolo": "International Society of Sports Nutrition Position Stand: protein and exercise", "autori": "Jäger R et al.", "anno": 2017, "rivista": "J Int Soc Sports Nutr 14:20", "doi": "10.1186/s12970-017-0177-8", "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5477153/" },
-    "issnTiming2017": { "titolo": "International society of sports nutrition position stand: nutrient timing", "autori": "Kerksick CM et al.", "anno": 2017, "rivista": "J Int Soc Sports Nutr 14:33", "doi": "10.1186/s12970-017-0189-4", "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5596471/" },
-    "morton2018": { "titolo": "A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength in healthy adults", "autori": "Morton RW et al.", "anno": 2018, "rivista": "Br J Sports Med 52(6):376-384", "doi": "10.1136/bjsports-2017-097608", "link": "https://pubmed.ncbi.nlm.nih.gov/28698222/" },
-    "issnCreatina2017": { "titolo": "International Society of Sports Nutrition position stand: safety and efficacy of creatine supplementation in exercise, sport, and medicine", "autori": "Kreider RB et al.", "anno": 2017, "rivista": "J Int Soc Sports Nutr 14:18", "doi": "10.1186/s12970-017-0173-z", "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5469049/" },
-    "issnCaffeina2021": { "titolo": "International society of sports nutrition position stand: caffeine and exercise performance", "autori": "Guest NS et al.", "anno": 2021, "rivista": "J Int Soc Sports Nutr 18:1", "doi": "10.1186/s12970-020-00383-4", "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7777221/" },
-    "efsa2015": { "titolo": "Scientific Opinion on the safety of caffeine", "autori": "EFSA NDA Panel", "anno": 2015, "rivista": "EFSA Journal 13(5):4102", "doi": "10.2903/j.efsa.2015.4102", "link": "https://www.efsa.europa.eu/en/efsajournal/pub/4102" },
-    "issnOmega3_2025": { "titolo": "International Society of Sports Nutrition Position Stand: Long-Chain Omega-3 Polyunsaturated Fatty Acids", "autori": "Jäger R et al.", "anno": 2025, "rivista": "J Int Soc Sports Nutr 22(1)", "doi": "10.1080/15502783.2024.2441775", "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11737053/" },
-    "issnHmb2025": { "titolo": "International society of sports nutrition position stand: β-hydroxy-β-methylbutyrate (HMB)", "autori": "Rathmacher JA et al.", "anno": 2025, "rivista": "J Int Soc Sports Nutr 22(1):2434734", "doi": "10.1080/15502783.2024.2434734", "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11740297/" },
-    "larn2024": { "titolo": "LARN – Livelli di Assunzione di Riferimento di Nutrienti ed energia per la popolazione italiana, V revisione", "autori": "SINU", "anno": 2024, "rivista": "Società Italiana di Nutrizione Umana", "link": "https://sinu.it/larn/" },
-    "efsa2010acqua": { "titolo": "Scientific Opinion on Dietary Reference Values for water", "autori": "EFSA NDA Panel", "anno": 2010, "rivista": "EFSA Journal 8(3):1459", "doi": "10.2903/j.efsa.2010.1459", "link": "https://www.efsa.europa.eu/en/efsajournal/pub/1459" },
-    "regUE1169": { "titolo": "Regolamento (UE) n. 1169/2011 relativo alla fornitura di informazioni sugli alimenti ai consumatori (Allegati II e XIV)", "autori": "Unione Europea", "anno": 2011, "rivista": "Gazzetta ufficiale dell'Unione europea L 304", "link": "https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32011R1169" },
-    "parq2023": { "titolo": "PAR-Q+ (Physical Activity Readiness Questionnaire for Everyone)", "autori": "Warburton DER et al., PAR-Q+ Collaboration", "anno": 2023, "rivista": "Health Fit J Can", "link": "https://eparmedx.com/" },
-    "crea": { "titolo": "Tabelle di composizione degli alimenti", "autori": "CREA – Centro di ricerca Alimenti e Nutrizione", "anno": 2019, "rivista": "CREA", "link": "https://www.alimentinutrizione.it/tabelle-nutrizionali" }
+    "acsm2026": {
+      "titolo": "American College of Sports Medicine Position Stand. Resistance Training Prescription for Muscle Function, Hypertrophy, and Physical Performance in Healthy Adults: An Overview of Reviews",
+      "autori": "Currier BS et al.",
+      "anno": 2026,
+      "rivista": "Med Sci Sports Exerc 58(4):851-872",
+      "doi": "10.1249/MSS.0000000000003897",
+      "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12965823/"
+    },
+    "acsm2009": {
+      "titolo": "ACSM Position Stand. Progression models in resistance training for healthy adults",
+      "autori": "Ratamess NA et al.",
+      "anno": 2009,
+      "rivista": "Med Sci Sports Exerc 41(3):687-708",
+      "doi": "10.1249/MSS.0b013e3181915670",
+      "link": "https://pubmed.ncbi.nlm.nih.gov/19204579/"
+    },
+    "schoenfeld2016": {
+      "titolo": "Effects of resistance training frequency on measures of muscle hypertrophy: a systematic review and meta-analysis",
+      "autori": "Schoenfeld BJ, Ogborn D, Krieger JW",
+      "anno": 2016,
+      "rivista": "Sports Med 46(11):1689-1697",
+      "doi": "10.1007/s40279-016-0543-8",
+      "link": "https://pubmed.ncbi.nlm.nih.gov/27102172/"
+    },
+    "bazvalle2022": {
+      "titolo": "A systematic review of the effects of different resistance training volumes on muscle hypertrophy",
+      "autori": "Baz-Valle E et al.",
+      "anno": 2022,
+      "rivista": "J Hum Kinet 81:199-210",
+      "doi": "10.2478/hukin-2022-0017",
+      "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8884877/"
+    },
+    "singer2024": {
+      "titolo": "Give it a rest: a systematic review with Bayesian meta-analysis on the effect of inter-set rest interval duration on muscle hypertrophy",
+      "autori": "Singer A et al.",
+      "anno": 2024,
+      "rivista": "Front Sports Act Living 6:1429789",
+      "doi": "10.3389/fspor.2024.1429789",
+      "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11349676/"
+    },
+    "rogerson2024": {
+      "titolo": "Deloading practices in strength and physique sports: a cross-sectional survey",
+      "autori": "Rogerson D et al.",
+      "anno": 2024,
+      "rivista": "Sports Med Open 10:26",
+      "doi": "10.1186/s40798-024-00691-y",
+      "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10948666/"
+    },
+    "oms2020": {
+      "titolo": "World Health Organization 2020 guidelines on physical activity and sedentary behaviour",
+      "autori": "Bull FC et al.",
+      "anno": 2020,
+      "rivista": "Br J Sports Med 54:1451-1462",
+      "doi": "10.1136/bjsports-2020-102955",
+      "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7719906/"
+    },
+    "mifflin1990": {
+      "titolo": "A new predictive equation for resting energy expenditure in healthy individuals",
+      "autori": "Mifflin MD et al.",
+      "anno": 1990,
+      "rivista": "Am J Clin Nutr 51(2):241-247",
+      "doi": "10.1093/ajcn/51.2.241",
+      "link": "https://pubmed.ncbi.nlm.nih.gov/2305711/"
+    },
+    "fao2004": {
+      "titolo": "Human energy requirements. Report of a Joint FAO/WHO/UNU Expert Consultation",
+      "autori": "FAO/WHO/UNU",
+      "anno": 2004,
+      "rivista": "FAO Food and Nutrition Technical Report Series 1",
+      "link": "https://www.fao.org/4/y5686e/y5686e00.htm"
+    },
+    "ainsworth2011": {
+      "titolo": "2011 Compendium of Physical Activities: a second update of codes and MET values",
+      "autori": "Ainsworth BE et al.",
+      "anno": 2011,
+      "rivista": "Med Sci Sports Exerc 43(8):1575-1581",
+      "doi": "10.1249/MSS.0b013e31821ece12",
+      "link": "https://pubmed.ncbi.nlm.nih.gov/21681120/"
+    },
+    "hall2008": {
+      "titolo": "What is the required energy deficit per unit weight loss?",
+      "autori": "Hall KD",
+      "anno": 2008,
+      "rivista": "Int J Obes 32(3):573-576",
+      "doi": "10.1038/sj.ijo.0803720",
+      "link": "https://pubmed.ncbi.nlm.nih.gov/17848938/"
+    },
+    "issnDiete2017": {
+      "titolo": "International society of sports nutrition position stand: diets and body composition",
+      "autori": "Aragon AA et al.",
+      "anno": 2017,
+      "rivista": "J Int Soc Sports Nutr 14:16",
+      "doi": "10.1186/s12970-017-0174-y",
+      "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5470183/"
+    },
+    "helms2014": {
+      "titolo": "Evidence-based recommendations for natural bodybuilding contest preparation: nutrition and supplementation",
+      "autori": "Helms ER, Aragon AA, Fitschen PJ",
+      "anno": 2014,
+      "rivista": "J Int Soc Sports Nutr 11:20",
+      "doi": "10.1186/1550-2783-11-20",
+      "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4033492/"
+    },
+    "iraki2019": {
+      "titolo": "Nutrition recommendations for bodybuilders in the off-season: a narrative review",
+      "autori": "Iraki J et al.",
+      "anno": 2019,
+      "rivista": "Sports (Basel) 7(7):154",
+      "doi": "10.3390/sports7070154",
+      "link": "https://pubmed.ncbi.nlm.nih.gov/31247944/"
+    },
+    "nhlbi1998": {
+      "titolo": "Clinical Guidelines on the Identification, Evaluation, and Treatment of Overweight and Obesity in Adults: The Evidence Report",
+      "autori": "National Heart, Lung, and Blood Institute",
+      "anno": 1998,
+      "rivista": "NIH",
+      "link": "https://www.ncbi.nlm.nih.gov/books/NBK2003/"
+    },
+    "issnProteine2017": {
+      "titolo": "International Society of Sports Nutrition Position Stand: protein and exercise",
+      "autori": "Jäger R et al.",
+      "anno": 2017,
+      "rivista": "J Int Soc Sports Nutr 14:20",
+      "doi": "10.1186/s12970-017-0177-8",
+      "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5477153/"
+    },
+    "issnTiming2017": {
+      "titolo": "International society of sports nutrition position stand: nutrient timing",
+      "autori": "Kerksick CM et al.",
+      "anno": 2017,
+      "rivista": "J Int Soc Sports Nutr 14:33",
+      "doi": "10.1186/s12970-017-0189-4",
+      "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5596471/"
+    },
+    "morton2018": {
+      "titolo": "A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength in healthy adults",
+      "autori": "Morton RW et al.",
+      "anno": 2018,
+      "rivista": "Br J Sports Med 52(6):376-384",
+      "doi": "10.1136/bjsports-2017-097608",
+      "link": "https://pubmed.ncbi.nlm.nih.gov/28698222/"
+    },
+    "issnCreatina2017": {
+      "titolo": "International Society of Sports Nutrition position stand: safety and efficacy of creatine supplementation in exercise, sport, and medicine",
+      "autori": "Kreider RB et al.",
+      "anno": 2017,
+      "rivista": "J Int Soc Sports Nutr 14:18",
+      "doi": "10.1186/s12970-017-0173-z",
+      "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5469049/"
+    },
+    "issnCaffeina2021": {
+      "titolo": "International society of sports nutrition position stand: caffeine and exercise performance",
+      "autori": "Guest NS et al.",
+      "anno": 2021,
+      "rivista": "J Int Soc Sports Nutr 18:1",
+      "doi": "10.1186/s12970-020-00383-4",
+      "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7777221/"
+    },
+    "efsa2015": {
+      "titolo": "Scientific Opinion on the safety of caffeine",
+      "autori": "EFSA NDA Panel",
+      "anno": 2015,
+      "rivista": "EFSA Journal 13(5):4102",
+      "doi": "10.2903/j.efsa.2015.4102",
+      "link": "https://www.efsa.europa.eu/en/efsajournal/pub/4102"
+    },
+    "issnOmega3_2025": {
+      "titolo": "International Society of Sports Nutrition Position Stand: Long-Chain Omega-3 Polyunsaturated Fatty Acids",
+      "autori": "Jäger R et al.",
+      "anno": 2025,
+      "rivista": "J Int Soc Sports Nutr 22(1)",
+      "doi": "10.1080/15502783.2024.2441775",
+      "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11737053/"
+    },
+    "issnHmb2025": {
+      "titolo": "International society of sports nutrition position stand: β-hydroxy-β-methylbutyrate (HMB)",
+      "autori": "Rathmacher JA et al.",
+      "anno": 2025,
+      "rivista": "J Int Soc Sports Nutr 22(1):2434734",
+      "doi": "10.1080/15502783.2024.2434734",
+      "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11740297/"
+    },
+    "larn2024": {
+      "titolo": "LARN – Livelli di Assunzione di Riferimento di Nutrienti ed energia per la popolazione italiana, V revisione",
+      "autori": "SINU",
+      "anno": 2024,
+      "rivista": "Società Italiana di Nutrizione Umana",
+      "link": "https://sinu.it/larn/"
+    },
+    "efsa2010acqua": {
+      "titolo": "Scientific Opinion on Dietary Reference Values for water",
+      "autori": "EFSA NDA Panel",
+      "anno": 2010,
+      "rivista": "EFSA Journal 8(3):1459",
+      "doi": "10.2903/j.efsa.2010.1459",
+      "link": "https://www.efsa.europa.eu/en/efsajournal/pub/1459"
+    },
+    "regUE1169": {
+      "titolo": "Regolamento (UE) n. 1169/2011 relativo alla fornitura di informazioni sugli alimenti ai consumatori (Allegati II e XIV)",
+      "autori": "Unione Europea",
+      "anno": 2011,
+      "rivista": "Gazzetta ufficiale dell'Unione europea L 304",
+      "link": "https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32011R1169"
+    },
+    "parq2023": {
+      "titolo": "PAR-Q+ (Physical Activity Readiness Questionnaire for Everyone)",
+      "autori": "Warburton DER et al., PAR-Q+ Collaboration",
+      "anno": 2023,
+      "rivista": "Health Fit J Can",
+      "link": "https://eparmedx.com/"
+    },
+    "crea": {
+      "titolo": "Tabelle di composizione degli alimenti",
+      "autori": "CREA – Centro di ricerca Alimenti e Nutrizione",
+      "anno": 2019,
+      "rivista": "CREA",
+      "link": "https://www.alimentinutrizione.it/tabelle-nutrizionali"
+    }
   },
   "regole": [
-    { "id": "allenamento.frequenzaMinimaMuscolo", "valore": 2, "unita": "sedute a settimana per gruppo muscolare", "siApplicaA": "tutti", "fonti": ["acsm2026", "oms2020", "schoenfeld2016"], "affidabilita": "verificato", "spiegazione": "Ogni gruppo muscolare principale va allenato almeno 2 volte a settimana: è la raccomandazione principale dell'ACSM 2026 e dell'OMS." },
-    { "id": "allenamento.divisioni", "valore": { "2": "fullbody", "3": "fullbody", "4": "upperlower", "5": "ibrida", "6": "ppl" }, "unita": "divisione per giorni di allenamento con i pesi", "siApplicaA": "intermedi e avanzati (principianti e obiettivo salute: vedi giorniMassimiPesi)", "fonti": ["acsm2026", "acsm2009"], "affidabilita": "scelta", "spiegazione": "A parità di serie totali la frequenza non cambia l'ipertrofia (ACSM 2026): la divisione serve a far stare ogni muscolo ≥2 volte a settimana dentro il tempo disponibile." },
-    { "id": "allenamento.giorniMassimiPesi", "valore": { "principiante": 4, "intermedio": 6, "avanzato": 6, "salute": 3 }, "unita": "giorni a settimana con i pesi", "siApplicaA": "per livello; 'salute' per l'obiettivo salute", "fonti": ["acsm2026", "acsm2009"], "affidabilita": "scelta", "spiegazione": "Per chi inizia e per l'obiettivo salute l'app limita i giorni con i pesi (gli altri restano per attività aerobica e recupero): ACSM 2026 mette sostenibilità e aderenza al primo posto e mostra che anche poche sedute danno grandi benefici." },
-    { "id": "allenamento.volumeSettimanale.principiante", "valore": [10, 12], "unita": "serie a settimana per gruppo muscolare", "siApplicaA": "principianti (obiettivi forza, massa, dimagrimento, ricomposizione)", "fonti": ["acsm2026", "bazvalle2022"], "affidabilita": "scelta", "spiegazione": "L'ipertrofia migliora con ≥10 serie a settimana per gruppo muscolare (ACSM 2026). Chi inizia parte dal minimo." },
-    { "id": "allenamento.volumeSettimanale.intermedio", "valore": [12, 16], "unita": "serie a settimana per gruppo muscolare", "siApplicaA": "intermedi", "fonti": ["acsm2026", "bazvalle2022"], "affidabilita": "scelta", "spiegazione": "Centro dell'intervallo in cui l'ACSM 2026 vede ancora benefici crescenti (fino a ~18-20 serie)." },
-    { "id": "allenamento.volumeSettimanale.avanzato", "valore": [14, 20], "unita": "serie a settimana per gruppo muscolare", "siApplicaA": "avanzati", "fonti": ["acsm2026", "bazvalle2022"], "affidabilita": "scelta", "spiegazione": "Parte alta dell'intervallo: oltre ~18-20 serie i benefici si appiattiscono (ACSM 2026)." },
-    { "id": "allenamento.volumeSalute", "valore": [4, 10], "unita": "serie a settimana per gruppo muscolare", "siApplicaA": "obiettivo salute", "fonti": ["acsm2026", "oms2020"], "affidabilita": "scelta", "spiegazione": "Minimo 4 = 2 sedute × almeno 2 serie per esercizio (ACSM 2026). Massimo 10: per la salute bastano dosi moderate; i benefici arrivano già con poco ('dosi minime', ACSM 2026)." },
-    { "id": "allenamento.volumeMinimo", "valore": 10, "unita": "serie a settimana per gruppo muscolare", "siApplicaA": "obiettivi forza, massa, dimagrimento, ricomposizione", "fonti": ["acsm2026"], "affidabilita": "verificato", "spiegazione": "Soglia di ≥10 serie a settimana per gruppo muscolare (ACSM 2026)." },
-    { "id": "allenamento.volumeMassimo", "valore": 20, "unita": "serie a settimana per gruppo muscolare", "siApplicaA": "tutti", "fonti": ["acsm2026"], "affidabilita": "verificato", "spiegazione": "Oltre ~18-20 serie a settimana i benefici si appiattiscono (ACSM 2026)." },
-    { "id": "allenamento.contaSecondario", "valore": 0.5, "unita": "serie conteggiata per i muscoli secondari", "siApplicaA": "conteggio del volume", "fonti": [], "affidabilita": "pratico", "spiegazione": "Convenzione di conteggio dell'app: una serie vale 1 per il muscolo principale e 0,5 per quelli che lavorano in modo secondario." },
-    { "id": "allenamento.seriePerEsercizio.principiante", "valore": [2, 3], "unita": "serie per esercizio in una seduta", "siApplicaA": "principianti", "fonti": ["acsm2026"], "affidabilita": "verificato", "spiegazione": "Almeno 2 serie per esercizio; per la forza 2-3 serie (ACSM 2026)." },
-    { "id": "allenamento.seriePerEsercizio.intermedio", "valore": [2, 4], "unita": "serie per esercizio in una seduta", "siApplicaA": "intermedi", "fonti": ["acsm2026"], "affidabilita": "scelta", "spiegazione": "Almeno 2 serie per esercizio (ACSM 2026); oltre le 2-3 i benefici crescono sempre meno." },
-    { "id": "allenamento.seriePerEsercizio.avanzato", "valore": [3, 5], "unita": "serie per esercizio in una seduta", "siApplicaA": "avanzati", "fonti": ["acsm2026", "acsm2009"], "affidabilita": "scelta", "spiegazione": "Gli avanzati usano più serie per esercizio (ACSM 2009: 3-6); ACSM 2026: più di 2 serie può dare benefici aggiuntivi, sempre più piccoli." },
-    { "id": "allenamento.ripetizioni.ipertrofia.principiante", "valore": { "fondamentale": [8, 12], "complementare": [10, 15] }, "unita": "ripetizioni per serie", "siApplicaA": "principianti con obiettivo massa, dimagrimento o ricomposizione", "fonti": ["acsm2026", "acsm2009"], "affidabilita": "scelta", "spiegazione": "Per l'ipertrofia carichi dal 30% al 100% 1RM danno risultati simili se lo sforzo è alto (ACSM 2026); l'app usa carichi moderati, più facili da gestire (ACSM 2009: 8-12 per principianti)." },
-    { "id": "allenamento.ripetizioni.ipertrofia.intermedio", "valore": { "fondamentale": [8, 12], "complementare": [10, 15] }, "unita": "ripetizioni per serie", "siApplicaA": "intermedi con obiettivo massa, dimagrimento o ricomposizione", "fonti": ["acsm2026", "acsm2009"], "affidabilita": "scelta", "spiegazione": "Come per i principianti: intervallo moderato dentro quello efficace (30-100% 1RM, ACSM 2026)." },
-    { "id": "allenamento.ripetizioni.ipertrofia.avanzato", "valore": { "fondamentale": [6, 10], "complementare": [10, 15] }, "unita": "ripetizioni per serie", "siApplicaA": "avanzati con obiettivo massa, dimagrimento o ricomposizione", "fonti": ["acsm2026", "acsm2009"], "affidabilita": "scelta", "spiegazione": "Gli avanzati usano anche carichi più alti nei fondamentali (ACSM 2009: prevalenza 6-12 ripetizioni)." },
-    { "id": "allenamento.ripetizioni.forza.principiante", "valore": { "fondamentale": [6, 8], "complementare": [8, 12] }, "unita": "ripetizioni per serie", "siApplicaA": "principianti con obiettivo forza", "fonti": ["acsm2026"], "affidabilita": "scelta", "spiegazione": "La forza migliora con carichi ≥80% 1RM (ACSM 2026); 6-8 ripetizioni corrispondono circa all'80% 1RM. La corrispondenza ripetizioni/%1RM è approssimata e varia tra persone ed esercizi." },
-    { "id": "allenamento.ripetizioni.forza.intermedio", "valore": { "fondamentale": [4, 6], "complementare": [8, 12] }, "unita": "ripetizioni per serie", "siApplicaA": "intermedi con obiettivo forza", "fonti": ["acsm2026", "acsm2009"], "affidabilita": "scelta", "spiegazione": "Carichi ≥80% 1RM (ACSM 2026); intermedi e avanzati con enfasi su 1-6 ripetizioni (ACSM 2009)." },
-    { "id": "allenamento.ripetizioni.forza.avanzato", "valore": { "fondamentale": [3, 5], "complementare": [6, 10] }, "unita": "ripetizioni per serie", "siApplicaA": "avanzati con obiettivo forza", "fonti": ["acsm2026", "acsm2009"], "affidabilita": "scelta", "spiegazione": "Carichi alti (circa 85-90% 1RM) per la forza massima (ACSM 2026, ACSM 2009)." },
-    { "id": "allenamento.ripetizioni.salute", "valore": { "fondamentale": [8, 12], "complementare": [10, 15] }, "unita": "ripetizioni per serie", "siApplicaA": "obiettivo salute, tutti i livelli", "fonti": ["acsm2026", "acsm2009"], "affidabilita": "scelta", "spiegazione": "Carichi moderati: molte forme di allenamento migliorano forza e funzione (ACSM 2026); 8-20 ripetizioni con carichi moderati erano le indicazioni generali precedenti (ACSM 2009)." },
-    { "id": "allenamento.recupero.forza", "valore": { "fondamentale": 180, "complementare": 90 }, "unita": "secondi tra le serie", "siApplicaA": "obiettivo forza", "fonti": ["acsm2009", "acsm2026"], "affidabilita": "debole", "spiegazione": "ACSM 2009: almeno 2-3 minuti per i fondamentali pesanti, 1-2 per i complementari. ACSM 2026: il recupero non cambia in modo coerente i risultati di forza, quindi è soprattutto una questione di comodità." },
-    { "id": "allenamento.recupero.ipertrofia", "valore": { "fondamentale": 120, "complementare": 90 }, "unita": "secondi tra le serie", "siApplicaA": "obiettivi massa, dimagrimento, ricomposizione, salute", "fonti": ["acsm2009", "singer2024", "acsm2026"], "affidabilita": "debole", "spiegazione": "ACSM 2009: 1-2 minuti (2-3 per i fondamentali). Singer 2024: piccolo vantaggio sopra 60 s, nessuna differenza oltre 90 s. ACSM 2026: dati insufficienti per l'ipertrofia." },
-    { "id": "allenamento.rir.principiante", "valore": { "fondamentale": 3, "complementare": 2 }, "unita": "ripetizioni in riserva a fine serie (RIR)", "siApplicaA": "principianti", "fonti": ["acsm2026"], "affidabilita": "verificato", "spiegazione": "Non serve arrivare al cedimento: basta fermarsi a 2-3 ripetizioni dal cedimento (ACSM 2026). Chi inizia usa il margine più ampio sui fondamentali." },
-    { "id": "allenamento.rir.intermedio", "valore": { "fondamentale": 2, "complementare": 2 }, "unita": "ripetizioni in riserva a fine serie (RIR)", "siApplicaA": "intermedi", "fonti": ["acsm2026"], "affidabilita": "verificato", "spiegazione": "2-3 ripetizioni in riserva sono uno sforzo sufficiente (ACSM 2026)." },
-    { "id": "allenamento.rir.avanzato", "valore": { "fondamentale": 2, "complementare": 2 }, "unita": "ripetizioni in riserva a fine serie (RIR)", "siApplicaA": "avanzati", "fonti": ["acsm2026"], "affidabilita": "verificato", "spiegazione": "2-3 ripetizioni in riserva sono uno sforzo sufficiente; il cedimento non migliora forza, ipertrofia e potenza (ACSM 2026)." },
-    { "id": "allenamento.rirSalute", "valore": 3, "unita": "ripetizioni in riserva a fine serie (RIR)", "siApplicaA": "obiettivo salute", "fonti": ["acsm2026"], "affidabilita": "scelta", "spiegazione": "Per la salute si resta nella parte più prudente dell'intervallo 2-3 RIR (ACSM 2026)." },
-    { "id": "allenamento.rirMinimoAnziani", "valore": 3, "unita": "ripetizioni in riserva minime", "siApplicaA": "persone dai 60 anni in su", "fonti": ["acsm2026"], "affidabilita": "scelta", "spiegazione": "Allenarsi fino al cedimento può essere sconsigliato per le persone anziane (salute vascolare, rischio di infortunio per tecnica peggiore) (ACSM 2026)." },
-    { "id": "allenamento.etaAnziani", "valore": 60, "unita": "anni", "siApplicaA": "soglia per le regole 'anziani' dell'app", "fonti": ["acsm2026"], "affidabilita": "scelta", "spiegazione": "Dai 60 anni l'app applica margini più prudenti ed esercizi meno tecnici. La soglia è una scelta dell'app." },
-    { "id": "allenamento.equilibrio", "valore": { "etaMinima": 65, "giorniSettimana": 3 }, "unita": "anni / giorni a settimana", "siApplicaA": "persone dai 65 anni in su", "fonti": ["oms2020"], "affidabilita": "verificato", "spiegazione": "Dai 65 anni l'OMS consiglia attività 'multicomponente' che privilegi equilibrio e forza, almeno 3 giorni a settimana." },
-    { "id": "allenamento.progressione.incrementoPiccoli", "valore": 0.025, "unita": "aumento del carico (frazione)", "siApplicaA": "esercizi monoarticolari / muscoli piccoli", "fonti": ["acsm2009"], "affidabilita": "scelta", "spiegazione": "ACSM 2009: +2-10% di carico, percentuale minore per i muscoli piccoli." },
-    { "id": "allenamento.progressione.incrementoGrandi", "valore": 0.05, "unita": "aumento del carico (frazione)", "siApplicaA": "esercizi multiarticolari per muscoli grandi", "fonti": ["acsm2009"], "affidabilita": "scelta", "spiegazione": "ACSM 2009: +2-10% di carico, percentuale maggiore per i muscoli grandi." },
-    { "id": "allenamento.progressione.sedutePerConferma", "valore": 2, "unita": "sedute di fila", "siApplicaA": "tutti", "fonti": ["acsm2009", "acsm2026"], "affidabilita": "verificato", "spiegazione": "Si aumenta il carico quando si fanno 1-2 ripetizioni oltre l'obiettivo per 2 sedute di fila (ACSM 2009). ACSM 2026: il sovraccarico progressivo serve per continuare a migliorare nel tempo." },
-    { "id": "allenamento.progressione.passoMinimoKg", "valore": { "manubri": 1, "bilanciere": 2.5, "macchine": 2.5, "cavi": 2.5, "kettlebell": 4 }, "unita": "kg", "siApplicaA": "arrotondamento dei carichi", "fonti": [], "affidabilita": "pratico", "spiegazione": "Pesi disponibili di solito in palestra: l'aumento viene arrotondato a questi passi." },
-    { "id": "allenamento.scarico.ogniSettimane", "valore": 5, "unita": "settimane (4 di carico + 1 di scarico)", "siApplicaA": "tutti", "fonti": ["rogerson2024", "acsm2026"], "affidabilita": "debole", "spiegazione": "Sondaggio su 246 atleti: scarico circa ogni 5-6 settimane. ACSM 2026: la periodizzazione non risulta superiore. Evidenza debole: serve a gestire la fatica." },
-    { "id": "allenamento.scarico.fattoreSerie", "valore": 0.5, "unita": "frazione delle serie normali", "siApplicaA": "settimana di scarico", "fonti": ["rogerson2024"], "affidabilita": "debole", "spiegazione": "Durante lo scarico gli atleti riducono le serie (Rogerson 2024); la metà è una scelta dell'app." },
-    { "id": "allenamento.scarico.rirExtra", "valore": 2, "unita": "ripetizioni in riserva in più", "siApplicaA": "settimana di scarico", "fonti": ["rogerson2024"], "affidabilita": "debole", "spiegazione": "Durante lo scarico gli atleti riducono lo sforzo aumentando il RIR (Rogerson 2024); +2 è una scelta dell'app." },
-    { "id": "allenamento.durata.secondiPerSerie", "valore": 40, "unita": "secondi", "siApplicaA": "stima della durata", "fonti": [], "affidabilita": "pratico", "spiegazione": "Stima del tempo di esecuzione di una serie, per far stare la seduta nel tempo scelto." },
-    { "id": "allenamento.durata.minutiRiscaldamento", "valore": 8, "unita": "minuti", "siApplicaA": "stima della durata", "fonti": [], "affidabilita": "pratico", "spiegazione": "Stima del tempo di riscaldamento." },
-    { "id": "allenamento.muscoliAccessori", "valore": ["polpacci", "addome"], "unita": "gruppi muscolari", "siApplicaA": "conteggio del volume", "fonti": [], "affidabilita": "pratico", "spiegazione": "Per polpacci e addome il volume minimo non viene imposto: lavorano anche negli esercizi multiarticolari e sono i primi a essere tolti se manca tempo." },
-    { "id": "allenamento.isometricoSecondi", "valore": [20, 45], "unita": "secondi per serie", "siApplicaA": "esercizi di tenuta (es. plank)", "fonti": [], "affidabilita": "pratico", "spiegazione": "Durata pratica delle serie di tenuta, al posto delle ripetizioni." },
-
-    { "id": "nutrizione.mifflin", "valore": { "peso": 10, "altezza": 6.25, "eta": 5, "costanteM": 5, "costanteF": -161 }, "unita": "coefficienti (kg, cm, anni → kcal/giorno)", "siApplicaA": "adulti", "fonti": ["mifflin1990"], "affidabilita": "verificato", "spiegazione": "Metabolismo basale = 10 × peso + 6,25 × altezza − 5 × età + 5 (uomo) oppure − 161 (donna)." },
-    { "id": "nutrizione.pal", "valore": { "sedentario": 1.4, "leggero": 1.55, "moderato": 1.75, "molto": 2.05 }, "unita": "fattore di attività (PAL)", "siApplicaA": "adulti", "fonti": ["fao2004"], "affidabilita": "scelta", "spiegazione": "Categorie FAO/OMS: sedentario/leggero 1,40-1,69; moderato 1,70-1,99; vigoroso 2,00-2,40. L'app sceglie punti prudenti; gli allenamenti si aggiungono a parte." },
-    { "id": "nutrizione.metPesi", "valore": 3.5, "unita": "MET", "siApplicaA": "sedute con i pesi", "fonti": ["ainsworth2011"], "affidabilita": "verificato", "spiegazione": "Allenamento con pesi, più esercizi, 8-15 ripetizioni: 3,5 MET (codice 02054). Calorie della seduta = (MET − 1) × peso × ore." },
-    { "id": "nutrizione.kcalPerKg", "valore": 7700, "unita": "kcal per kg di peso", "siApplicaA": "stima del deficit/surplus", "fonti": ["hall2008"], "affidabilita": "debole", "spiegazione": "Approssimazione classica: il valore reale varia con la composizione corporea (Hall 2008)." },
-    { "id": "nutrizione.perditaSettimanale", "valore": { "obiettivo": 0.005, "massimo": 0.01 }, "unita": "frazione del peso corporeo a settimana", "siApplicaA": "obiettivo dimagrimento", "fonti": ["issnDiete2017", "helms2014"], "affidabilita": "verificato", "spiegazione": "Perdita di 0,5-1% del peso a settimana; più si è magri, meglio la velocità bassa (ISSN 2017). L'app punta allo 0,5% e non supera mai l'1%." },
-    { "id": "nutrizione.surplus", "valore": { "ipertrofia": 0.1, "forza": 0, "ricomposizione": 0, "salute": 0 }, "unita": "frazione in più rispetto al mantenimento", "siApplicaA": "per obiettivo", "fonti": ["iraki2019"], "affidabilita": "scelta", "spiegazione": "Massa: +10%, la parte prudente del 10-20% indicato da Iraki 2019. Forza, ricomposizione e salute: mantenimento (scelta prudente dell'app)." },
-    { "id": "nutrizione.minimoKcal", "valore": { "M": 1500, "F": 1200 }, "unita": "kcal al giorno", "siApplicaA": "tutti; inoltre mai sotto il metabolismo basale", "fonti": ["nhlbi1998", "issnDiete2017"], "affidabilita": "debole", "spiegazione": "Soglie prudenti comunemente usate, derivate dalle diete ipocaloriche delle linee guida NHLBI (cifra non verificata sul testo originale). Le diete da 800-1200 kcal sono 'a basso contenuto energetico' (ISSN 2017). Inoltre l'app non scende mai sotto il metabolismo basale." },
-    { "id": "nutrizione.proteine", "valore": { "normale": 1.6, "deficit": 2, "salute": 1.4 }, "unita": "g per kg di peso al giorno", "siApplicaA": "normale: massa e forza; deficit: dimagrimento e ricomposizione; salute: obiettivo salute", "fonti": ["issnProteine2017", "morton2018"], "affidabilita": "scelta", "spiegazione": "ISSN: 1,4-2,0 g/kg al giorno per chi si allena; in deficit possono servirne di più (2,3-3,1 g/kg in persone allenate). Morton 2018: benefici fino a circa 1,6 g/kg. L'app usa 1,6 (massa/forza), 2,0 (in deficit, calcolato sul peso totale), 1,4 (salute)." },
-    { "id": "nutrizione.bmiSogliaProteine", "valore": 30, "unita": "BMI", "siApplicaA": "calcolo delle proteine", "fonti": [], "affidabilita": "pratico", "spiegazione": "Oltre BMI 30 le proteine si calcolano su un peso di riferimento: i g/kg di peso totale sovrastimerebbero il fabbisogno." },
-    { "id": "nutrizione.bmiRiferimentoProteine", "valore": 25, "unita": "BMI", "siApplicaA": "calcolo delle proteine con BMI oltre 30", "fonti": [], "affidabilita": "pratico", "spiegazione": "Peso di riferimento = il peso che corrisponde a BMI 25 per la propria altezza." },
-    { "id": "nutrizione.proteinePerPasto", "valore": { "gPerKg": [0.25, 0.4], "grammi": [20, 40] }, "unita": "g/kg per pasto e grammi per pasto", "siApplicaA": "tutti", "fonti": ["issnProteine2017", "issnTiming2017"], "affidabilita": "verificato", "spiegazione": "0,25-0,40 g/kg per pasto, oppure 20-40 g, distribuiti ogni 3-4 ore (ISSN)." },
-    { "id": "nutrizione.grassi", "valore": { "quota": 0.25, "minimo": 0.2, "massimo": 0.35 }, "unita": "frazione delle calorie", "siApplicaA": "adulti", "fonti": ["larn2024"], "affidabilita": "scelta", "spiegazione": "LARN: grassi tra il 20% e il 35% delle calorie; l'app usa il 25%." },
-    { "id": "nutrizione.saturiMassimo", "valore": 0.1, "unita": "frazione delle calorie", "siApplicaA": "adulti", "fonti": ["larn2024"], "affidabilita": "verificato", "spiegazione": "Grassi saturi sotto il 10% delle calorie (LARN, OMS)." },
-    { "id": "nutrizione.fibre", "valore": { "per1000kcal": 14, "minimo": 25 }, "unita": "g ogni 1000 kcal / g al giorno", "siApplicaA": "adulti", "fonti": ["larn2024"], "affidabilita": "scelta", "spiegazione": "LARN adulti: 12,6-16,7 g ogni 1000 kcal, almeno 25 g al giorno." },
-    { "id": "nutrizione.acqua", "valore": { "M": 2.5, "F": 2 }, "unita": "litri al giorno (bevande + cibi)", "siApplicaA": "adulti", "fonti": ["efsa2010acqua"], "affidabilita": "verificato", "spiegazione": "Assunzioni adeguate di acqua totale (EFSA 2010); di più con allenamento e caldo." },
-    { "id": "nutrizione.kcalPerGrammo", "valore": { "proteine": 4, "carboidrati": 4, "grassi": 9, "fibre": 2 }, "unita": "kcal per grammo", "siApplicaA": "tutti i calcoli", "fonti": ["regUE1169"], "affidabilita": "verificato", "spiegazione": "Coefficienti di legge per le etichette (Reg. UE 1169/2011, Allegato XIV)." },
-    { "id": "nutrizione.integratori.creatina", "valore": { "mantenimentoG": [3, 5], "caricoGPerKg": 0.3, "caricoGiorni": [5, 7], "alternativaG": 3, "alternativaGiorni": 28 }, "unita": "g al giorno / giorni", "siApplicaA": "adulti sani senza segnali di rischio", "fonti": ["issnCreatina2017"], "affidabilita": "verificato", "spiegazione": "Creatina monoidrato 3-5 g al giorno. Fase di carico facoltativa: 0,3 g/kg al giorno (circa 5 g × 4) per 5-7 giorni; in alternativa 3 g al giorno per 28 giorni. Sicura anche a lungo termine nelle persone sane." },
-    { "id": "nutrizione.integratori.caffeina", "valore": { "efficaceMgKg": [3, 6], "propostaMgKg": 3, "minutiPrima": 60, "maxDoseSingolaMg": 200, "maxGiornoMg": 400 }, "unita": "mg/kg, minuti, mg", "siApplicaA": "adulti sani, non in gravidanza", "fonti": ["issnCaffeina2021", "efsa2015"], "affidabilita": "scelta", "spiegazione": "Dosi efficaci 3-6 mg/kg circa 60 minuti prima (ISSN 2021). Per sicurezza l'app propone il minimo efficace (3 mg/kg), senza superare 200 mg per dose né 400 mg al giorno in tutto, caffè compreso (EFSA 2015)." },
-    { "id": "salute.etaMinimaPianoCalorico", "valore": 18, "unita": "anni", "siApplicaA": "piano alimentare con calorie e integratori", "fonti": [], "affidabilita": "pratico", "spiegazione": "Sotto i 18 anni l'app non calcola calorie né propone integratori: solo consigli generali e invito a parlarne con un professionista (scelta prudente)." },
-    { "id": "salute.attivitaAerobica", "valore": [150, 300], "unita": "minuti a settimana di attività moderata", "siApplicaA": "adulti", "fonti": ["oms2020"], "affidabilita": "verificato", "spiegazione": "OMS: 150-300 minuti di attività aerobica moderata a settimana, più rinforzo muscolare ≥2 giorni." },
-    { "id": "salute.attivitaVigorosa", "valore": [75, 150], "unita": "minuti a settimana di attività vigorosa", "siApplicaA": "adulti (in alternativa alla moderata)", "fonti": ["oms2020"], "affidabilita": "verificato", "spiegazione": "OMS: in alternativa, 75-150 minuti di attività vigorosa, o una combinazione equivalente." }
+    {
+      "id": "allenamento.frequenzaMinimaMuscolo",
+      "valore": 2,
+      "unita": "sedute a settimana per gruppo muscolare",
+      "siApplicaA": "tutti",
+      "fonti": [
+        "acsm2026",
+        "oms2020",
+        "schoenfeld2016"
+      ],
+      "affidabilita": "verificato",
+      "spiegazione": "Ogni gruppo muscolare principale va allenato almeno 2 volte a settimana: è la raccomandazione principale dell'ACSM 2026 e dell'OMS."
+    },
+    {
+      "id": "allenamento.divisioni",
+      "valore": {
+        "2": "fullbody",
+        "3": "fullbody",
+        "4": "upperlower",
+        "5": "ibrida",
+        "6": "ppl"
+      },
+      "unita": "divisione per giorni di allenamento con i pesi",
+      "siApplicaA": "intermedi e avanzati (principianti e obiettivo salute: vedi giorniMassimiPesi)",
+      "fonti": [
+        "acsm2026",
+        "acsm2009"
+      ],
+      "affidabilita": "scelta",
+      "spiegazione": "A parità di serie totali la frequenza non cambia l'ipertrofia (ACSM 2026): la divisione serve a far stare ogni muscolo ≥2 volte a settimana dentro il tempo disponibile."
+    },
+    {
+      "id": "allenamento.giorniMassimiPesi",
+      "valore": {
+        "principiante": 4,
+        "intermedio": 6,
+        "avanzato": 6,
+        "salute": 3
+      },
+      "unita": "giorni a settimana con i pesi",
+      "siApplicaA": "per livello; 'salute' per l'obiettivo salute",
+      "fonti": [
+        "acsm2026",
+        "acsm2009"
+      ],
+      "affidabilita": "scelta",
+      "spiegazione": "Per chi inizia e per l'obiettivo salute l'app limita i giorni con i pesi (gli altri restano per attività aerobica e recupero): ACSM 2026 mette sostenibilità e aderenza al primo posto e mostra che anche poche sedute danno grandi benefici."
+    },
+    {
+      "id": "allenamento.volumeSettimanale.principiante",
+      "valore": [
+        10,
+        12
+      ],
+      "unita": "serie a settimana per gruppo muscolare",
+      "siApplicaA": "principianti (obiettivi forza, massa, dimagrimento, ricomposizione)",
+      "fonti": [
+        "acsm2026",
+        "bazvalle2022"
+      ],
+      "affidabilita": "scelta",
+      "spiegazione": "L'ipertrofia migliora con ≥10 serie a settimana per gruppo muscolare (ACSM 2026). Chi inizia parte dal minimo."
+    },
+    {
+      "id": "allenamento.volumeSettimanale.intermedio",
+      "valore": [
+        12,
+        16
+      ],
+      "unita": "serie a settimana per gruppo muscolare",
+      "siApplicaA": "intermedi",
+      "fonti": [
+        "acsm2026",
+        "bazvalle2022"
+      ],
+      "affidabilita": "scelta",
+      "spiegazione": "Centro dell'intervallo in cui l'ACSM 2026 vede ancora benefici crescenti (fino a ~18-20 serie)."
+    },
+    {
+      "id": "allenamento.volumeSettimanale.avanzato",
+      "valore": [
+        14,
+        20
+      ],
+      "unita": "serie a settimana per gruppo muscolare",
+      "siApplicaA": "avanzati",
+      "fonti": [
+        "acsm2026",
+        "bazvalle2022"
+      ],
+      "affidabilita": "scelta",
+      "spiegazione": "Parte alta dell'intervallo: oltre ~18-20 serie i benefici si appiattiscono (ACSM 2026)."
+    },
+    {
+      "id": "allenamento.volumeSalute",
+      "valore": [
+        4,
+        10
+      ],
+      "unita": "serie a settimana per gruppo muscolare",
+      "siApplicaA": "obiettivo salute",
+      "fonti": [
+        "acsm2026",
+        "oms2020"
+      ],
+      "affidabilita": "scelta",
+      "spiegazione": "Minimo 4 = 2 sedute × almeno 2 serie per esercizio (ACSM 2026). Massimo 10: per la salute bastano dosi moderate; i benefici arrivano già con poco ('dosi minime', ACSM 2026)."
+    },
+    {
+      "id": "allenamento.volumeMinimo",
+      "valore": 10,
+      "unita": "serie a settimana per gruppo muscolare",
+      "siApplicaA": "obiettivi forza, massa, dimagrimento, ricomposizione",
+      "fonti": [
+        "acsm2026"
+      ],
+      "affidabilita": "verificato",
+      "spiegazione": "Soglia di ≥10 serie a settimana per gruppo muscolare (ACSM 2026)."
+    },
+    {
+      "id": "allenamento.volumeMassimo",
+      "valore": 20,
+      "unita": "serie a settimana per gruppo muscolare",
+      "siApplicaA": "tutti",
+      "fonti": [
+        "acsm2026"
+      ],
+      "affidabilita": "verificato",
+      "spiegazione": "Oltre ~18-20 serie a settimana i benefici si appiattiscono (ACSM 2026)."
+    },
+    {
+      "id": "allenamento.contaSecondario",
+      "valore": 0.5,
+      "unita": "serie conteggiata per i muscoli secondari",
+      "siApplicaA": "conteggio del volume",
+      "fonti": [],
+      "affidabilita": "pratico",
+      "spiegazione": "Convenzione di conteggio dell'app: una serie vale 1 per il muscolo principale e 0,5 per quelli che lavorano in modo secondario."
+    },
+    {
+      "id": "allenamento.seriePerEsercizio.principiante",
+      "valore": [
+        2,
+        3
+      ],
+      "unita": "serie per esercizio in una seduta",
+      "siApplicaA": "principianti",
+      "fonti": [
+        "acsm2026"
+      ],
+      "affidabilita": "verificato",
+      "spiegazione": "Almeno 2 serie per esercizio; per la forza 2-3 serie (ACSM 2026)."
+    },
+    {
+      "id": "allenamento.seriePerEsercizio.intermedio",
+      "valore": [
+        2,
+        4
+      ],
+      "unita": "serie per esercizio in una seduta",
+      "siApplicaA": "intermedi",
+      "fonti": [
+        "acsm2026"
+      ],
+      "affidabilita": "scelta",
+      "spiegazione": "Almeno 2 serie per esercizio (ACSM 2026); oltre le 2-3 i benefici crescono sempre meno."
+    },
+    {
+      "id": "allenamento.seriePerEsercizio.avanzato",
+      "valore": [
+        3,
+        5
+      ],
+      "unita": "serie per esercizio in una seduta",
+      "siApplicaA": "avanzati",
+      "fonti": [
+        "acsm2026",
+        "acsm2009"
+      ],
+      "affidabilita": "scelta",
+      "spiegazione": "Gli avanzati usano più serie per esercizio (ACSM 2009: 3-6); ACSM 2026: più di 2 serie può dare benefici aggiuntivi, sempre più piccoli."
+    },
+    {
+      "id": "allenamento.ripetizioni.ipertrofia.principiante",
+      "valore": {
+        "fondamentale": [
+          8,
+          12
+        ],
+        "complementare": [
+          10,
+          15
+        ]
+      },
+      "unita": "ripetizioni per serie",
+      "siApplicaA": "principianti con obiettivo massa, dimagrimento o ricomposizione",
+      "fonti": [
+        "acsm2026",
+        "acsm2009"
+      ],
+      "affidabilita": "scelta",
+      "spiegazione": "Per l'ipertrofia carichi dal 30% al 100% 1RM danno risultati simili se lo sforzo è alto (ACSM 2026); l'app usa carichi moderati, più facili da gestire (ACSM 2009: 8-12 per principianti)."
+    },
+    {
+      "id": "allenamento.ripetizioni.ipertrofia.intermedio",
+      "valore": {
+        "fondamentale": [
+          8,
+          12
+        ],
+        "complementare": [
+          10,
+          15
+        ]
+      },
+      "unita": "ripetizioni per serie",
+      "siApplicaA": "intermedi con obiettivo massa, dimagrimento o ricomposizione",
+      "fonti": [
+        "acsm2026",
+        "acsm2009"
+      ],
+      "affidabilita": "scelta",
+      "spiegazione": "Come per i principianti: intervallo moderato dentro quello efficace (30-100% 1RM, ACSM 2026)."
+    },
+    {
+      "id": "allenamento.ripetizioni.ipertrofia.avanzato",
+      "valore": {
+        "fondamentale": [
+          6,
+          10
+        ],
+        "complementare": [
+          10,
+          15
+        ]
+      },
+      "unita": "ripetizioni per serie",
+      "siApplicaA": "avanzati con obiettivo massa, dimagrimento o ricomposizione",
+      "fonti": [
+        "acsm2026",
+        "acsm2009"
+      ],
+      "affidabilita": "scelta",
+      "spiegazione": "Gli avanzati usano anche carichi più alti nei fondamentali (ACSM 2009: prevalenza 6-12 ripetizioni)."
+    },
+    {
+      "id": "allenamento.ripetizioni.forza.principiante",
+      "valore": {
+        "fondamentale": [
+          6,
+          8
+        ],
+        "complementare": [
+          8,
+          12
+        ]
+      },
+      "unita": "ripetizioni per serie",
+      "siApplicaA": "principianti con obiettivo forza",
+      "fonti": [
+        "acsm2026"
+      ],
+      "affidabilita": "scelta",
+      "spiegazione": "La forza migliora con carichi ≥80% 1RM (ACSM 2026); 6-8 ripetizioni corrispondono circa all'80% 1RM. La corrispondenza ripetizioni/%1RM è approssimata e varia tra persone ed esercizi."
+    },
+    {
+      "id": "allenamento.ripetizioni.forza.intermedio",
+      "valore": {
+        "fondamentale": [
+          4,
+          6
+        ],
+        "complementare": [
+          8,
+          12
+        ]
+      },
+      "unita": "ripetizioni per serie",
+      "siApplicaA": "intermedi con obiettivo forza",
+      "fonti": [
+        "acsm2026",
+        "acsm2009"
+      ],
+      "affidabilita": "scelta",
+      "spiegazione": "Carichi ≥80% 1RM (ACSM 2026); intermedi e avanzati con enfasi su 1-6 ripetizioni (ACSM 2009)."
+    },
+    {
+      "id": "allenamento.ripetizioni.forza.avanzato",
+      "valore": {
+        "fondamentale": [
+          3,
+          5
+        ],
+        "complementare": [
+          6,
+          10
+        ]
+      },
+      "unita": "ripetizioni per serie",
+      "siApplicaA": "avanzati con obiettivo forza",
+      "fonti": [
+        "acsm2026",
+        "acsm2009"
+      ],
+      "affidabilita": "scelta",
+      "spiegazione": "Carichi alti (circa 85-90% 1RM) per la forza massima (ACSM 2026, ACSM 2009)."
+    },
+    {
+      "id": "allenamento.ripetizioni.salute",
+      "valore": {
+        "fondamentale": [
+          8,
+          12
+        ],
+        "complementare": [
+          10,
+          15
+        ]
+      },
+      "unita": "ripetizioni per serie",
+      "siApplicaA": "obiettivo salute, tutti i livelli",
+      "fonti": [
+        "acsm2026",
+        "acsm2009"
+      ],
+      "affidabilita": "scelta",
+      "spiegazione": "Carichi moderati: molte forme di allenamento migliorano forza e funzione (ACSM 2026); 8-20 ripetizioni con carichi moderati erano le indicazioni generali precedenti (ACSM 2009)."
+    },
+    {
+      "id": "allenamento.recupero.forza",
+      "valore": {
+        "fondamentale": 180,
+        "complementare": 90
+      },
+      "unita": "secondi tra le serie",
+      "siApplicaA": "obiettivo forza",
+      "fonti": [
+        "acsm2009",
+        "acsm2026"
+      ],
+      "affidabilita": "debole",
+      "spiegazione": "ACSM 2009: almeno 2-3 minuti per i fondamentali pesanti, 1-2 per i complementari. ACSM 2026: il recupero non cambia in modo coerente i risultati di forza, quindi è soprattutto una questione di comodità."
+    },
+    {
+      "id": "allenamento.recupero.ipertrofia",
+      "valore": {
+        "fondamentale": 120,
+        "complementare": 90
+      },
+      "unita": "secondi tra le serie",
+      "siApplicaA": "obiettivi massa, dimagrimento, ricomposizione, salute",
+      "fonti": [
+        "acsm2009",
+        "singer2024",
+        "acsm2026"
+      ],
+      "affidabilita": "debole",
+      "spiegazione": "ACSM 2009: 1-2 minuti (2-3 per i fondamentali). Singer 2024: piccolo vantaggio sopra 60 s, nessuna differenza oltre 90 s. ACSM 2026: dati insufficienti per l'ipertrofia."
+    },
+    {
+      "id": "allenamento.rir.principiante",
+      "valore": {
+        "fondamentale": 3,
+        "complementare": 2
+      },
+      "unita": "ripetizioni in riserva a fine serie (RIR)",
+      "siApplicaA": "principianti",
+      "fonti": [
+        "acsm2026"
+      ],
+      "affidabilita": "verificato",
+      "spiegazione": "Non serve arrivare al cedimento: basta fermarsi a 2-3 ripetizioni dal cedimento (ACSM 2026). Chi inizia usa il margine più ampio sui fondamentali."
+    },
+    {
+      "id": "allenamento.rir.intermedio",
+      "valore": {
+        "fondamentale": 2,
+        "complementare": 2
+      },
+      "unita": "ripetizioni in riserva a fine serie (RIR)",
+      "siApplicaA": "intermedi",
+      "fonti": [
+        "acsm2026"
+      ],
+      "affidabilita": "verificato",
+      "spiegazione": "2-3 ripetizioni in riserva sono uno sforzo sufficiente (ACSM 2026)."
+    },
+    {
+      "id": "allenamento.rir.avanzato",
+      "valore": {
+        "fondamentale": 2,
+        "complementare": 2
+      },
+      "unita": "ripetizioni in riserva a fine serie (RIR)",
+      "siApplicaA": "avanzati",
+      "fonti": [
+        "acsm2026"
+      ],
+      "affidabilita": "verificato",
+      "spiegazione": "2-3 ripetizioni in riserva sono uno sforzo sufficiente; il cedimento non migliora forza, ipertrofia e potenza (ACSM 2026)."
+    },
+    {
+      "id": "allenamento.rirSalute",
+      "valore": 3,
+      "unita": "ripetizioni in riserva a fine serie (RIR)",
+      "siApplicaA": "obiettivo salute",
+      "fonti": [
+        "acsm2026"
+      ],
+      "affidabilita": "scelta",
+      "spiegazione": "Per la salute si resta nella parte più prudente dell'intervallo 2-3 RIR (ACSM 2026)."
+    },
+    {
+      "id": "allenamento.rirMinimoAnziani",
+      "valore": 3,
+      "unita": "ripetizioni in riserva minime",
+      "siApplicaA": "persone dai 60 anni in su",
+      "fonti": [
+        "acsm2026"
+      ],
+      "affidabilita": "scelta",
+      "spiegazione": "Allenarsi fino al cedimento può essere sconsigliato per le persone anziane (salute vascolare, rischio di infortunio per tecnica peggiore) (ACSM 2026)."
+    },
+    {
+      "id": "allenamento.etaAnziani",
+      "valore": 60,
+      "unita": "anni",
+      "siApplicaA": "soglia per le regole 'anziani' dell'app",
+      "fonti": [
+        "acsm2026"
+      ],
+      "affidabilita": "scelta",
+      "spiegazione": "Dai 60 anni l'app applica margini più prudenti ed esercizi meno tecnici. La soglia è una scelta dell'app."
+    },
+    {
+      "id": "allenamento.equilibrio",
+      "valore": {
+        "etaMinima": 65,
+        "giorniSettimana": 3
+      },
+      "unita": "anni / giorni a settimana",
+      "siApplicaA": "persone dai 65 anni in su",
+      "fonti": [
+        "oms2020"
+      ],
+      "affidabilita": "verificato",
+      "spiegazione": "Dai 65 anni l'OMS consiglia attività 'multicomponente' che privilegi equilibrio e forza, almeno 3 giorni a settimana."
+    },
+    {
+      "id": "allenamento.progressione.incrementoPiccoli",
+      "valore": 0.025,
+      "unita": "aumento del carico (frazione)",
+      "siApplicaA": "esercizi monoarticolari / muscoli piccoli",
+      "fonti": [
+        "acsm2009"
+      ],
+      "affidabilita": "scelta",
+      "spiegazione": "ACSM 2009: +2-10% di carico, percentuale minore per i muscoli piccoli."
+    },
+    {
+      "id": "allenamento.progressione.incrementoGrandi",
+      "valore": 0.05,
+      "unita": "aumento del carico (frazione)",
+      "siApplicaA": "esercizi multiarticolari per muscoli grandi",
+      "fonti": [
+        "acsm2009"
+      ],
+      "affidabilita": "scelta",
+      "spiegazione": "ACSM 2009: +2-10% di carico, percentuale maggiore per i muscoli grandi."
+    },
+    {
+      "id": "allenamento.progressione.sedutePerConferma",
+      "valore": 2,
+      "unita": "sedute di fila",
+      "siApplicaA": "tutti",
+      "fonti": [
+        "acsm2009",
+        "acsm2026"
+      ],
+      "affidabilita": "verificato",
+      "spiegazione": "Si aumenta il carico quando si fanno 1-2 ripetizioni oltre l'obiettivo per 2 sedute di fila (ACSM 2009). ACSM 2026: il sovraccarico progressivo serve per continuare a migliorare nel tempo."
+    },
+    {
+      "id": "allenamento.progressione.passoMinimoKg",
+      "valore": {
+        "manubri": 1,
+        "bilanciere": 2.5,
+        "macchine": 2.5,
+        "cavi": 2.5,
+        "kettlebell": 4
+      },
+      "unita": "kg",
+      "siApplicaA": "arrotondamento dei carichi",
+      "fonti": [],
+      "affidabilita": "pratico",
+      "spiegazione": "Pesi disponibili di solito in palestra: l'aumento viene arrotondato a questi passi."
+    },
+    {
+      "id": "allenamento.scarico.ogniSettimane",
+      "valore": 5,
+      "unita": "settimane (4 di carico + 1 di scarico)",
+      "siApplicaA": "tutti",
+      "fonti": [
+        "rogerson2024",
+        "acsm2026"
+      ],
+      "affidabilita": "debole",
+      "spiegazione": "Sondaggio su 246 atleti: scarico circa ogni 5-6 settimane. ACSM 2026: la periodizzazione non risulta superiore. Evidenza debole: serve a gestire la fatica."
+    },
+    {
+      "id": "allenamento.scarico.fattoreSerie",
+      "valore": 0.5,
+      "unita": "frazione delle serie normali",
+      "siApplicaA": "settimana di scarico",
+      "fonti": [
+        "rogerson2024"
+      ],
+      "affidabilita": "debole",
+      "spiegazione": "Durante lo scarico gli atleti riducono le serie (Rogerson 2024); la metà è una scelta dell'app."
+    },
+    {
+      "id": "allenamento.scarico.rirExtra",
+      "valore": 2,
+      "unita": "ripetizioni in riserva in più",
+      "siApplicaA": "settimana di scarico",
+      "fonti": [
+        "rogerson2024"
+      ],
+      "affidabilita": "debole",
+      "spiegazione": "Durante lo scarico gli atleti riducono lo sforzo aumentando il RIR (Rogerson 2024); +2 è una scelta dell'app."
+    },
+    {
+      "id": "allenamento.durata.secondiPerSerie",
+      "valore": 40,
+      "unita": "secondi",
+      "siApplicaA": "stima della durata",
+      "fonti": [],
+      "affidabilita": "pratico",
+      "spiegazione": "Stima del tempo di esecuzione di una serie, per far stare la seduta nel tempo scelto."
+    },
+    {
+      "id": "allenamento.durata.minutiRiscaldamento",
+      "valore": 8,
+      "unita": "minuti",
+      "siApplicaA": "stima della durata",
+      "fonti": [],
+      "affidabilita": "pratico",
+      "spiegazione": "Stima del tempo di riscaldamento."
+    },
+    {
+      "id": "allenamento.muscoliAccessori",
+      "valore": [
+        "polpacci",
+        "addome"
+      ],
+      "unita": "gruppi muscolari",
+      "siApplicaA": "conteggio del volume",
+      "fonti": [],
+      "affidabilita": "pratico",
+      "spiegazione": "Per polpacci e addome il volume minimo non viene imposto: lavorano anche negli esercizi multiarticolari e sono i primi a essere tolti se manca tempo."
+    },
+    {
+      "id": "allenamento.isometricoSecondi",
+      "valore": [
+        20,
+        45
+      ],
+      "unita": "secondi per serie",
+      "siApplicaA": "esercizi di tenuta (es. plank)",
+      "fonti": [],
+      "affidabilita": "pratico",
+      "spiegazione": "Durata pratica delle serie di tenuta, al posto delle ripetizioni."
+    },
+    {
+      "id": "nutrizione.mifflin",
+      "valore": {
+        "peso": 10,
+        "altezza": 6.25,
+        "eta": 5,
+        "costanteM": 5,
+        "costanteF": -161
+      },
+      "unita": "coefficienti (kg, cm, anni → kcal/giorno)",
+      "siApplicaA": "adulti",
+      "fonti": [
+        "mifflin1990"
+      ],
+      "affidabilita": "verificato",
+      "spiegazione": "Metabolismo basale = 10 × peso + 6,25 × altezza − 5 × età + 5 (uomo) oppure − 161 (donna)."
+    },
+    {
+      "id": "nutrizione.pal",
+      "valore": {
+        "sedentario": 1.4,
+        "leggero": 1.55,
+        "moderato": 1.75,
+        "molto": 2.05
+      },
+      "unita": "fattore di attività (PAL)",
+      "siApplicaA": "adulti",
+      "fonti": [
+        "fao2004"
+      ],
+      "affidabilita": "scelta",
+      "spiegazione": "Categorie FAO/OMS: sedentario/leggero 1,40-1,69; moderato 1,70-1,99; vigoroso 2,00-2,40. L'app sceglie punti prudenti; gli allenamenti si aggiungono a parte."
+    },
+    {
+      "id": "nutrizione.metPesi",
+      "valore": 3.5,
+      "unita": "MET",
+      "siApplicaA": "sedute con i pesi",
+      "fonti": [
+        "ainsworth2011"
+      ],
+      "affidabilita": "verificato",
+      "spiegazione": "Allenamento con pesi, più esercizi, 8-15 ripetizioni: 3,5 MET (codice 02054). Calorie della seduta = (MET − 1) × peso × ore."
+    },
+    {
+      "id": "nutrizione.kcalPerKg",
+      "valore": 7700,
+      "unita": "kcal per kg di peso",
+      "siApplicaA": "stima del deficit/surplus",
+      "fonti": [
+        "hall2008"
+      ],
+      "affidabilita": "debole",
+      "spiegazione": "Approssimazione classica: il valore reale varia con la composizione corporea (Hall 2008)."
+    },
+    {
+      "id": "nutrizione.perditaSettimanale",
+      "valore": {
+        "obiettivo": 0.005,
+        "massimo": 0.01
+      },
+      "unita": "frazione del peso corporeo a settimana",
+      "siApplicaA": "obiettivo dimagrimento",
+      "fonti": [
+        "issnDiete2017",
+        "helms2014"
+      ],
+      "affidabilita": "verificato",
+      "spiegazione": "Perdita di 0,5-1% del peso a settimana; più si è magri, meglio la velocità bassa (ISSN 2017). L'app punta allo 0,5% e non supera mai l'1%."
+    },
+    {
+      "id": "nutrizione.surplus",
+      "valore": {
+        "ipertrofia": 0.1,
+        "forza": 0,
+        "ricomposizione": 0,
+        "salute": 0
+      },
+      "unita": "frazione in più rispetto al mantenimento",
+      "siApplicaA": "per obiettivo",
+      "fonti": [
+        "iraki2019"
+      ],
+      "affidabilita": "scelta",
+      "spiegazione": "Massa: +10%, la parte prudente del 10-20% indicato da Iraki 2019. Forza, ricomposizione e salute: mantenimento (scelta prudente dell'app)."
+    },
+    {
+      "id": "nutrizione.minimoKcal",
+      "valore": {
+        "M": 1500,
+        "F": 1200
+      },
+      "unita": "kcal al giorno",
+      "siApplicaA": "tutti; inoltre mai sotto il metabolismo basale",
+      "fonti": [
+        "nhlbi1998",
+        "issnDiete2017"
+      ],
+      "affidabilita": "debole",
+      "spiegazione": "Soglie prudenti comunemente usate, derivate dalle diete ipocaloriche delle linee guida NHLBI (cifra non verificata sul testo originale). Le diete da 800-1200 kcal sono 'a basso contenuto energetico' (ISSN 2017). Inoltre l'app non scende mai sotto il metabolismo basale."
+    },
+    {
+      "id": "nutrizione.proteine",
+      "valore": {
+        "normale": 1.6,
+        "deficit": 2,
+        "salute": 1.4
+      },
+      "unita": "g per kg di peso al giorno",
+      "siApplicaA": "normale: massa e forza; deficit: dimagrimento e ricomposizione; salute: obiettivo salute",
+      "fonti": [
+        "issnProteine2017",
+        "morton2018"
+      ],
+      "affidabilita": "scelta",
+      "spiegazione": "ISSN: 1,4-2,0 g/kg al giorno per chi si allena; in deficit possono servirne di più (2,3-3,1 g/kg in persone allenate). Morton 2018: benefici fino a circa 1,6 g/kg. L'app usa 1,6 (massa/forza), 2,0 (in deficit, calcolato sul peso totale), 1,4 (salute)."
+    },
+    {
+      "id": "nutrizione.bmiSogliaProteine",
+      "valore": 30,
+      "unita": "BMI",
+      "siApplicaA": "calcolo delle proteine",
+      "fonti": [],
+      "affidabilita": "pratico",
+      "spiegazione": "Oltre BMI 30 le proteine si calcolano su un peso di riferimento: i g/kg di peso totale sovrastimerebbero il fabbisogno."
+    },
+    {
+      "id": "nutrizione.bmiRiferimentoProteine",
+      "valore": 25,
+      "unita": "BMI",
+      "siApplicaA": "calcolo delle proteine con BMI oltre 30",
+      "fonti": [],
+      "affidabilita": "pratico",
+      "spiegazione": "Peso di riferimento = il peso che corrisponde a BMI 25 per la propria altezza."
+    },
+    {
+      "id": "nutrizione.proteinePerPasto",
+      "valore": {
+        "gPerKg": [
+          0.25,
+          0.4
+        ],
+        "grammi": [
+          20,
+          40
+        ]
+      },
+      "unita": "g/kg per pasto e grammi per pasto",
+      "siApplicaA": "tutti",
+      "fonti": [
+        "issnProteine2017",
+        "issnTiming2017"
+      ],
+      "affidabilita": "verificato",
+      "spiegazione": "0,25-0,40 g/kg per pasto, oppure 20-40 g, distribuiti ogni 3-4 ore (ISSN)."
+    },
+    {
+      "id": "nutrizione.grassi",
+      "valore": {
+        "quota": 0.25,
+        "minimo": 0.2,
+        "massimo": 0.35
+      },
+      "unita": "frazione delle calorie",
+      "siApplicaA": "adulti",
+      "fonti": [
+        "larn2024"
+      ],
+      "affidabilita": "scelta",
+      "spiegazione": "LARN: grassi tra il 20% e il 35% delle calorie; l'app usa il 25%."
+    },
+    {
+      "id": "nutrizione.saturiMassimo",
+      "valore": 0.1,
+      "unita": "frazione delle calorie",
+      "siApplicaA": "adulti",
+      "fonti": [
+        "larn2024"
+      ],
+      "affidabilita": "verificato",
+      "spiegazione": "Grassi saturi sotto il 10% delle calorie (LARN, OMS)."
+    },
+    {
+      "id": "nutrizione.fibre",
+      "valore": {
+        "per1000kcal": 14,
+        "minimo": 25
+      },
+      "unita": "g ogni 1000 kcal / g al giorno",
+      "siApplicaA": "adulti",
+      "fonti": [
+        "larn2024"
+      ],
+      "affidabilita": "scelta",
+      "spiegazione": "LARN adulti: 12,6-16,7 g ogni 1000 kcal, almeno 25 g al giorno."
+    },
+    {
+      "id": "nutrizione.acqua",
+      "valore": {
+        "M": 2.5,
+        "F": 2
+      },
+      "unita": "litri al giorno (bevande + cibi)",
+      "siApplicaA": "adulti",
+      "fonti": [
+        "efsa2010acqua"
+      ],
+      "affidabilita": "verificato",
+      "spiegazione": "Assunzioni adeguate di acqua totale (EFSA 2010); di più con allenamento e caldo."
+    },
+    {
+      "id": "nutrizione.kcalPerGrammo",
+      "valore": {
+        "proteine": 4,
+        "carboidrati": 4,
+        "grassi": 9,
+        "fibre": 2
+      },
+      "unita": "kcal per grammo",
+      "siApplicaA": "tutti i calcoli",
+      "fonti": [
+        "regUE1169"
+      ],
+      "affidabilita": "verificato",
+      "spiegazione": "Coefficienti di legge per le etichette (Reg. UE 1169/2011, Allegato XIV)."
+    },
+    {
+      "id": "nutrizione.integratori.creatina",
+      "valore": {
+        "mantenimentoG": [
+          3,
+          5
+        ],
+        "caricoGPerKg": 0.3,
+        "caricoGiorni": [
+          5,
+          7
+        ],
+        "alternativaG": 3,
+        "alternativaGiorni": 28
+      },
+      "unita": "g al giorno / giorni",
+      "siApplicaA": "adulti sani senza segnali di rischio",
+      "fonti": [
+        "issnCreatina2017"
+      ],
+      "affidabilita": "verificato",
+      "spiegazione": "Creatina monoidrato 3-5 g al giorno. Fase di carico facoltativa: 0,3 g/kg al giorno (circa 5 g × 4) per 5-7 giorni; in alternativa 3 g al giorno per 28 giorni. Sicura anche a lungo termine nelle persone sane."
+    },
+    {
+      "id": "nutrizione.integratori.caffeina",
+      "valore": {
+        "efficaceMgKg": [
+          3,
+          6
+        ],
+        "propostaMgKg": 3,
+        "minutiPrima": 60,
+        "maxDoseSingolaMg": 200,
+        "maxGiornoMg": 400
+      },
+      "unita": "mg/kg, minuti, mg",
+      "siApplicaA": "adulti sani, non in gravidanza",
+      "fonti": [
+        "issnCaffeina2021",
+        "efsa2015"
+      ],
+      "affidabilita": "scelta",
+      "spiegazione": "Dosi efficaci 3-6 mg/kg circa 60 minuti prima (ISSN 2021). Per sicurezza l'app propone il minimo efficace (3 mg/kg), senza superare 200 mg per dose né 400 mg al giorno in tutto, caffè compreso (EFSA 2015)."
+    },
+    {
+      "id": "salute.etaMinimaPianoCalorico",
+      "valore": 18,
+      "unita": "anni",
+      "siApplicaA": "piano alimentare con calorie e integratori",
+      "fonti": [],
+      "affidabilita": "pratico",
+      "spiegazione": "Sotto i 18 anni l'app non calcola calorie né propone integratori: solo consigli generali e invito a parlarne con un professionista (scelta prudente)."
+    },
+    {
+      "id": "salute.attivitaAerobica",
+      "valore": [
+        150,
+        300
+      ],
+      "unita": "minuti a settimana di attività moderata",
+      "siApplicaA": "adulti",
+      "fonti": [
+        "oms2020"
+      ],
+      "affidabilita": "verificato",
+      "spiegazione": "OMS: 150-300 minuti di attività aerobica moderata a settimana, più rinforzo muscolare ≥2 giorni."
+    },
+    {
+      "id": "salute.attivitaVigorosa",
+      "valore": [
+        75,
+        150
+      ],
+      "unita": "minuti a settimana di attività vigorosa",
+      "siApplicaA": "adulti (in alternativa alla moderata)",
+      "fonti": [
+        "oms2020"
+      ],
+      "affidabilita": "verificato",
+      "spiegazione": "OMS: in alternativa, 75-150 minuti di attività vigorosa, o una combinazione equivalente."
+    },
+    {
+      "id": "salute.attivitaGiovani",
+      "valore": 60,
+      "unita": "minuti al giorno (media settimanale) di attività moderata-vigorosa",
+      "siApplicaA": "ragazzi dai 5 ai 17 anni",
+      "fonti": [
+        "oms2020"
+      ],
+      "affidabilita": "verificato",
+      "spiegazione": "OMS: tra i 5 e i 17 anni in media almeno 60 minuti al giorno di attività moderata-vigorosa, soprattutto aerobica, più attività che rinforzano muscoli e ossa almeno 3 giorni a settimana."
+    }
   ]
 }

@@ -187,9 +187,12 @@ export function volumeSettimanale(giorni) {
   return v;
 }
 
-/** Quante sedute a settimana allenano il muscolo come principale. */
+/** Quante sedute a settimana coinvolgono il muscolo (come principale o secondario: ACSM 2026 parla di gruppi "coinvolti"). */
 export function frequenzaMuscolo(giorni, muscolo) {
-  return giorni.filter((g) => g.esercizi.some((x) => esercizio(x.id).primari.includes(muscolo))).length;
+  return giorni.filter((g) => g.esercizi.some((x) => {
+    const e = esercizio(x.id);
+    return e.primari.includes(muscolo) || e.secondari.includes(muscolo);
+  })).length;
 }
 
 function scegliEsercizio(s, profilo, usatiOggi, usatiSettimana) {
