@@ -1,5 +1,99 @@
-// immagini.js (dati) — immagini del movimento con licenza libera, scaricate nel progetto (cartella img/esercizi).
-// Per ognuna: file, autore, licenza e pagina d'origine (i crediti sono obbligatori per le licenze CC BY / CC BY-SA).
-// Elenco completo dei crediti anche in img/esercizi/CREDITI.md.
+// immagini.js (dati) — disegni del movimento con licenza libera, nella cartella img/esercizi.
+// Due disegni per esercizio (posizione iniziale e finale), serie Everkinetic su Wikimedia Commons, licenza CC BY-SA 3.0.
+// Attribuzione obbligatoria: autore e licenza sono mostrati sotto ogni immagine. Elenco completo in img/esercizi/CREDITI.md.
+// Generato da uno script dopo la verifica della licenza; i disegni sono stati controllati uno per uno.
 
-export const IMMAGINI = {};
+const AUTORE = 'Everkinetic (everkinetic.com)';
+const LICENZA = 'CC BY-SA 3.0';
+
+function ek(nome, [l1, a1], [l2, a2], pagina1, pagina2) {
+  return { autore: AUTORE, licenza: LICENZA, nome, immagini: [
+    { posizione: 'inizio', larghezza: l1, altezza: a1, pagina: pagina1 },
+    { posizione: 'fine', larghezza: l2, altezza: a2, pagina: pagina2 },
+  ] };
+}
+
+export const IMMAGINI = {
+  panca_piana_bil: ek('Bench press', [300, 321], [300, 321],
+    'https://commons.wikimedia.org/wiki/File:Bench_press_1.svg', 'https://commons.wikimedia.org/wiki/File:Bench_press_2.svg'),
+  panca_inclinata_bil: ek('Incline bench press', [300, 352], [300, 352],
+    'https://commons.wikimedia.org/wiki/File:Incline_bench_press_1.svg', 'https://commons.wikimedia.org/wiki/File:Incline_bench_press_2.svg'),
+  panca_piana_man: ek('Bench press dumbbell', [300, 419], [300, 419],
+    'https://commons.wikimedia.org/wiki/File:Bench_press_dumbbell_1.svg', 'https://commons.wikimedia.org/wiki/File:Bench_press_dumbbell_2.svg'),
+  panca_inclinata_man: ek('Dumbbell incline bench press', [300, 440], [300, 440],
+    'https://commons.wikimedia.org/wiki/File:Dumbbell_incline_bench_press_1.svg', 'https://commons.wikimedia.org/wiki/File:Dumbbell_incline_bench_press_2.svg'),
+  piegamenti: ek('Push ups', [300, 167], [300, 167],
+    'https://commons.wikimedia.org/wiki/File:Push_ups_1.svg', 'https://commons.wikimedia.org/wiki/File:Push_ups_2.svg'),
+  chest_press: ek('Machine bench press', [300, 352], [300, 352],
+    'https://commons.wikimedia.org/wiki/File:Machine_bench_press_1.svg', 'https://commons.wikimedia.org/wiki/File:Machine_bench_press_2.svg'),
+  croci_man: ek('Dumbbell flys', [300, 361], [300, 361],
+    'https://commons.wikimedia.org/wiki/File:Dumbbell_flys_1.svg', 'https://commons.wikimedia.org/wiki/File:Dumbbell_flys_2.svg'),
+  croci_cavi: ek('Cable crossover', [300, 350], [300, 350],
+    'https://commons.wikimedia.org/wiki/File:Cable_crossover_1.svg', 'https://commons.wikimedia.org/wiki/File:Cable_crossover_2.svg'),
+  pec_deck: ek('Butterfly machine', [300, 437], [300, 437],
+    'https://commons.wikimedia.org/wiki/File:Butterfly_machine_1.svg', 'https://commons.wikimedia.org/wiki/File:Butterfly_machine_2.svg'),
+  trazioni: ek('Pull ups', [300, 453], [300, 453],
+    'https://commons.wikimedia.org/wiki/File:Pull_ups_1.svg', 'https://commons.wikimedia.org/wiki/File:Pull_ups_2.svg'),
+  trazioni_supine: ek('Chin ups', [300, 475], [300, 475],
+    'https://commons.wikimedia.org/wiki/File:Chin_ups_1.svg', 'https://commons.wikimedia.org/wiki/File:Chin_ups_2.svg'),
+  lat_machine: ek('Wide grip lat pull down', [300, 454], [300, 454],
+    'https://commons.wikimedia.org/wiki/File:Wide_grip_lat_pull_down_1.svg', 'https://commons.wikimedia.org/wiki/File:Wide_grip_lat_pull_down_2.svg'),
+  pulley: ek('Seated cable rows', [300, 204], [300, 204],
+    'https://commons.wikimedia.org/wiki/File:Seated_cable_rows_1.svg', 'https://commons.wikimedia.org/wiki/File:Seated_cable_rows_2.svg'),
+  rematore_inverso: ek('Body row', [300, 334], [300, 334],
+    'https://commons.wikimedia.org/wiki/File:Body_row_1.svg', 'https://commons.wikimedia.org/wiki/File:Body_row_2.svg'),
+  pullover_man: ek('Straight arm dumbbell pullover', [300, 260], [300, 260],
+    'https://commons.wikimedia.org/wiki/File:Straight_arm_dumbbell_pullover_1.svg', 'https://commons.wikimedia.org/wiki/File:Straight_arm_dumbbell_pullover_2.svg'),
+  lento_man: ek('Dumbbell shoulder press', [300, 497], [300, 497],
+    'https://commons.wikimedia.org/wiki/File:Dumbbell_shoulder_press_1.svg', 'https://commons.wikimedia.org/wiki/File:Dumbbell_shoulder_press_2.svg'),
+  shoulder_press: ek('Seated shoulder press machine', [300, 436], [300, 436],
+    'https://commons.wikimedia.org/wiki/File:Seated_shoulder_press_machine_1.svg', 'https://commons.wikimedia.org/wiki/File:Seated_shoulder_press_machine_2.svg'),
+  alzate_laterali_man: ek('Lateral dumbbell raises', [300, 334], [300, 334],
+    'https://commons.wikimedia.org/wiki/File:Lateral_dumbbell_raises_1.svg', 'https://commons.wikimedia.org/wiki/File:Lateral_dumbbell_raises_2.svg'),
+  alzate_posteriori_man: ek('Bent over rear deltoid raise with head on bench', [300, 303], [300, 303],
+    'https://commons.wikimedia.org/wiki/File:Bent_over_rear_deltoid_raise_with_head_on_bench_1.svg', 'https://commons.wikimedia.org/wiki/File:Bent_over_rear_deltoid_raise_with_head_on_bench_2.svg'),
+  curl_bil: ek('Bicep curls with barbell', [300, 277], [300, 277],
+    'https://commons.wikimedia.org/wiki/File:Bicep_curls_with_barbell_1.svg', 'https://commons.wikimedia.org/wiki/File:Bicep_curls_with_barbell_2.svg'),
+  curl_man: ek('Biceps curl with dumbbell', [300, 558], [300, 558],
+    'https://commons.wikimedia.org/wiki/File:Biceps_curl_with_dumbbell_1.svg', 'https://commons.wikimedia.org/wiki/File:Biceps_curl_with_dumbbell_2.svg'),
+  curl_martello: ek('Bicep hammer curl with dumbbell', [300, 558], [300, 558],
+    'https://commons.wikimedia.org/wiki/File:Bicep_hammer_curl_with_dumbbell_1.svg', 'https://commons.wikimedia.org/wiki/File:Bicep_hammer_curl_with_dumbbell_2.svg'),
+  curl_cavo: ek('Standing biceps curl with cable', [300, 649], [300, 649],
+    'https://commons.wikimedia.org/wiki/File:Standing_biceps_curl_with_cable_1.svg', 'https://commons.wikimedia.org/wiki/File:Standing_biceps_curl_with_cable_2.svg'),
+  curl_elastico: ek('Quick alternating bicep curls with band', [300, 573], [300, 573],
+    'https://commons.wikimedia.org/wiki/File:Quick_alternating_bicep_curls_with_band_1.svg', 'https://commons.wikimedia.org/wiki/File:Quick_alternating_bicep_curls_with_band_2.svg'),
+  panca_stretta: ek('Close grip barbell bench press', [300, 295], [300, 295],
+    'https://commons.wikimedia.org/wiki/File:Close_grip_barbell_bench_press_1.svg', 'https://commons.wikimedia.org/wiki/File:Close_grip_barbell_bench_press_2.svg'),
+  french_press_man: ek('Lying triceps extension with dumbbells', [300, 282], [300, 282],
+    'https://commons.wikimedia.org/wiki/File:Lying_triceps_extension_with_dumbbells_1.svg', 'https://commons.wikimedia.org/wiki/File:Lying_triceps_extension_with_dumbbells_2.svg'),
+  pushdown_cavo: ek('Triceps pushdown with cable', [300, 849], [300, 849],
+    'https://commons.wikimedia.org/wiki/File:Triceps_pushdown_with_cable_1.svg', 'https://commons.wikimedia.org/wiki/File:Triceps_pushdown_with_cable_2.svg'),
+  estensioni_sopra_testa: ek('Seated triceps press with dumbbell', [300, 505], [300, 505],
+    'https://commons.wikimedia.org/wiki/File:Seated_triceps_press_with_dumbbell_1.svg', 'https://commons.wikimedia.org/wiki/File:Seated_triceps_press_with_dumbbell_2.svg'),
+  piegamenti_stretti: ek('Close triceps pushup', [300, 154], [300, 154],
+    'https://commons.wikimedia.org/wiki/File:Close_triceps_pushup_1.svg', 'https://commons.wikimedia.org/wiki/File:Close_triceps_pushup_2.svg'),
+  dip_panca: ek('Bench dips', [300, 224], [300, 224],
+    'https://commons.wikimedia.org/wiki/File:Bench_dips_1.svg', 'https://commons.wikimedia.org/wiki/File:Bench_dips_2.svg'),
+  leg_extension: ek('Leg extensions', [300, 457], [300, 457],
+    'https://commons.wikimedia.org/wiki/File:Leg_extensions_1.svg', 'https://commons.wikimedia.org/wiki/File:Leg_extensions_2.svg'),
+  affondi_man: ek('Walking lunges', [300, 433], [300, 433],
+    'https://commons.wikimedia.org/wiki/File:Walking_lunges_1.svg', 'https://commons.wikimedia.org/wiki/File:Walking_lunges_2.svg'),
+  step_up_man: ek('Step ups with dumbbells', [300, 555], [300, 555],
+    'https://commons.wikimedia.org/wiki/File:Step_ups_with_dumbbells_1.svg', 'https://commons.wikimedia.org/wiki/File:Step_ups_with_dumbbells_2.svg'),
+  stacco_bil: ek('Barbell dead lifts', [300, 439], [300, 439],
+    'https://commons.wikimedia.org/wiki/File:Barbell_dead_lifts_1.svg', 'https://commons.wikimedia.org/wiki/File:Barbell_dead_lifts_2.svg'),
+  stacco_rumeno_bil: ek('Romanian dead lift', [300, 437], [300, 437],
+    'https://commons.wikimedia.org/wiki/File:Romanian_dead_lift_1.svg', 'https://commons.wikimedia.org/wiki/File:Romanian_dead_lift_2.svg'),
+  stacco_rumeno_man: ek('Dumbbell dead lifts', [300, 632], [300, 632],
+    'https://commons.wikimedia.org/wiki/File:Dumbbell_dead_lifts_1.svg', 'https://commons.wikimedia.org/wiki/File:Dumbbell_dead_lifts_2.svg'),
+  leg_curl: ek('Lying leg curl machine', [300, 171], [300, 171],
+    'https://commons.wikimedia.org/wiki/File:Lying_leg_curl_machine_1.svg', 'https://commons.wikimedia.org/wiki/File:Lying_leg_curl_machine_2.svg'),
+  iperestensioni: ek('Hyperextensions', [300, 353], [300, 353],
+    'https://commons.wikimedia.org/wiki/File:Hyperextensions_1.svg', 'https://commons.wikimedia.org/wiki/File:Hyperextensions_2.svg'),
+  ponte_glutei: ek('Bridging', [300, 148], [300, 148],
+    'https://commons.wikimedia.org/wiki/File:Bridging_1.svg', 'https://commons.wikimedia.org/wiki/File:Bridging_2.svg'),
+  calf_macchina: ek('Standing calf raises using machine', [300, 382], [300, 382],
+    'https://commons.wikimedia.org/wiki/File:Standing_calf_raises_using_machine_1.svg', 'https://commons.wikimedia.org/wiki/File:Standing_calf_raises_using_machine_2.svg'),
+  crunch: ek('Crunches', [300, 133], [300, 133],
+    'https://commons.wikimedia.org/wiki/File:Crunches_1.svg', 'https://commons.wikimedia.org/wiki/File:Crunches_2.svg'),
+};

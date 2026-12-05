@@ -3,7 +3,7 @@
 // senza rete, o se la rete non risponde entro 3 secondi, si usa la copia salvata.
 // Se aggiungi un file all'app, aggiungilo anche a FILE (un test in tests/ lo controlla).
 
-const CACHE = 'palestra-v3';
+const CACHE = 'palestra-v5';
 const ATTESA_RETE_MS = 3000;
 
 const FILE = [
@@ -33,6 +33,88 @@ const FILE = [
   './js/data/alimenti.js',
   './js/data/esercizi.js',
   './js/data/opzioni.js',
+  './img/esercizi/affondi_man-1.png',
+  './img/esercizi/affondi_man-2.png',
+  './img/esercizi/alzate_laterali_man-1.png',
+  './img/esercizi/alzate_laterali_man-2.png',
+  './img/esercizi/alzate_posteriori_man-1.png',
+  './img/esercizi/alzate_posteriori_man-2.png',
+  './img/esercizi/calf_macchina-1.png',
+  './img/esercizi/calf_macchina-2.png',
+  './img/esercizi/chest_press-1.png',
+  './img/esercizi/chest_press-2.png',
+  './img/esercizi/croci_cavi-1.png',
+  './img/esercizi/croci_cavi-2.png',
+  './img/esercizi/croci_man-1.png',
+  './img/esercizi/croci_man-2.png',
+  './img/esercizi/crunch-1.png',
+  './img/esercizi/crunch-2.png',
+  './img/esercizi/curl_bil-1.png',
+  './img/esercizi/curl_bil-2.png',
+  './img/esercizi/curl_cavo-1.png',
+  './img/esercizi/curl_cavo-2.png',
+  './img/esercizi/curl_elastico-1.png',
+  './img/esercizi/curl_elastico-2.png',
+  './img/esercizi/curl_man-1.png',
+  './img/esercizi/curl_man-2.png',
+  './img/esercizi/curl_martello-1.png',
+  './img/esercizi/curl_martello-2.png',
+  './img/esercizi/dip_panca-1.png',
+  './img/esercizi/dip_panca-2.png',
+  './img/esercizi/estensioni_sopra_testa-1.png',
+  './img/esercizi/estensioni_sopra_testa-2.png',
+  './img/esercizi/french_press_man-1.png',
+  './img/esercizi/french_press_man-2.png',
+  './img/esercizi/iperestensioni-1.png',
+  './img/esercizi/iperestensioni-2.png',
+  './img/esercizi/lat_machine-1.png',
+  './img/esercizi/lat_machine-2.png',
+  './img/esercizi/leg_curl-1.png',
+  './img/esercizi/leg_curl-2.png',
+  './img/esercizi/leg_extension-1.png',
+  './img/esercizi/leg_extension-2.png',
+  './img/esercizi/lento_man-1.png',
+  './img/esercizi/lento_man-2.png',
+  './img/esercizi/panca_inclinata_bil-1.png',
+  './img/esercizi/panca_inclinata_bil-2.png',
+  './img/esercizi/panca_inclinata_man-1.png',
+  './img/esercizi/panca_inclinata_man-2.png',
+  './img/esercizi/panca_piana_bil-1.png',
+  './img/esercizi/panca_piana_bil-2.png',
+  './img/esercizi/panca_piana_man-1.png',
+  './img/esercizi/panca_piana_man-2.png',
+  './img/esercizi/panca_stretta-1.png',
+  './img/esercizi/panca_stretta-2.png',
+  './img/esercizi/pec_deck-1.png',
+  './img/esercizi/pec_deck-2.png',
+  './img/esercizi/piegamenti-1.png',
+  './img/esercizi/piegamenti-2.png',
+  './img/esercizi/piegamenti_stretti-1.png',
+  './img/esercizi/piegamenti_stretti-2.png',
+  './img/esercizi/ponte_glutei-1.png',
+  './img/esercizi/ponte_glutei-2.png',
+  './img/esercizi/pulley-1.png',
+  './img/esercizi/pulley-2.png',
+  './img/esercizi/pullover_man-1.png',
+  './img/esercizi/pullover_man-2.png',
+  './img/esercizi/pushdown_cavo-1.png',
+  './img/esercizi/pushdown_cavo-2.png',
+  './img/esercizi/rematore_inverso-1.png',
+  './img/esercizi/rematore_inverso-2.png',
+  './img/esercizi/shoulder_press-1.png',
+  './img/esercizi/shoulder_press-2.png',
+  './img/esercizi/stacco_bil-1.png',
+  './img/esercizi/stacco_bil-2.png',
+  './img/esercizi/stacco_rumeno_bil-1.png',
+  './img/esercizi/stacco_rumeno_bil-2.png',
+  './img/esercizi/stacco_rumeno_man-1.png',
+  './img/esercizi/stacco_rumeno_man-2.png',
+  './img/esercizi/step_up_man-1.png',
+  './img/esercizi/step_up_man-2.png',
+  './img/esercizi/trazioni-1.png',
+  './img/esercizi/trazioni-2.png',
+  './img/esercizi/trazioni_supine-1.png',
+  './img/esercizi/trazioni_supine-2.png',
   './icons/icona-192.png',
   './icons/icona-512.png',
   './icons/icona-maskable-512.png',
@@ -55,8 +137,12 @@ self.addEventListener('activate', (evento) => {
 self.addEventListener('fetch', (evento) => {
   const richiesta = evento.request;
   const url = new URL(richiesta.url);
-  // solo file dell'app; la pagina dei test va sempre letta dalla rete
-  if (richiesta.method !== 'GET' || url.origin !== self.location.origin || url.pathname.includes('/tests/')) return;
+  if (richiesta.method !== 'GET' || url.origin !== self.location.origin) return;
+  // la pagina dei test e i suoi file vanno sempre letti freschi dalla rete (mai copie salvate)
+  if (url.pathname.includes('/tests/')) {
+    evento.respondWith(fetch(richiesta, { cache: 'no-store' }));
+    return;
+  }
   evento.respondWith(rispondi(evento.request));
 });
 

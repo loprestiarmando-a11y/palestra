@@ -33,7 +33,7 @@ Obiettivo: schede e piani alimentari basati sulle linee guida scientifiche, **ma
 ### Spiegazioni e immagini
 - Riquadro **"Perché?"** su divisione, volume, serie, ripetizioni, recuperi, RIR, progressione, scarico, calorie, proteine, grassi, fibre, acqua e integratori, con la regola e le fonti (link).
 - Pagina **"Regole e fonti"** (in fondo al Profilo) con tutte le regole.
-- Ogni esercizio ha la **sagoma dei muscoli** lavorati (disegnata dall'app), **passaggi di esecuzione** dettagliati ed errori da evitare; per molti esercizi anche i **disegni del movimento** (posizione iniziale e finale) di Everkinetic, licenza CC BY-SA 3.0 (crediti in `img/esercizi/CREDITI.md`).
+- Ogni esercizio ha la **sagoma dei muscoli** lavorati (disegnata dall'app), **passaggi di esecuzione** dettagliati ed errori da evitare; per 41 esercizi anche i **disegni del movimento** (posizione iniziale e finale) di Everkinetic, licenza CC BY-SA 3.0 (crediti in `img/esercizi/CREDITI.md`).
 
 ### Test
 - 14 **profili tipo** (principiante, esperto, donna, uomo, over 60, dimagrimento, massa, salute, solo elastici, 6 giorni, vegano, segnali di rischio, gravidanza, minorenne) verificano che serie, ripetizioni, RIR, volume, durata, calorie, proteine e dosi restino nei limiti della knowledge base. Tabella dei risultati in `tests/test.html`.

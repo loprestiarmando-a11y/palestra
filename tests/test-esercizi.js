@@ -1,6 +1,8 @@
 import { test, vero, uguale } from './mini-test.js';
 import { ESERCIZI, MUSCOLI, esercizio, ESERCIZI_EQUILIBRIO } from '../js/data/esercizi.js';
 import { PASSI } from '../js/data/passi-esercizi.js';
+import { IMMAGINI } from '../js/data/immagini.js';
+import { fileImmagine } from '../js/immagini.js';
 import { ATTREZZI, ZONE_DOLORE } from '../js/data/opzioni.js';
 
 const idMuscoli = MUSCOLI.map((m) => m.id);
@@ -80,4 +82,23 @@ test('ogni esercizio ha 3–5 passaggi di esecuzione', () => {
 test('esercizi di equilibrio completi', () => {
   vero(ESERCIZI_EQUILIBRIO.length >= 3);
   for (const e of ESERCIZI_EQUILIBRIO) vero(e.nome && e.durata && e.passi.length >= 3, e.id);
+});
+
+const swTesto = await (await fetch('../sw.js', { cache: 'no-store' })).text();
+const immaginiEsistenti = await Promise.all(Object.keys(IMMAGINI).flatMap((id) => [1, 2].map(async (n) => {
+  const f = fileImmagine(id, n);
+  return [f, (await fetch(`../${f}`, { method: 'HEAD', cache: 'no-store' })).ok];
+})));
+
+test('disegni del movimento: esistono, hanno autore e licenza e sono salvati per l’uso offline', () => {
+  vero(Object.keys(IMMAGINI).length >= 30, `${Object.keys(IMMAGINI).length}`);
+  for (const [id, info] of Object.entries(IMMAGINI)) {
+    vero(esercizio(id), `immagine per esercizio inesistente: ${id}`);
+    vero(info.autore && info.licenza && info.immagini.length === 2, id);
+    for (const im of info.immagini) vero(im.pagina.startsWith('https://commons.wikimedia.org/'), `${id}: link d'origine`);
+  }
+  for (const [f, ok] of immaginiEsistenti) {
+    vero(ok, `manca ${f}`);
+    vero(swTesto.includes(`'./${f}'`), `${f} non è in sw.js`);
+  }
 });
