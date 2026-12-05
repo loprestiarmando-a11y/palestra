@@ -108,8 +108,9 @@ export function eAnziano(profilo) {
 
 /** Giorni con i pesi: limitati per principianti e obiettivo salute (FONTI: allenamento.giorniMassimiPesi). */
 export function giorniConPesi(profilo) {
+  const giorni = profilo.giorni ?? 0;
   const limite = profilo.obiettivo === 'salute' ? R.giorniMassimiPesi.salute : R.giorniMassimiPesi[profilo.esperienza];
-  return Math.min(profilo.giorni, limite);
+  return Math.min(giorni, limite ?? giorni);
 }
 
 /** Serie settimanali per muscolo [obiettivo, tetto] e id della regola usata. */

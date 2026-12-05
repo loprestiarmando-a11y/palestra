@@ -9,6 +9,9 @@
     h2 { font-size: 18px; margin: 24px 0 8px; }
     .ok { color: #4cc38a; }
     .ko { color: #ff7b72; font-weight: 600; }
+    .tabella { border-collapse: collapse; font-size: 14px; margin-top: 8px; }
+    .tabella th, .tabella td { border: 1px solid #2e3341; padding: 6px 8px; text-align: left; vertical-align: top; }
+    .tabella th { background: #181b22; }
     #riepilogo { font-size: 20px; font-weight: 700; padding: 12px; border-radius: 12px; border: 2px solid; }
   </style>
 </head>
@@ -33,10 +36,13 @@
       ['Timer di recupero', './test-timer.js'],
       ['Grafico progressi', './test-grafico.js'],
       ['Offline e pubblicazione', './test-offline.js'],
+      ['Profili tipo v2 (limiti della knowledge base)', './test-profili-v2.js'],
     ];
+    const tabelle = [];
     for (const [nome, file] of gruppi) {
       try {
-        await import(file);
+        const modulo = await import(file);
+        if (modulo.tabella) tabelle.push(modulo.tabella);
       } catch (e) {
         const div = document.createElement('div');
         div.className = 'ko';
@@ -45,6 +51,7 @@
       }
       mostraRisultati(nome, contenitore);
     }
+    for (const t of tabelle) contenitore.append(t());
     const ko = contenitore.querySelectorAll('.ko').length;
     const ok = contenitore.querySelectorAll('.ok').length;
     const r = document.getElementById('riepilogo');

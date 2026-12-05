@@ -4,6 +4,7 @@
 import { REGOLE } from './regole.js';
 import { ALIMENTI } from './data/alimenti.js';
 import { bloccoSicurezza, eMinorenne } from './sicurezza.js';
+import { giorniConPesi } from './motore-scheda.js';
 
 const N = REGOLE.nutrizione;
 
@@ -21,7 +22,8 @@ export function kcalAllenamento({ peso, durata = 0, giorni = 0 }) {
 /** Dispendio energetico giornaliero totale: MB × PAL + allenamenti (FONTI.md §N2, §N3). */
 export function dispendioGiornaliero(p) {
   const pal = N.pal[p.attivita] ?? N.pal.sedentario;
-  return metabolismoBasale(p) * pal + kcalAllenamento(p);
+  // contano solo i giorni con i pesi davvero in scheda (es. principianti: al massimo 4)
+  return metabolismoBasale(p) * pal + kcalAllenamento({ ...p, giorni: giorniConPesi(p) });
 }
 
 export function bmi({ peso, altezza }) {

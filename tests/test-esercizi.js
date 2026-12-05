@@ -1,5 +1,6 @@
 import { test, vero, uguale } from './mini-test.js';
-import { ESERCIZI, MUSCOLI, esercizio } from '../js/data/esercizi.js';
+import { ESERCIZI, MUSCOLI, esercizio, ESERCIZI_EQUILIBRIO } from '../js/data/esercizi.js';
+import { PASSI } from '../js/data/passi-esercizi.js';
 import { ATTREZZI, ZONE_DOLORE } from '../js/data/opzioni.js';
 
 const idMuscoli = MUSCOLI.map((m) => m.id);
@@ -66,4 +67,17 @@ test('per ogni gruppo muscolare c\'è almeno un esercizio senza articolazioni a 
   for (const m of idMuscoli) {
     vero(ESERCIZI.some((e) => e.primari.includes(m) && !e.articolazioni.includes('schiena')), `${m}: tutti caricano la schiena`);
   }
+});
+
+test('ogni esercizio ha 3–5 passaggi di esecuzione', () => {
+  for (const e of ESERCIZI) {
+    const passi = PASSI[e.id];
+    vero(Array.isArray(passi) && passi.length >= 3 && passi.length <= 5, `${e.id}: ${passi?.length ?? 0} passi`);
+  }
+  for (const id of Object.keys(PASSI)) vero(esercizio(id), `passi per un esercizio inesistente: ${id}`);
+});
+
+test('esercizi di equilibrio completi', () => {
+  vero(ESERCIZI_EQUILIBRIO.length >= 3);
+  for (const e of ESERCIZI_EQUILIBRIO) vero(e.nome && e.durata && e.passi.length >= 3, e.id);
 });
