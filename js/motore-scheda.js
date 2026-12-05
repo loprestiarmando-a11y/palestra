@@ -3,7 +3,9 @@
 // Tutti i numeri vengono da REGOLE (js/regole.js → docs/FONTI.md).
 
 import { REGOLE } from './regole.js';
-import { ESERCIZI, esercizio, MUSCOLI } from './data/esercizi.js';
+import { ESERCIZI, esercizio, MUSCOLI, ESERCIZI_EQUILIBRIO } from './data/esercizi.js';
+import { bloccoSicurezza } from './sicurezza.js';
+import { VERSIONE_MOTORE } from './storage.js';
 
 const R = REGOLE.allenamento;
 
@@ -94,7 +96,30 @@ const SEQUENZE = {
 
 /** Dimagrimento e ricomposizione usano lo schema dell'ipertrofia (FONTI.md §A5). */
 export function schemaObiettivo(obiettivo) {
-  return obiettivo === 'forza' ? 'forza' : 'ipertrofia';
+  if (obiettivo === 'forza') return 'forza';
+  if (obiettivo === 'salute') return 'salute';
+  return 'ipertrofia';
+}
+
+/** Dai 60 anni l'app usa margini più prudenti ed esercizi meno tecnici (FONTI: allenamento.etaAnziani). */
+export function eAnziano(profilo) {
+  return typeof profilo.eta === 'number' && profilo.eta >= R.etaAnziani;
+}
+
+/** Giorni con i pesi: limitati per principianti e obiettivo salute (FONTI: allenamento.giorniMassimiPesi). */
+export function giorniConPesi(profilo) {
+  const limite = profilo.obiettivo === 'salute' ? R.giorniMassimiPesi.salute : R.giorniMassimiPesi[profilo.esperienza];
+  return Math.min(profilo.giorni, limite);
+}
+
+/** Serie settimanali per muscolo [obiettivo, tetto] e id della regola usata. */
+export function volumePer(profilo) {
+  if (profilo.obiettivo === 'salute') return { intervallo: R.volumeSalute, minimo: R.volumeSalute[0], regola: 'allenamento.volumeSalute' };
+  return {
+    intervallo: R.volumeSettimanale[profilo.esperienza],
+    minimo: R.volumeMinimo,
+    regola: `allenamento.volumeSettimanale.${profilo.esperienza}`,
+  };
 }
 
 /** L'esercizio si può fare con gli attrezzi disponibili e non carica zone doloranti? */
@@ -123,13 +148,23 @@ export function parametri(ruolo, profilo, e) {
   const schema = schemaObiettivo(profilo.obiettivo);
   const liv = profilo.esperienza;
   const r = ruoloRegola(ruolo);
-  const [min, max] = e?.isometrico ? R.isometricoSecondi : R.ripetizioni[schema][liv][r];
+  const regolaRip = e?.isometrico ? 'allenamento.isometricoSecondi'
+    : schema === 'salute' ? 'allenamento.ripetizioni.salute' : `allenamento.ripetizioni.${schema}.${liv}`;
+  const [min, max] = e?.isometrico ? R.isometricoSecondi
+    : schema === 'salute' ? R.ripetizioni.salute[r] : R.ripetizioni[schema][liv][r];
+  const schemaRecupero = schema === 'forza' ? 'forza' : 'ipertrofia';
+  // RIR: valore del livello, più prudente per l'obiettivo salute e dai 60 anni
+  let rir = R.rir[liv][r];
+  const regoleRir = [`allenamento.rir.${liv}`];
+  if (schema === 'salute' && R.rirSalute > rir) { rir = R.rirSalute; regoleRir.push('allenamento.rirSalute'); }
+  if (eAnziano(profilo) && R.rirMinimoAnziani > rir) { rir = R.rirMinimoAnziani; regoleRir.push('allenamento.rirMinimoAnziani'); }
   return {
     ripMin: min,
     ripMax: max,
     unita: e?.isometrico ? 'secondi' : 'ripetizioni',
-    recupero: R.recupero[schema][r],
-    rir: R.rir[liv][r],
+    recupero: R.recupero[schemaRecupero][r],
+    rir,
+    regole: [regolaRip, `allenamento.recupero.${schemaRecupero}`, ...regoleRir, `allenamento.seriePerEsercizio.${liv}`],
   };
 }
 
@@ -159,7 +194,7 @@ export function frequenzaMuscolo(giorni, muscolo) {
 
 function scegliEsercizio(s, profilo, usatiOggi, usatiSettimana) {
   let candidati = ESERCIZI.filter((e) => e.primari.includes(s.muscolo) && !usatiOggi.has(e.id) && esercizioAdatto(e, profilo));
-  if (profilo.esperienza === 'principiante') {
+  if (profilo.esperienza === 'principiante' || profilo.obiettivo === 'salute' || eAnziano(profilo)) {
     const facili = candidati.filter((e) => e.difficolta < 3);
     if (facili.length) candidati = facili;
   }
@@ -175,7 +210,7 @@ function scegliEsercizio(s, profilo, usatiOggi, usatiSettimana) {
     p -= 2 * (usatiSettimana.get(e.id) ?? 0);
     if (forza && s.ruolo === 'fondamentale' && e.attrezzi.includes('bilanciere')) p += 2;
     if (haPesi && s.ruolo === 'fondamentale' && e.attrezzi.every((a) => a === 'corpo_libero')) p -= 1;
-    if (profilo.esperienza === 'principiante') p -= e.difficolta - 1;
+    if (profilo.esperienza === 'principiante' || profilo.obiettivo === 'salute' || eAnziano(profilo)) p -= e.difficolta - 1;
     return p;
   };
   // ordinamento stabile: a parità vince l'ordine del database (risultato sempre uguale)
@@ -249,11 +284,17 @@ function aggiungiEsercizio(muscolo, giorni, profilo, v, usatiSettimana, { serieM
  * @returns {{ giorni, volume, avvisi, ... }}
  */
 export function generaScheda(profilo, opzioni = {}) {
+  // Screening di sicurezza: con segnali di rischio non si genera nessuna scheda
+  const blocco = bloccoSicurezza(profilo);
+  if (blocco.bloccato) return { bloccata: true, motivi: blocco.motivi, versioneMotore: VERSIONE_MOTORE };
+
   const liv = profilo.esperienza;
   const [serieMin, serieMax] = R.seriePerEsercizio[liv];
-  const [volObiettivo, volTetto] = R.volumeSettimanale[liv];
-  const divisione = R.divisioni[profilo.giorni];
-  const sequenza = SEQUENZE[divisione][profilo.giorni];
+  const vol = volumePer(profilo);
+  const [volObiettivo, volTetto] = vol.intervallo;
+  const giorniPesi = giorniConPesi(profilo);
+  const divisione = profilo.obiettivo === 'salute' ? 'fullbody' : R.divisioni[giorniPesi];
+  const sequenza = SEQUENZE[divisione][giorniPesi];
   const avvisi = [];
 
   // 1) Scelta degli esercizi per ogni posto del modello
@@ -362,10 +403,10 @@ export function generaScheda(profilo, opzioni = {}) {
       .filter((e) => e.primari.includes(m) && esercizioAdatto(e, senzaDolori) && !esercizioAdatto(e, profilo))
       .flatMap((e) => e.articolazioni.filter((z) => (profilo.dolori ?? []).includes(z))))];
     const colpaDolore = zoneEscluse.length > 0 && frequenzaMuscolo(giorni, m) < R.frequenzaMinimaMuscolo;
-    if (volume[m] < R.volumeMinimo) {
+    if (volume[m] < vol.minimo) {
       avvisi.push(colpaDolore
         ? `${nome}: quasi tutti gli esercizi sono stati esclusi per il dolore segnalato (${zoneEscluse.join(', ')}). Chiedi a un fisioterapista quali esercizi puoi fare in sicurezza; quando il dolore è passato, toglilo dal profilo e rigenera la scheda.`
-        : `${nome}: ${formatta(volume[m])} serie a settimana, sotto il minimo consigliato di ${R.volumeMinimo}. Con più tempo, più giorni o più attrezzi la scheda sarebbe più completa.`);
+        : `${nome}: ${formatta(volume[m])} serie a settimana, sotto il minimo consigliato di ${vol.minimo}. Con più tempo, più giorni o più attrezzi la scheda sarebbe più completa.`);
     }
     const f = frequenzaMuscolo(giorni, m);
     if (volume[m] > 0 && f < R.frequenzaMinimaMuscolo && !colpaDolore) {
@@ -375,6 +416,7 @@ export function generaScheda(profilo, opzioni = {}) {
   for (const g of giorni) g.durataStimata = Math.round(durataSeduta(g.esercizi));
 
   return {
+    versioneMotore: VERSIONE_MOTORE,
     creataIl: opzioni.oggi ?? null,
     inizioCiclo: opzioni.oggi ?? null,
     obiettivo: profilo.obiettivo,
@@ -384,7 +426,24 @@ export function generaScheda(profilo, opzioni = {}) {
     durataMax: profilo.durata,
     ciclo: { settimane: R.scarico.ogniSettimane },
     giorni,
+    giorniPesi,
+    giorniSenzaPesi: profilo.giorni - giorniPesi,
     volume,
+    volumeObiettivo: vol.intervallo,
+    // attività aerobica consigliata (OMS) e, dai 65 anni, esercizi di equilibrio
+    aerobica: { moderata: REGOLE.salute.attivitaAerobica, vigorosa: REGOLE.salute.attivitaVigorosa },
+    equilibrio: profilo.eta >= R.equilibrio.etaMinima
+      ? { giorni: R.equilibrio.giorniSettimana, esercizi: ESERCIZI_EQUILIBRIO.map((e) => e.id) }
+      : null,
+    perche: {
+      divisione: giorniPesi < profilo.giorni ? ['allenamento.giorniMassimiPesi', 'allenamento.divisioni'] : ['allenamento.divisioni'],
+      volume: [vol.regola, 'allenamento.volumeMassimo', 'allenamento.contaSecondario'],
+      frequenza: ['allenamento.frequenzaMinimaMuscolo'],
+      scarico: ['allenamento.scarico.ogniSettimane', 'allenamento.scarico.fattoreSerie', 'allenamento.scarico.rirExtra'],
+      progressione: ['allenamento.progressione.sedutePerConferma', 'allenamento.progressione.incrementoGrandi', 'allenamento.progressione.incrementoPiccoli'],
+      aerobica: ['salute.attivitaAerobica', 'salute.attivitaVigorosa'],
+      equilibrio: ['allenamento.equilibrio'],
+    },
     avvisi,
   };
 }

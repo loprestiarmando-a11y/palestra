@@ -317,6 +317,24 @@ const ELENCO = [
     'Bacino appoggiato al supporto: piega il busto in avanti e risali fino a essere in linea, senza andare oltre.',
     ['Iperestendere la schiena in alto', 'Movimento veloce']),
 
+  // ---------------- CON ELASTICI (v2: scheda completa anche con soli elastici) ----------------
+  es('chest_press_elastico', 'Distensioni con elastico', ['petto'], ['tricipiti', 'spalle'], 'multi', 'spinta_orizzontale',
+    ['elastici'], ['spalla', 'gomito'], 1,
+    'Elastico fissato dietro di te all’altezza del petto: spingi le mani in avanti fino a braccia quasi tese e torna lentamente.',
+    ['Elastico fissato male o troppo in basso', 'Spalle che salgono verso le orecchie']),
+  es('squat_elastico', 'Squat con elastico', ['quadricipiti'], ['glutei'], 'multi', 'squat',
+    ['elastici'], ['ginocchio', 'anca'], 1,
+    'Piedi sull’elastico, estremità tenute all’altezza delle spalle: scendi in squat e risali spingendo con tutto il piede.',
+    ['Ginocchia che cadono verso l’interno', 'Talloni che si staccano']),
+  es('stacco_rumeno_elastico', 'Stacco rumeno con elastico', ['femorali', 'glutei'], [], 'multi', 'hinge',
+    ['elastici'], ['anca'], 1,
+    'Piedi sull’elastico, mani davanti alle cosce: porta le anche indietro a schiena dritta e risali stringendo i glutei.',
+    ['Schiena curva', 'Piegare troppo le ginocchia']),
+  es('lento_elastico', 'Lento sopra la testa con elastico', ['spalle'], ['tricipiti'], 'multi', 'spinta_verticale',
+    ['elastici'], ['spalla'], 1,
+    'Piedi sull’elastico, mani all’altezza delle spalle: spingi sopra la testa e riabbassa lentamente.',
+    ['Inarcare la schiena', 'Elastico troppo duro']),
+
   // ---------------- POLPACCI ----------------
   es('calf_corpo_libero', 'Sollevamenti sulle punte', ['polpacci'], [], 'mono', 'isolamento_polpacci',
     ['corpo_libero'], ['caviglia'], 1,
@@ -357,6 +375,17 @@ const ELENCO = [
     'Elastico fissato di lato all\'altezza del petto: spingi le mani in avanti resistendo alla rotazione.',
     ['Ruotare il busto', 'Elastico troppo duro']),
 ];
+
+// Esercizi di equilibrio per chi ha 65 anni o più (OMS 2020: attività multicomponente ≥3 giorni/settimana).
+// Non contano nel volume dei muscoli: compaiono in una sezione a parte della scheda.
+export const ESERCIZI_EQUILIBRIO = Object.freeze([
+  { id: 'eq_monopodalico', nome: 'Equilibrio su una gamba', durata: '3 × 20–30 secondi per gamba',
+    passi: ['Stai in piedi vicino a un muro o a una sedia stabile, da usare come appoggio se serve.', 'Solleva un piede di qualche centimetro e resta in equilibrio sull’altra gamba.', 'Guarda un punto fisso davanti a te; quando diventa facile, prova ad appoggiarti meno.'] },
+  { id: 'eq_tallone_punta', nome: 'Camminata tallone-punta', durata: '3 × 10–15 passi',
+    passi: ['Cammina lungo un corridoio o vicino a un muro.', 'A ogni passo appoggia il tallone davanti, a contatto con la punta dell’altro piede.', 'Procedi lentamente, guardando avanti e non i piedi.'] },
+  { id: 'eq_sit_to_stand', nome: 'Alzarsi dalla sedia senza mani', durata: '2–3 × 8–10 ripetizioni',
+    passi: ['Siediti su una sedia stabile, piedi a terra alla larghezza delle anche.', 'Incrocia le braccia sul petto e alzati senza aiutarti con le mani.', 'Risiediti lentamente, controllando la discesa.'] },
+]);
 
 /** Calcola le alternative: stesso schema di movimento e stesso muscolo principale. */
 function conAlternative(elenco) {

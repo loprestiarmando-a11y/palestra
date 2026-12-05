@@ -3,6 +3,9 @@
 
 import { leggi, aggiorna } from './storage.js';
 import { esc, avviso } from './util.js';
+import { domandeSalutePer, bloccoSicurezza, eMinorenne, DOMANDE_BLOCCANTI } from './sicurezza.js';
+
+export { domandeSalutePer, bloccoSicurezza, eMinorenne, DOMANDE_BLOCCANTI };
 import {
   OBIETTIVI, ESPERIENZE, ATTIVITA, DURATE, GIORNI, PASTI, ATTREZZI, ZONE_DOLORE,
   DOMANDE_SALUTE, DIETE, INTOLLERANZE, ALLERGENI, nomeDi,
@@ -26,10 +29,6 @@ export const PASSI = [
   { id: 'riepilogo', titolo: 'Riepilogo' },
 ];
 
-/** Domande di salute pertinenti per questo profilo (la gravidanza solo se sesso F). */
-export function domandeSalutePer(p) {
-  return DOMANDE_SALUTE.filter((d) => !d.soloSesso || d.soloSesso === p?.sesso);
-}
 
 function controllaNumero(valore, nome, etichetta, errori) {
   const l = LIMITI[nome];
@@ -86,12 +85,18 @@ export function validaProfilo(p) {
 }
 
 /** Messaggi di salute da mostrare. "medico: true" significa: consulta un medico prima di iniziare. */
+// Scelte rapide per gli attrezzi
+export const PRESET_ATTREZZI = {
+  palestra: 'tutti',
+  casa: ['manubri', 'elastici'],
+  elastici: ['elastici'],
+};
+
 export function avvisiSalute(p) {
   const s = p?.salute ?? {};
   const avvisi = [];
-  const generali = ['cuore', 'petto', 'vertigini', 'cronica', 'farmaci', 'supervisione'];
-  if (generali.some((k) => s[k] === true)) {
-    avvisi.push({ medico: true, testo: 'Hai risposto "sì" ad almeno una domanda sulla salute: prima di iniziare consulta il tuo medico (o un medico dello sport) e mostragli il programma.' });
+  if (bloccoSicurezza(p).bloccato) {
+    avvisi.push({ medico: true, testo: 'Hai risposto "sì" ad almeno una domanda sulla salute: per sicurezza l\'app non prepara scheda né piano alimentare. Parlane prima con il tuo medico (o un medico dello sport); quando avrai il suo via libera potrai aggiornare le risposte.' });
   }
   if (s.petto === true) {
     avvisi.push({ medico: true, testo: 'Il dolore al petto va sempre valutato da un medico. Se compare durante lo sforzo, fermati subito.' });
@@ -105,8 +110,8 @@ export function avvisiSalute(p) {
   if (s.ossa === true || (p?.dolori?.length ?? 0) > 0) {
     avvisi.push({ medico: s.ossa === true, testo: 'Gli esercizi che sollecitano le zone doloranti verranno esclusi o sostituiti. Se il dolore aumenta durante un esercizio, interrompilo e chiedi a un fisioterapista.' });
   }
-  if (typeof p?.eta === 'number' && p.eta < 18) {
-    avvisi.push({ medico: false, testo: 'Sotto i 18 anni è consigliabile allenarsi con la supervisione di un istruttore qualificato.' });
+  if (eMinorenne(p)) {
+    avvisi.push({ medico: false, testo: 'Sotto i 18 anni è consigliabile allenarsi con la supervisione di un istruttore qualificato. L\'app non calcola calorie né propone integratori: per l\'alimentazione parlane con il medico o un nutrizionista.' });
   }
   return avvisi;
 }
@@ -204,8 +209,9 @@ function htmlPasso(id, p) {
         + gruppo('durata', 'Quanto dura al massimo una seduta? (minuti)', `<div class="scelte--riga">${scelteRadio('durata', op(DURATE), p.durata)}</div>`);
     case 'attrezzi':
       return `<div class="riga-pulsanti" style="margin-top:0;margin-bottom:16px">
-          <button type="button" class="btn" data-preset="palestra">Palestra completa</button>
-          <button type="button" class="btn" data-preset="casa">Solo casa</button>
+          <button type="button" class="btn" data-preset="palestra">Palestra</button>
+          <button type="button" class="btn" data-preset="casa">Casa (manubri)</button>
+          <button type="button" class="btn" data-preset="elastici">Solo elastici</button>
         </div>`
         + gruppo('attrezzi', 'Cosa hai a disposizione?', scelteCheck('attrezzi', ATTREZZI, p.attrezzi, ['corpo_libero']));
     case 'salute':
@@ -376,10 +382,10 @@ export function disegnaQuestionario(contenitore, alSalvataggio) {
   // Scorciatoie per gli attrezzi
   for (const b of form.querySelectorAll('[data-preset]')) {
     b.addEventListener('click', () => {
-      const tutti = b.dataset.preset === 'palestra';
+      const scelti = PRESET_ATTREZZI[b.dataset.preset];
       for (const c of form.querySelectorAll('[name="attrezzi"]')) {
         if (c.value === 'corpo_libero') continue;
-        c.checked = tutti || ['manubri', 'elastici'].includes(c.value);
+        c.checked = scelti === 'tutti' || scelti.includes(c.value);
       }
     });
   }

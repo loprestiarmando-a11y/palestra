@@ -3,6 +3,7 @@
 
 import { REGOLE } from './regole.js';
 import { ALIMENTI } from './data/alimenti.js';
+import { bloccoSicurezza, eMinorenne } from './sicurezza.js';
 
 const N = REGOLE.nutrizione;
 
@@ -42,10 +43,23 @@ export function pesoRiferimentoProteine(p) {
  */
 export function pianoCalorico(p) {
   const s = p.salute ?? {};
-  if (s.gravidanza === true) {
+  // Screening di sicurezza (gravidanza compresa): nessun piano, invito al medico
+  const blocco = bloccoSicurezza(p);
+  if (blocco.bloccato) {
     return {
       disponibile: false,
-      motivo: 'In gravidanza o nel post-parto il fabbisogno cambia: il piano va concordato con il medico o con un nutrizionista.',
+      bloccato: true,
+      motivo: s.gravidanza === true
+        ? 'In gravidanza o nel post-parto il fabbisogno cambia: il piano va concordato con il medico o con un nutrizionista.'
+        : 'Hai segnalato una condizione di salute importante: prima di cambiare alimentazione parlane con il tuo medico o con un nutrizionista.',
+    };
+  }
+  // Sotto i 18 anni: niente calorie, solo consigli generali
+  if (eMinorenne(p)) {
+    return {
+      disponibile: false,
+      minorenne: true,
+      motivo: 'Sotto i 18 anni l’app non calcola calorie né propone integratori: durante la crescita il fabbisogno cambia molto. Qui trovi solo consigli generali; per un piano su misura parlane con il medico o con un nutrizionista.',
     };
   }
 
@@ -82,7 +96,8 @@ export function pianoCalorico(p) {
 
   // Macronutrienti
   const pesoRif = pesoRiferimentoProteine(p);
-  const proteine = pesoRif * (deficit ? N.proteine.deficit : N.proteine.normale);
+  const tipoProteine = obiettivo === 'salute' ? 'salute' : deficit ? 'deficit' : 'normale';
+  const proteine = pesoRif * N.proteine[tipoProteine];
   const grassi = (kcal * N.grassi.quota) / N.kcalPerGrammo.grassi;
   const carboidrati = Math.max(0, (kcal - proteine * N.kcalPerGrammo.proteine - grassi * N.kcalPerGrammo.grassi) / N.kcalPerGrammo.carboidrati);
 
@@ -105,8 +120,58 @@ export function pianoCalorico(p) {
     ))),
     saturiMaxG: Math.round((kcal * N.saturiMassimo) / N.kcalPerGrammo.grassi),
     variazioneSettimanaleKg: Math.round(variazioneSettimanaleKg * 100) / 100,
+    tipoProteine,
+    pesoRiferimento: Math.round(pesoRif * 10) / 10,
+    // regole usate, per il "Perché?"
+    perche: {
+      metabolismo: ['nutrizione.mifflin'],
+      dispendio: ['nutrizione.pal', 'nutrizione.metPesi'],
+      calorie: obiettivo === 'dimagrimento'
+        ? ['nutrizione.perditaSettimanale', 'nutrizione.kcalPerKg', 'nutrizione.minimoKcal']
+        : ['nutrizione.surplus', 'nutrizione.minimoKcal'],
+      proteine: pesoRif < p.peso ? ['nutrizione.proteine', 'nutrizione.bmiSogliaProteine', 'nutrizione.bmiRiferimentoProteine'] : ['nutrizione.proteine'],
+      proteinePerPasto: ['nutrizione.proteinePerPasto'],
+      grassi: ['nutrizione.grassi', 'nutrizione.saturiMassimo'],
+      fibre: ['nutrizione.fibre'],
+      acqua: ['nutrizione.acqua'],
+    },
     avvisi,
   };
+}
+
+/**
+ * Integratori con prove solide (ISSN), con dosi calcolate sul peso e avvertenze.
+ * Nessun integratore sotto i 18 anni o con segnali di rischio.
+ */
+export function integratori(p, piano) {
+  if (!piano?.disponibile) return [];
+  const cr = N.integratori.creatina;
+  const ca = N.integratori.caffeina;
+  const caricoG = Math.round(cr.caricoGPerKg * p.peso);
+  const caffeinaMg = Math.min(Math.round((ca.propostaMgKg * p.peso) / 10) * 10, ca.maxDoseSingolaMg);
+  return [
+    {
+      id: 'proteine_polvere',
+      nome: 'Proteine in polvere',
+      dose: `solo se con il cibo fatichi ad arrivare a ${piano.proteine} g di proteine al giorno; una dose da ${piano.proteinePerPasto[0]}–${piano.proteinePerPasto[1]} g vale come un pasto proteico`,
+      avvertenze: ['Sono un alimento comodo, non indispensabile: il cibo resta la base.', 'Controlla allergeni (latte, soia) ed etichetta.'],
+      regole: ['nutrizione.proteine', 'nutrizione.proteinePerPasto'],
+    },
+    {
+      id: 'creatina',
+      nome: 'Creatina monoidrato',
+      dose: `${cr.mantenimentoG[0]}–${cr.mantenimentoG[1]} g al giorno, ogni giorno, in qualsiasi momento. Facoltativo: fase di carico di circa ${caricoG} g al giorno (divisi in 4 dosi) per ${cr.caricoGiorni[0]}–${cr.caricoGiorni[1]} giorni; in alternativa ${cr.alternativaG} g al giorno e l'effetto pieno arriva dopo circa ${cr.alternativaGiorni} giorni`,
+      avvertenze: ['Nelle prime settimane il peso può salire un po’ per l’acqua trattenuta nei muscoli: è normale.', 'Se hai problemi ai reni o prendi farmaci, chiedi prima al medico.', 'Scegli creatina monoidrato semplice.'],
+      regole: ['nutrizione.integratori.creatina'],
+    },
+    {
+      id: 'caffeina',
+      nome: 'Caffeina',
+      dose: `circa ${caffeinaMg} mg (${ca.propostaMgKg} mg per kg, massimo ${ca.maxDoseSingolaMg} mg) circa ${ca.minutiPrima} minuti prima dell'allenamento`,
+      avvertenze: [`Non superare ${ca.maxGiornoMg} mg al giorno in tutto, contando caffè, tè ed energy drink.`, 'Evitala nelle ore prima di dormire: disturba il sonno.', 'Se ti dà ansia, palpitazioni o mal di stomaco, riduci o smetti.', 'Se prendi farmaci o hai problemi di pressione o di cuore, chiedi al medico.'],
+      regole: ['nutrizione.integratori.caffeina'],
+    },
+  ];
 }
 
 // =====================================================================

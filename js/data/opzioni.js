@@ -2,10 +2,11 @@
 // Gli "id" (es. 'manubri') sono quelli salvati nei dati: non cambiarli, o servirà una migrazione.
 
 export const OBIETTIVI = [
-  { id: 'ipertrofia', nome: 'Ipertrofia', descr: 'Aumentare la massa muscolare' },
+  { id: 'ipertrofia', nome: 'Massa (ipertrofia)', descr: 'Aumentare la massa muscolare' },
   { id: 'forza', nome: 'Forza', descr: 'Sollevare carichi più pesanti' },
   { id: 'dimagrimento', nome: 'Dimagrimento', descr: 'Ridurre il grasso corporeo' },
   { id: 'ricomposizione', nome: 'Ricomposizione', descr: 'Meno grasso e più muscolo, peso circa stabile' },
+  { id: 'salute', nome: 'Salute', descr: 'Stare bene: forza per la vita quotidiana, cuore e ossa in forma, abitudine sostenibile' },
 ];
 
 export const ESPERIENZE = [

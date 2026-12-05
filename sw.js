@@ -22,6 +22,7 @@ const FILE = [
   './js/questionario.js',
   './js/regole.js',
   './js/scheda.js',
+  './js/sicurezza.js',
   './js/storage.js',
   './js/timer.js',
   './js/util.js',
