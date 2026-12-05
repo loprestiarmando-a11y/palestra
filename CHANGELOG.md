@@ -1,0 +1,59 @@
+# Novità
+
+## Versione 2 — dicembre 2026
+
+Obiettivo: schede e piani alimentari basati sulle linee guida scientifiche, **mai generati a caso**.
+
+### Architettura
+- **Knowledge base** `data/linee-guida.json`: ogni numero usato dall'app (serie, ripetizioni, RIR, recuperi, calorie, proteine, integratori…) è una regola con valore, unità, a chi si applica, fonti (titolo, anno, DOI/link), affidabilità e spiegazione. Il codice legge i numeri **solo** da lì (`js/regole.js`).
+- `docs/FONTI.md` è generato automaticamente dalla knowledge base (`python tools/genera-fonti.py`); la verifica delle fonti sul testo originale è in `docs/verifica-fonti-v2.md`.
+- **Motore deterministico**: stesse risposte → stesso risultato. Nessun valore casuale e nessuna intelligenza artificiale che decide i numeri (un test lo verifica).
+- Dati alla **versione 2** con migrazione automatica: profilo, diario, pesi e backup della v1 restano; la scheda vecchia viene proposta da aggiornare.
+
+### Sicurezza
+- **Screening** ispirato al PAR-Q+: con segnali di rischio (problemi al cuore, dolore al petto, capogiri o svenimenti, gravidanza, malattie croniche, farmaci per malattie croniche, indicazione medica) l'app **non genera** scheda né dieta e invita a sentire un medico.
+- **Sotto i 18 anni**: nessuna caloria e nessun integratore, solo consigli generali.
+- Avviso sempre visibile: l'app non sostituisce medico, nutrizionista o personal trainer.
+
+### Allenamento
+- Regole aggiornate alla **posizione ACSM 2026**: ogni gruppo muscolare ≥ 2 volte a settimana; ≥ 10 serie a settimana per l'ipertrofia (fino a ~20); almeno 2 serie per esercizio; **RIR minimo 2** (non serve il cedimento); forza con carichi ≥ 80% 1RM (principianti 6–8 ripetizioni).
+- Nuovo obiettivo **Salute**: full body, al massimo 3 giorni con i pesi, 4–10 serie a settimana, RIR 3, più l'obiettivo OMS di 150–300 minuti di attività aerobica.
+- Divisione scelta in base a **giorni ed esperienza**: i principianti fanno al massimo 4 giorni con i pesi, gli altri giorni sono per attività aerobica e recupero.
+- **Dai 60 anni** RIR minimo 3 ed esercizi meno tecnici; **dai 65** una sezione di **equilibrio** (OMS: ≥ 3 giorni a settimana).
+- 4 nuovi esercizi con elastici e scelta rapida **"Solo elastici"**.
+- Progressione (+2,5–5% dopo 2 sedute al massimo delle ripetizioni) e settimane di scarico con regole esplicite.
+
+### Nutrizione
+- Proteine secondo ISSN: 1,6 g/kg (massa e forza), 2,0 g/kg in deficit, 1,4 g/kg per la salute; **20–40 g per pasto** (0,25–0,40 g/kg) ogni 3–4 ore.
+- Perdita di peso tra 0,5% e massimo 1% a settimana; mai sotto il metabolismo basale né sotto la soglia minima.
+- **Integratori** solo con prove solide (ISSN): creatina, caffeina (con i limiti di sicurezza EFSA), proteine in polvere, con dose calcolata sul peso e avvertenze. Omega-3 e HMB solo come informazione.
+- **Sostituti** per ogni alimento delle giornate di esempio, con i grammi ricalcolati (stesse proteine o stesse calorie).
+- Spiegazione di ogni pasto con i suoi totali e calcolo delle calorie spiegato passo per passo.
+
+### Spiegazioni e immagini
+- Riquadro **"Perché?"** su divisione, volume, serie, ripetizioni, recuperi, RIR, progressione, scarico, calorie, proteine, grassi, fibre, acqua e integratori, con la regola e le fonti (link).
+- Pagina **"Regole e fonti"** (in fondo al Profilo) con tutte le regole.
+- Ogni esercizio ha la **sagoma dei muscoli** lavorati (disegnata dall'app), **passaggi di esecuzione** dettagliati ed errori da evitare; per molti esercizi anche i **disegni del movimento** (posizione iniziale e finale) di Everkinetic, licenza CC BY-SA 3.0 (crediti in `img/esercizi/CREDITI.md`).
+
+### Test
+- 14 **profili tipo** (principiante, esperto, donna, uomo, over 60, dimagrimento, massa, salute, solo elastici, 6 giorni, vegano, segnali di rischio, gravidanza, minorenne) verificano che serie, ripetizioni, RIR, volume, durata, calorie, proteine e dosi restino nei limiti della knowledge base. Tabella dei risultati in `tests/test.html`.
+
+### Fonti usate
+1. Currier BS et al. **ACSM Position Stand**. Resistance Training Prescription for Muscle Function, Hypertrophy, and Physical Performance in Healthy Adults. *Med Sci Sports Exerc* 2026;58(4):851–872. doi:10.1249/MSS.0000000000003897
+2. Ratamess NA et al. **ACSM Position Stand**. Progression models in resistance training for healthy adults. *Med Sci Sports Exerc* 2009;41(3):687–708.
+3. Jäger R et al. **ISSN** Position Stand: protein and exercise. *J Int Soc Sports Nutr* 2017;14:20.
+4. Kerksick CM et al. **ISSN** position stand: nutrient timing. *J Int Soc Sports Nutr* 2017;14:33.
+5. Aragon AA et al. **ISSN** position stand: diets and body composition. *J Int Soc Sports Nutr* 2017;14:16.
+6. Kreider RB et al. **ISSN** position stand: safety and efficacy of creatine supplementation. *J Int Soc Sports Nutr* 2017;14:18.
+7. Guest NS et al. **ISSN** position stand: caffeine and exercise performance. *J Int Soc Sports Nutr* 2021;18:1.
+8. Jäger R et al. **ISSN** Position Stand: Long-Chain Omega-3 Polyunsaturated Fatty Acids. *J Int Soc Sports Nutr* 2025;22(1).
+9. Rathmacher JA et al. **ISSN** position stand: β-hydroxy-β-methylbutyrate (HMB). *J Int Soc Sports Nutr* 2025;22(1).
+10. Mifflin MD et al. A new predictive equation for resting energy expenditure in healthy individuals. *Am J Clin Nutr* 1990;51(2):241–247.
+11. Bull FC et al. **OMS** 2020 guidelines on physical activity and sedentary behaviour. *Br J Sports Med* 2020;54:1451–1462.
+12. **EFSA** Scientific Opinion on the safety of caffeine. *EFSA Journal* 2015;13(5):4102.
+13. Altre fonti già presenti dalla v1 (FAO/OMS 2004, Compendium 2011, Helms 2014, Iraki 2019, Morton 2018, Singer 2024, Rogerson 2024, Baz-Valle 2022, LARN, EFSA acqua, Reg. UE 1169/2011, PAR-Q+, tabelle CREA): elenco completo in `docs/FONTI.md`.
+
+Le fonti sono state lette sul testo originale ad accesso libero (PubMed Central / Europe PMC). Nessun testo è stato copiato da siti a pagamento: i principi sono riscritti con parole nostre.
+
+## Versione 1 — novembre 2026
+Prima versione: questionario, scheda, alimentazione, diario con progressione, timer, grafici, backup, funzionamento offline.

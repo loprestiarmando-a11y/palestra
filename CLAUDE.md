@@ -46,23 +46,29 @@ js/grafico.js         grafico disegnato a mano (SVG)
 js/data/esercizi.js   database esercizi
 js/data/alimenti.js   database alimenti (valori per 100 g)
 tests/test.html       pagina che esegue i test della logica
-docs/FONTI.md         ogni regola numerica con la sua fonte
+data/linee-guida.json knowledge base: TUTTE le regole numeriche con fonti (v2)
+js/regole.js          legge la knowledge base (REGOLE, regola(), fonte())
+js/sicurezza.js       screening di sicurezza (logica pura)
+js/perche.js          riquadro "Perché?" con regole e fonti
+docs/FONTI.md         generato da linee-guida.json (python tools/genera-fonti.py)
 manifest.json, sw.js  installazione su telefono e funzionamento offline
 ```
 - JavaScript con **moduli ES** (`import`/`export`). Per questo l'app si prova con un server locale (`python -m http.server`), non aprendo il file con doppio clic.
 - **Logica separata dall'interfaccia**: i calcoli (scheda, nutrizione, progressione) sono funzioni pure che ricevono dati e restituiscono dati, così si possono testare.
 
 ## Regole scientifiche
-- Ogni numero che influenza scheda o dieta (serie, ripetizioni, recuperi, frequenza, calorie, proteine…) deve stare in `docs/FONTI.md` con la **fonte** (linea guida, position stand o meta-analisi peer-reviewed).
+- Ogni numero che influenza scheda o dieta (serie, ripetizioni, recuperi, frequenza, calorie, proteine…) deve stare nella **knowledge base `data/linee-guida.json`** con valore, unità, a chi si applica, **fonte** (titolo, anno, DOI o link), affidabilità e spiegazione. Dopo ogni modifica: `python tools/genera-fonti.py` per rigenerare `docs/FONTI.md`.
 - Fonti preferite: ACSM, ISSN, OMS/WHO, LARN (SINU), Linee guida CREA, meta-analisi su riviste indicizzate (es. Sports Medicine, J Strength Cond Res, BJSM).
 - Non inventare valori. Se una fonte non è certa, segnalarlo all'utente invece di indovinare.
-- Le costanti stanno in un unico punto nel codice (oggetto `REGOLE`), con il commento che rimanda a `docs/FONTI.md`.
+- Il codice non contiene numeri scritti a mano: li legge da `REGOLE` (costruito da `js/regole.js` a partire dalla knowledge base). Il motore è deterministico (niente valori casuali); nessuna AI decide i numeri.
+- Ogni scheda e piano mostra un "Perché?" con la regola e la fonte usata.
 
 ## Sicurezza e salute
 - Avviso ben visibile: l'app **non sostituisce medico, nutrizionista o personal trainer**.
 - Il questionario chiede infortuni/dolori e condizioni mediche: gli esercizi a rischio vengono **esclusi o sostituiti**.
 - Se l'utente segnala condizioni importanti (cardiopatie, dolore al petto, gravidanza, ecc.) l'app consiglia di **consultare un medico** prima di iniziare.
-- Mai scendere sotto soglie caloriche sicure; mai proporre perdite di peso più rapide di quanto indicato in `docs/FONTI.md`.
+- Mai scendere sotto soglie caloriche sicure né sotto il metabolismo basale; mai proporre perdite di peso più rapide di quanto indicato nella knowledge base.
+- Con segnali di rischio (screening PAR-Q+) l'app **non genera** scheda né dieta; sotto i 18 anni niente calorie né integratori.
 
 ## Dati (localStorage)
 - Una sola chiave: `palestra-app`, che contiene un oggetto con un campo `versione`.
