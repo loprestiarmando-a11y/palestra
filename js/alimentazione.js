@@ -60,7 +60,7 @@ function htmlGiornata(g, aperta, profilo) {
         <p class="campo__aiuto">${esc(SPIEGAZIONE_PASTO[pasto.tipo] ?? '')}</p>
         <ul class="lista-alimenti">${pasto.alimenti.map((a) => htmlAlimento(a, profilo)).join('')}</ul>`).join('')}
       <p class="campo__aiuto">Totale: ${num(g.totali.kcal)} kcal · proteine ${num(g.totali.proteine)} g · carboidrati ${num(g.totali.carboidrati)} g · grassi ${num(g.totali.grassi)} g · fibre ${num(g.totali.fibre)} g.
-      Pesi a crudo per pasta, riso e cereali; legumi già cotti. Tocca un alimento per vedere i sostituti.</p>
+      Tutti i pesi sono a crudo (pasta, riso, carne, pesce e legumi secchi), prima della cottura. Tocca un alimento per vedere i sostituti.</p>
     </details>`;
 }
 

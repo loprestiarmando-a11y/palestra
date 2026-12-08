@@ -1,6 +1,7 @@
 // alimenti.js — database alimenti. Valori per 100 g di parte edibile.
 // ⚠️ Valori arrotondati basati sulle Tabelle di composizione degli alimenti CREA (vedi docs/FONTI.md §N13):
-// non verificati uno per uno sul sito ufficiale. Pasta, riso e cereali: peso a crudo. Legumi: cotti/in scatola sgocciolati.
+// non verificati uno per uno sul sito ufficiale. TUTTI i pesi sono a crudo (pasta, riso, cereali, carne, pesce, legumi secchi).
+// Legumi secchi: valori CREA letti sul sito il 08/12/2026 (codici 004000 ceci, 004500 lenticchie, 004120 borlotti).
 //
 // Campi: id, nome, kcal, proteine, carboidrati, grassi, fibre (g/100 g),
 //        categoria, ruoli (dove può comparire nei pasti), porzione [min, max] in grammi,
@@ -72,11 +73,11 @@ export const ALIMENTI = Object.freeze([
   a('parmigiano', 'Parmigiano Reggiano', [387, 33.5, 0, 28.1, 0], 'latticino', ['principale_p'], [20, 60], ['latte']),
 
   // ---------- Legumi e proteine vegetali ----------
-  a('ceci', 'Ceci cotti', [120, 7, 18, 2.4, 6], 'legumi', ['principale_p'], [100, 350]),
-  a('lenticchie', 'Lenticchie cotte', [105, 7.6, 16.3, 0.4, 5], 'legumi', ['principale_p'], [100, 350]),
-  a('fagioli', 'Fagioli borlotti cotti', [100, 7, 15.5, 0.5, 6.5], 'legumi', ['principale_p'], [100, 350]),
+  a('ceci', 'Ceci secchi', [343, 20.9, 46.9, 6.3, 13.6], 'legumi', ['principale_p'], [35, 120]),
+  a('lenticchie', 'Lenticchie secche', [319, 22.7, 51.1, 1, 13.8], 'legumi', ['principale_p'], [35, 120]),
+  a('fagioli', 'Fagioli borlotti secchi', [312, 20.2, 47.7, 2, 17.3], 'legumi', ['principale_p'], [35, 120]),
   a('piselli', 'Piselli', [70, 5.5, 9.3, 0.4, 5], 'legumi', ['principale_p', 'verdura'], [100, 300]),
-  a('edamame', 'Edamame', [120, 11, 7, 5, 5], 'legumi', ['principale_p', 'spuntino_p'], [80, 250], ['soia']),
+  a('edamame', 'Edamame surgelati', [120, 11, 7, 5, 5], 'legumi', ['principale_p', 'spuntino_p'], [80, 250], ['soia']),
   a('tofu', 'Tofu', [125, 13, 1.5, 7.5, 1], 'legumi', ['principale_p'], [100, 350], ['soia']),
   a('tempeh', 'Tempeh', [192, 20.3, 4, 10.8, 3.5], 'legumi', ['principale_p'], [80, 250], ['soia']),
   a('seitan', 'Seitan', [125, 25, 4, 1.5, 0.5], 'legumi', ['principale_p'], [80, 300], ['glutine']),

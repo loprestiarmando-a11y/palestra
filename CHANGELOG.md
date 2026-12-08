@@ -2,6 +2,7 @@
 
 ## Versione 2.1 — dicembre 2026
 
+- **Tutte le grammature a crudo**: ceci, lenticchie e fagioli borlotti ora sono pesati **secchi**, con i valori delle tabelle CREA (letti sul sito ufficiale). Prima erano gli unici alimenti pesati cotti.
 - Tolta la **sagoma dei muscoli** dalle schede degli esercizi, su richiesta: restano i passaggi di esecuzione, gli errori da evitare e i disegni del movimento (inizio e fine) dove disponibili.
 
 ## Versione 2 — dicembre 2026
