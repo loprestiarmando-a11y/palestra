@@ -1,7 +1,7 @@
 import { test, vero, uguale } from './mini-test.js';
 import { ALIMENTI } from '../js/data/alimenti.js';
 import { ALLERGENI } from '../js/data/opzioni.js';
-import { pianoCalorico, generaGiornate, alimentoPermesso } from '../js/nutrizione.js';
+import { pianoCalorico, generaGiornate, alimentoPermesso, avvisiGiornate } from '../js/nutrizione.js';
 
 const idAllergeni = ALLERGENI.map((x) => x.id);
 const base = { eta: 30, sesso: 'M', peso: 80, altezza: 180, attivita: 'leggero', giorni: 3, durata: 60, obiettivo: 'ipertrofia', salute: {}, dieta: 'onnivoro', intolleranze: [], allergie: [], esclusi: [], pasti: 4 };
@@ -91,6 +91,24 @@ test('nessun alimento ripetuto due volte nello stesso giorno (frutta, verdura, p
       vero(doppi.length === 0, `${p.dieta} ${g.nome}: ${doppi.join(',')}`);
     }
   }
+});
+
+test('nessuna porzione supera il massimo realistico dell’alimento', () => {
+  for (const p of Object.values(PROFILI)) {
+    for (const g of generaGiornate(p, pianoCalorico(p))) {
+      for (const x of g.pasti.flatMap((y) => y.alimenti)) {
+        const max = ALIMENTI.find((c) => c.id === x.id).porzione[1];
+        vero(x.g <= max, `${p.dieta} ${g.nome}: ${x.id} ${x.g} g > ${max} g`);
+      }
+    }
+  }
+});
+
+test('fabbisogno molto alto → avviso se le giornate restano sotto le calorie', () => {
+  const piano = { kcal: 4000, proteine: 150 };
+  const giornate = [{ totali: { kcal: 3400, proteine: 160 } }];
+  vero(avvisiGiornate(giornate, piano).some((t) => t.includes('fabbisogno è molto alto')));
+  vero(avvisiGiornate([{ totali: { kcal: 3950, proteine: 160 } }], piano).length === 0);
 });
 
 test('grammature in multipli di 5', () => {

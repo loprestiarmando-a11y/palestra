@@ -2,6 +2,9 @@
 
 ## Versione 2.1 — dicembre 2026
 
+- **Porzioni realistiche** nelle giornate di esempio: ogni alimento ha una porzione massima per pasto (es. patate 400 g, pasta e riso 150 g crudi, carne 250 g) che non viene più "gonfiata" per chi ha un fabbisogno alto. Se servono più calorie o proteine, pranzo e cena ricevono un secondo alimento (es. pane accanto alle patate). Prima, su profili con molte calorie, si arrivava a 1 kg di patate.
+- Patate allineate ai valori CREA (72 kcal per 100 g crude).
+- Con fabbisogni molto alti (oltre ~3800 kcal) l'app avvisa se le giornate restano sotto le calorie e suggerisce uno spuntino in più.
 - **Tutte le grammature a crudo**: ceci, lenticchie e fagioli borlotti ora sono pesati **secchi**, con i valori delle tabelle CREA (letti sul sito ufficiale). Prima erano gli unici alimenti pesati cotti.
 - Tolta la **sagoma dei muscoli** dalle schede degli esercizi, su richiesta: restano i passaggi di esecuzione, gli errori da evitare e i disegni del movimento (inizio e fine) dove disponibili.
 
