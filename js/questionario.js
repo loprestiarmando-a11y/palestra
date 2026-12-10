@@ -247,14 +247,23 @@ function htmlRiepilogo(p) {
   const riga = (k, v) => `<div class="riepilogo__riga"><span>${k}</span><strong>${esc(v)}</strong></div>`;
   const lista = (elenco, ids) => (ids?.length ? ids.map((i) => nomeDi(elenco, i)).join(', ') : 'nessuno');
   return `${htmlAvvisi(p)}
+    <div class="card card--evidenza">
+      <span class="sopratitolo">Il tuo obiettivo</span>
+      <p class="titolo-grande">${esc(nomeDi(OBIETTIVI, p.obiettivo))}</p>
+      <div class="chips">
+        <span class="chip chip--primario">${esc(nomeDi(ESPERIENZE, p.esperienza))}</span>
+        <span class="chip">${p.giorni} giorni · ${p.durata} min</span>
+      </div>
+      <div class="stat-griglia" style="margin-bottom:0">
+        <div class="stat"><span class="stat__etichetta">Età</span><span class="stat__valore">${p.eta}<small>anni</small></span></div>
+        <div class="stat"><span class="stat__etichetta">Peso</span><span class="stat__valore">${String(p.peso).replace('.', ',')}<small>kg</small></span></div>
+        <div class="stat"><span class="stat__etichetta">Altezza</span><span class="stat__valore">${p.altezza}<small>cm</small></span></div>
+      </div>
+    </div>
     <div class="card riepilogo">
-      ${riga('Età', `${p.eta} anni`)}
+      <span class="sopratitolo">Le tue risposte</span>
       ${riga('Sesso', p.sesso === 'M' ? 'Maschio' : 'Femmina')}
-      ${riga('Peso / altezza', `${String(p.peso).replace('.', ',')} kg · ${p.altezza} cm`)}
-      ${riga('Obiettivo', nomeDi(OBIETTIVI, p.obiettivo))}
-      ${riga('Esperienza', nomeDi(ESPERIENZE, p.esperienza))}
       ${riga('Attività quotidiana', nomeDi(ATTIVITA, p.attivita))}
-      ${riga('Allenamento', `${p.giorni} giorni · ${p.durata} min`)}
       ${riga('Attrezzi', lista(ATTREZZI, p.attrezzi))}
       ${riga('Dolori', lista(ZONE_DOLORE, p.dolori))}
       ${riga('Alimentazione', `${nomeDi(DIETE, p.dieta)} · ${p.pasti} pasti`)}

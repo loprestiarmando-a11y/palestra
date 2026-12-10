@@ -11,6 +11,8 @@ import { PASSI } from './data/passi-esercizi.js';
 import { bloccoSicurezza } from './sicurezza.js';
 import { htmlPerche } from './perche.js';
 import { fotoEsercizio } from './immagini.js';
+import { prossimoGiorno, iniziaAllenamento } from './diario.js';
+import { ICONE } from './icone.js';
 
 /** Crea e salva una scheda nuova per il profilo (se lo screening di sicurezza lo permette). */
 export function creaESalvaScheda(profilo) {
@@ -34,8 +36,15 @@ function htmlEsercizio(x, indiceGiorno, indice, profilo) {
   return `
     <details class="esercizio">
       <summary>
-        <span class="esercizio__nome">${esc(e.nome)}${x.ruolo === 'fondamentale' ? ' <span class="etichetta-ruolo">principale</span>' : ''}</span>
-        <span class="esercizio__dati">${testoRipetizioni(x)} · RIR ${x.rir} · recupero ${num(x.recupero)} s</span>
+        <span class="esercizio__numero${x.ruolo === 'fondamentale' ? ' esercizio__numero--principale' : ''}">${indice + 1}</span>
+        <span class="esercizio__testo">
+          <span class="esercizio__nome">${esc(e.nome)}${x.ruolo === 'fondamentale' ? '<span class="etichetta-ruolo">principale</span>' : ''}</span>
+          <span class="chips">
+            <span class="chip chip--primario">${testoRipetizioni(x)}</span>
+            <span class="chip">RIR ${x.rir}</span>
+            <span class="chip">${ICONE.orologio}${num(x.recupero)} s</span>
+          </span>
+        </span>
       </summary>
       <div class="esercizio__dettagli">
         ${fotoEsercizio(x.id)}
@@ -88,12 +97,38 @@ function htmlEquilibrio(scheda) {
     <section class="card">
       <h3>Equilibrio</h3>
       <p>Almeno <strong>${eq.giorni} giorni a settimana</strong>, anche a casa (5–10 minuti). Tieniti sempre vicino a un appoggio sicuro.</p>
-      ${ESERCIZI_EQUILIBRIO.filter((e) => eq.esercizi.includes(e.id)).map((e) => `
+      ${ESERCIZI_EQUILIBRIO.filter((e) => eq.esercizi.includes(e.id)).map((e, i) => `
         <details class="esercizio">
-          <summary><span class="esercizio__nome">${esc(e.nome)}</span><span class="esercizio__dati">${esc(e.durata)}</span></summary>
+          <summary><span class="esercizio__numero">${i + 1}</span><span class="esercizio__testo"><span class="esercizio__nome">${esc(e.nome)}</span><span class="esercizio__dati">${esc(e.durata)}</span></span></summary>
           <ol class="passi-esecuzione">${e.passi.map((t) => `<li>${esc(t)}</li>`).join('')}</ol>
         </details>`).join('')}
       ${htmlPerche(scheda.perche?.equilibrio)}
+    </section>`;
+}
+
+/** Card in evidenza con il prossimo allenamento (quello dopo l'ultimo registrato nel diario). */
+function htmlProssimo(scheda, dati, scarico) {
+  const bozza = dati.impostazioni?.bozzaDiario;
+  const ig = bozza ? bozza.giorno : prossimoGiorno(dati.diario ?? [], scheda.giorni.length);
+  const g = scheda.giorni[ig];
+  if (!g) return '';
+  const esercizi = scarico ? eserciziScarico(g.esercizi) : g.esercizi;
+  return `
+    <section class="card card--evidenza">
+      <span class="sopratitolo">${bozza ? 'Allenamento in corso' : 'Prossimo allenamento'}</span>
+      <p class="titolo-grande">${esc(g.nome.replace(/^Giorno \d+\s*[—-]\s*/, ''))}</p>
+      <div class="chips">
+        <span class="chip">${ICONE.orologio}circa ${Math.round(durataSeduta(esercizi))} min</span>
+        <span class="chip">${ICONE.lista}${esercizi.length} esercizi</span>
+        <span class="chip">${ICONE.serie}${esercizi.reduce((t, x) => t + x.serie, 0)} serie</span>
+        ${scarico ? '<span class="chip chip--avviso">scarico</span>' : ''}
+      </div>
+      <div class="riga-pulsanti">
+        <button type="button" class="btn btn--primario btn--grande btn--blocco" data-azione="inizia" data-giorno="${ig}">
+          ${ICONE.play}${bozza ? 'Continua allenamento' : 'Inizia allenamento'}
+        </button>
+      </div>
+      <p class="campo__aiuto" style="margin:8px 0 0"><a href="#giorno-${ig}" data-azione="vedi">Vedi gli esercizi</a></p>
     </section>`;
 }
 
@@ -132,14 +167,19 @@ export function disegnaScheda(contenitore) {
           ? 'L\'app è stata aggiornata con regole nuove (versione 2, basate sulla posizione ACSM 2026 e sulle linee guida ISSN e OMS).'
           : 'Hai modificato il profilo dopo aver creato questa scheda.'}
         <div class="riga-pulsanti"><button type="button" class="btn btn--primario" data-azione="rigenera-subito">Aggiorna la scheda</button></div></div>` : ''}
+    ${htmlProssimo(scheda, dati, scarico)}
     <div class="card">
-      <p class="riepilogo-scheda">
-        <strong>Settimana ${settimana} di ${scheda.ciclo.settimane}</strong>${scarico ? ' — <span class="testo-avviso">settimana di scarico</span>' : ''}<br>
-        ${scheda.giorni.length} allenamenti con i pesi a settimana · fino a ${scheda.durataMax} minuti
-      </p>
-      ${scarico
-        ? '<p class="campo__aiuto">Questa settimana le serie sono ridotte e ti fermi più lontano dal cedimento, per recuperare. Dalla prossima si riparte con la scheda normale.</p>'
-        : `<p class="campo__aiuto">Ogni ${scheda.ciclo.settimane} settimane c'è una settimana di scarico (più leggera) per recuperare.</p>`}
+      <span class="sopratitolo">Ciclo di ${scheda.ciclo.settimane} settimane</span>
+      <p class="riepilogo-scheda"><strong>Settimana ${settimana} di ${scheda.ciclo.settimane}</strong>${scarico ? ' — <span class="testo-avviso">settimana di scarico</span>' : ''}</p>
+      <div class="ciclo" aria-hidden="true">${Array.from({ length: scheda.ciclo.settimane }, (_, i) => {
+        const n = i + 1;
+        const classi = [n < settimana ? 'fatta' : '', n === settimana ? 'attuale' : '', eScarico(n) ? 'scarico' : ''].filter(Boolean).join(' ');
+        return `<span class="${classi}"></span>`;
+      }).join('')}</div>
+      <p class="campo__aiuto">${scheda.giorni.length} allenamenti con i pesi a settimana · fino a ${scheda.durataMax} minuti.
+        ${scarico
+          ? 'Questa settimana le serie sono ridotte e ti fermi più lontano dal cedimento, per recuperare. Dalla prossima si riparte con la scheda normale.'
+          : `Ogni ${scheda.ciclo.settimane} settimane c'è una settimana di scarico (più leggera) per recuperare.`}</p>
       ${scheda.avvisi.map((a) => `<p class="msg msg--avviso">${esc(a)}</p>`).join('')}
       ${htmlPerche([...(perche.divisione ?? []), ...(perche.frequenza ?? [])], 'Perché questa divisione dei giorni?')}
       ${htmlPerche([...(perche.progressione ?? []), ...(perche.scarico ?? [])], 'Come si progredisce e perché lo scarico?')}
@@ -147,9 +187,15 @@ export function disegnaScheda(contenitore) {
     ${scheda.giorni.map((g, ig) => {
       const esercizi = scarico ? eserciziScarico(g.esercizi) : g.esercizi;
       return `
-      <section class="card giorno">
-        <h3>${esc(g.nome)}</h3>
-        <p class="campo__aiuto">Circa ${Math.round(durataSeduta(esercizi))} minuti (riscaldamento compreso). Tocca un esercizio per vedere come si fa.</p>
+      <section class="card giorno" id="giorno-${ig}">
+        <span class="sopratitolo">Giorno ${ig + 1}</span>
+        <h3>${esc(g.nome.replace(/^Giorno \d+\s*[—-]\s*/, ''))}</h3>
+        <div class="chips">
+          <span class="chip">${ICONE.orologio}circa ${Math.round(durataSeduta(esercizi))} min</span>
+          <span class="chip">${ICONE.lista}${esercizi.length} esercizi</span>
+          <span class="chip">${ICONE.serie}${esercizi.reduce((t, x) => t + x.serie, 0)} serie</span>
+        </div>
+        <p class="campo__aiuto">Riscaldamento compreso. Tocca un esercizio per vedere come si fa.</p>
         ${esercizi.map((x, ie) => htmlEsercizio(x, ig, ie, profilo)).join('')}
       </section>`;
     }).join('')}
@@ -172,6 +218,14 @@ export function disegnaScheda(contenitore) {
     disegnaScheda(contenitore);
   };
   contenitore.querySelector('[data-azione="rigenera-subito"]')?.addEventListener('click', rigenera);
+  contenitore.querySelector('[data-azione="inizia"]')?.addEventListener('click', (ev) => {
+    iniziaAllenamento(Number(ev.currentTarget.dataset.giorno));
+    location.hash = '#diario';
+  });
+  contenitore.querySelector('[data-azione="vedi"]')?.addEventListener('click', (ev) => {
+    ev.preventDefault();
+    contenitore.querySelector(ev.currentTarget.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
   contenitore.querySelector('[data-azione="rigenera"]').addEventListener('click', () => {
     if (confirm('Creare una nuova scheda? Le sostituzioni fatte a mano andranno perse; il diario resta.')) rigenera();
   });

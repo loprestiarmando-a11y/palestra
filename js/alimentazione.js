@@ -28,10 +28,11 @@ const SPIEGAZIONE_PASTO = {
 function barraMacro(nome, grammi, kcalPerGrammo, totaleKcal, classe) {
   const percento = Math.round((grammi * kcalPerGrammo * 100) / totaleKcal);
   return `
-    <div class="macro">
-      <div class="macro__testa"><span>${nome}</span><strong>${num(grammi)} g</strong></div>
-      <div class="macro__barra"><span class="${classe}" style="width:${Math.min(100, percento)}%"></span></div>
-      <span class="campo__aiuto">${percento}% delle calorie</span>
+    <div class="macro ${classe}">
+      <span class="macro__nome">${nome}</span>
+      <span class="macro__valore">${num(grammi)}<small> g</small></span>
+      <div class="macro__barra" aria-hidden="true"><span style="width:${Math.min(100, percento)}%"></span></div>
+      <span class="macro__percento">${percento}% kcal</span>
     </div>`;
 }
 
@@ -54,7 +55,7 @@ function htmlAlimento(a, profilo) {
 function htmlGiornata(g, aperta, profilo) {
   return `
     <details class="card giornata" ${aperta ? 'open' : ''}>
-      <summary><strong>${esc(g.nome)}</strong><span class="campo__aiuto">${num(g.totali.kcal)} kcal · ${num(g.totali.proteine)} g proteine</span></summary>
+      <summary><strong>${esc(g.nome)}</strong><span class="chips"><span class="chip">${num(g.totali.kcal)} kcal</span><span class="chip chip--primario">${num(g.totali.proteine)} g proteine</span></span></summary>
       ${g.pasti.map((pasto) => `
         <h4>${esc(pasto.nome)} <span class="campo__aiuto">${num(pasto.totali.kcal)} kcal · ${num(pasto.totali.proteine)} g proteine</span></h4>
         <p class="campo__aiuto">${esc(SPIEGAZIONE_PASTO[pasto.tipo] ?? '')}</p>
@@ -151,13 +152,16 @@ export function disegnaAlimentazione(contenitore) {
   const perche = piano.perche;
 
   contenitore.innerHTML = `
-    <div class="card piano">
+    <div class="card card--evidenza piano">
+      <span class="sopratitolo">Il tuo obiettivo giornaliero</span>
       <p class="piano__kcal"><strong>${num(piano.kcal)}</strong> kcal al giorno</p>
       <p class="campo__aiuto">Obiettivo: ${esc(NOMI_OBIETTIVO[piano.obiettivo] ?? piano.obiettivo)}.
         ${variazione < 0 ? `Perdita attesa circa ${num(-variazione, 1)} kg a settimana.` : variazione > 0 ? `Aumento atteso circa ${num(variazione, 2)} kg a settimana.` : 'Peso circa stabile.'}</p>
-      ${barraMacro('Proteine', piano.proteine, 4, piano.kcal, 'macro--proteine')}
-      ${barraMacro('Carboidrati', piano.carboidrati, 4, piano.kcal, 'macro--carboidrati')}
-      ${barraMacro('Grassi', piano.grassi, 9, piano.kcal, 'macro--grassi')}
+      <div class="macro-griglia">
+        ${barraMacro('Proteine', piano.proteine, 4, piano.kcal, 'macro--proteine')}
+        ${barraMacro('Carboidrati', piano.carboidrati, 4, piano.kcal, 'macro--carboidrati')}
+        ${barraMacro('Grassi', piano.grassi, 9, piano.kcal, 'macro--grassi')}
+      </div>
       <details class="perche">
         <summary>Come sono state calcolate le calorie?</summary>
         <p>1. <strong>Metabolismo basale</strong> (le calorie che consumi a riposo): ${num(piano.mb)} kcal, con la formula di Mifflin-St Jeor.</p>
@@ -171,7 +175,7 @@ export function disegnaAlimentazione(contenitore) {
     </div>
     ${avvisi.map((a) => `<p class="msg msg--avviso">${esc(a)}</p>`).join('')}
 
-    <h3>Giornate di esempio</h3>
+    <div class="titolo-sezione"><h3>Giornate di esempio</h3><span class="chip">${giornate.length} giornate</span></div>
     <p class="campo__aiuto">Esempi per orientarti, non un menù obbligatorio: ogni alimento si può scambiare con uno dei sostituti proposti.</p>
     ${giornate.map((g, i) => htmlGiornata(g, i === 0, profilo)).join('')}
 

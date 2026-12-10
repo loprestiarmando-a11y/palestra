@@ -87,10 +87,15 @@ export function graficoSVG(dati, { unita = 'kg', titolo = '' } = {}) {
         <text x="${sx - 6}" y="${(yDi(v) + 4).toFixed(1)}" text-anchor="end" class="grafico__testo">${num(v, v % 1 ? 1 : 0)}</text>`).join('')}
       <text x="${sx}" y="${altezza - 8}" class="grafico__testo">${dataIT(primo.data).slice(0, 5)}</text>
       ${punti.length > 1 ? `<text x="${larghezza - dx}" y="${altezza - 8}" text-anchor="end" class="grafico__testo">${dataIT(ultimo.data).slice(0, 5)}</text>` : ''}
+      ${punti.length > 1 ? `<path d="${linea} L${ultimo.x.toFixed(1)},${altezza - giu} L${primo.x.toFixed(1)},${altezza - giu} Z" class="grafico__area"/>` : ''}
       <path d="${linea}" class="grafico__linea"/>
       ${punti.map((p) => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4" class="grafico__punto"><title>${dataIT(p.data)}: ${num(p.valore, p.valore % 1 ? 1 : 0)} ${unita}</title></circle>`).join('')}
     </svg>
-    <p class="campo__aiuto">Ultimo valore: <strong>${num(ultimo.valore, ultimo.valore % 1 ? 1 : 0)} ${unita}</strong> (${dataIT(ultimo.data)})${punti.length > 1 ? ` · variazione: ${ultimo.valore - primo.valore >= 0 ? '+' : ''}${num(ultimo.valore - primo.valore, 1)} ${unita}` : ''}</p>`;
+    <div class="stat-griglia">
+      <div class="stat"><span class="stat__etichetta">Ultimo</span><span class="stat__valore">${num(ultimo.valore, ultimo.valore % 1 ? 1 : 0)}<small>${unita}</small></span><span class="stat__nota">${dataIT(ultimo.data).slice(0, 5)}</span></div>
+      <div class="stat"><span class="stat__etichetta">Variazione</span><span class="stat__valore">${punti.length > 1 ? `${ultimo.valore - primo.valore > 0 ? '+' : ''}${num(ultimo.valore - primo.valore, 1)}` : '—'}<small>${punti.length > 1 ? unita : ''}</small></span><span class="stat__nota">dal ${dataIT(primo.data).slice(0, 5)}</span></div>
+      <div class="stat"><span class="stat__etichetta">Misure</span><span class="stat__valore">${punti.length}</span><span class="stat__nota">in totale</span></div>
+    </div>`;
 }
 
 // =====================================================================
@@ -108,6 +113,7 @@ export function disegnaProgressi(contenitore) {
 
   contenitore.innerHTML = `
     <section class="card">
+      <span class="sopratitolo">Andamento</span>
       <h3>Peso corporeo</h3>
       <form class="griglia-2" data-peso>
         <div class="campo">
@@ -130,6 +136,7 @@ export function disegnaProgressi(contenitore) {
     </section>
 
     <section class="card">
+      <span class="sopratitolo">Forza</span>
       <h3>Carichi</h3>
       ${conCarico.length ? `
         <div class="campo">

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0f1115">
+  <meta name="theme-color" content="#0b0d12">
   <meta name="color-scheme" content="dark">
   <title>Palestra</title>
   <meta name="description" content="App personale per la palestra: scheda, alimentazione, diario e progressi.">
@@ -18,14 +18,20 @@
 </head>
 <body>
   <header class="intestazione">
-    <h1 class="intestazione__titolo">Palestra</h1>
+    <div class="intestazione__riga">
+      <h1 class="intestazione__titolo">
+        <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/></svg></span>
+        Palestra
+      </h1>
+    </div>
+    <details class="avviso-medico" role="note">
+      <summary>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>
+        <span>Non sostituisce <strong>medico, nutrizionista o personal trainer</strong></span>
+      </summary>
+      <p>Quest'app dà indicazioni generali. In caso di dubbi o problemi di salute, chiedi a un professionista.</p>
+    </details>
   </header>
-
-  <aside class="avviso-medico" role="note">
-    <strong>Attenzione:</strong> quest'app dà indicazioni generali e
-    <strong>non sostituisce medico, nutrizionista o personal trainer</strong>.
-    In caso di dubbi o problemi di salute, chiedi a un professionista.
-  </aside>
 
   <main id="contenuto">
     <section id="profilo" class="sezione" data-titolo="Profilo">

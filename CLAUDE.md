@@ -50,6 +50,7 @@ data/linee-guida.json knowledge base: TUTTE le regole numeriche con fonti (v2)
 js/regole.js          legge la knowledge base (REGOLE, regola(), fonte())
 js/sicurezza.js       screening di sicurezza (logica pura)
 js/perche.js          riquadro "Perché?" con regole e fonti
+js/icone.js           piccole icone SVG disegnate a mano
 docs/FONTI.md         generato da linee-guida.json (python tools/genera-fonti.py)
 manifest.json, sw.js  installazione su telefono e funzionamento offline
 ```

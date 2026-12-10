@@ -7,6 +7,7 @@ import { REGOLE } from './regole.js';
 import { esercizio, attrezzoDiCarico } from './data/esercizi.js';
 import { settimanaDelCiclo, eScarico, eserciziScarico } from './motore-scheda.js';
 import { avviaTimer } from './timer.js';
+import { ICONE } from './icone.js';
 
 const P = REGOLE.allenamento.progressione;
 const MUSCOLI_GRANDI = ['petto', 'dorsali', 'quadricipiti', 'femorali', 'glutei'];
@@ -127,12 +128,25 @@ function salvaBozza(bozza) {
   aggiorna((d) => { d.impostazioni = { ...d.impostazioni, bozzaDiario: bozza }; });
 }
 
+/** Prepara l'allenamento di oggi per il giorno di scheda indicato (se non ce n'è già uno in corso). */
+export function iniziaAllenamento(indiceGiorno, data = oggiISO()) {
+  const d = leggi();
+  if (!d.scheda || d.impostazioni?.bozzaDiario) return;
+  salvaBozza(nuovaSeduta(d.scheda, indiceGiorno, data, d.diario ?? []));
+}
+
 function htmlBozza(bozza, scheda, diario) {
   const vociScheda = scheda.giorni[bozza.giorno]?.esercizi ?? [];
   return `
-    <div class="card">
-      <h3>${esc(bozza.nomeGiorno)}</h3>
-      <p class="campo__aiuto">${dataIT(bozza.data)}${bozza.scarico ? ' · <span class="testo-avviso">settimana di scarico</span>' : ''}</p>
+    <div class="card card--evidenza">
+      <span class="sopratitolo">Allenamento in corso</span>
+      <p class="titolo-grande">${esc(bozza.nomeGiorno.replace(/^Giorno \d+\s*[—-]\s*/, ''))}</p>
+      <div class="chips">
+        <span class="chip">${ICONE.calendario}${dataIT(bozza.data)}</span>
+        <span class="chip">${ICONE.lista}${bozza.esercizi.length} esercizi</span>
+        ${bozza.scarico ? '<span class="chip chip--avviso">settimana di scarico</span>' : ''}
+      </div>
+      <p class="campo__aiuto" style="margin:8px 0 0">Scrivi chili e ripetizioni di ogni serie: si salva tutto da solo mentre scrivi.</p>
     </div>
     ${bozza.esercizi.map((x, ie) => {
       const e = esercizio(x.id);
@@ -141,9 +155,16 @@ function htmlBozza(bozza, scheda, diario) {
       const unita = x.unita === 'secondi' ? 's' : 'rip.';
       return `
       <section class="card esercizio-diario" data-esercizio="${ie}">
-        <h3>${esc(e?.nome ?? x.id)}</h3>
-        <p class="campo__aiuto">Obiettivo: ${x.serie.length} × ${x.ripMin}–${x.ripMax} ${unita} · RIR ${x.rir} · recupero ${x.recupero} s</p>
-        <p class="msg ${s.tipo === 'aumenta' ? 'msg--ok' : 'msg--avviso'} suggerimento">${esc(s.testo)}</p>
+        <div class="esercizio-diario__testa">
+          <span class="esercizio__numero esercizio__numero--principale">${ie + 1}</span>
+          <h3>${esc(e?.nome ?? x.id)}</h3>
+        </div>
+        <div class="chips">
+          <span class="chip chip--primario">${x.serie.length} × ${x.ripMin}–${x.ripMax} ${unita}</span>
+          <span class="chip">RIR ${x.rir}</span>
+          <span class="chip">${ICONE.orologio}${x.recupero} s</span>
+        </div>
+        <p class="msg ${s.tipo === 'aumenta' ? 'msg--ok' : 'msg--avviso'} suggerimento">${s.tipo === 'aumenta' ? ICONE.su : s.tipo === 'ripetizioni' ? ICONE.piu : ICONE.info}<span>${esc(s.testo)}</span></p>
         <div class="serie-intestazione"><span>Serie</span><span>kg</span><span>${x.unita === 'secondi' ? 'Secondi' : 'Ripetizioni'}</span></div>
         ${x.serie.map((r, is) => `
           <div class="serie-riga">
@@ -158,7 +179,7 @@ function htmlBozza(bozza, scheda, diario) {
             ${[0, 1, 2, 3, 4].map((n) => `<option value="${n}" ${x.rirFatto === n ? 'selected' : ''}>${n === 4 ? '4 o più' : n}${n === 0 ? ' (cedimento)' : ''}</option>`).join('')}
           </select>
         </div>
-        <button type="button" class="btn btn--blocco" data-timer="${x.recupero}">Avvia recupero (${x.recupero} s)</button>
+        <button type="button" class="btn btn--blocco" data-timer="${x.recupero}">${ICONE.orologio}Avvia recupero (${x.recupero} s)</button>
       </section>`;
     }).join('')}
     <div class="riga-pulsanti">
@@ -177,17 +198,22 @@ function numero(testo) {
 function htmlStorico(diario) {
   if (!diario.length) return '<p class="vuoto">Nessun allenamento registrato.</p>';
   const ordinati = [...diario].sort((a, b) => (a.data < b.data ? 1 : a.data > b.data ? -1 : (b.creataIl ?? 0) - (a.creataIl ?? 0)));
-  return ordinati.map((s) => `
+  return ordinati.map((s) => {
+    const fatti = s.esercizi.filter((x) => x.serie.some((r) => r.rip > 0));
+    const serie = fatti.reduce((t, x) => t + x.serie.filter((r) => r.rip > 0).length, 0);
+    return `
     <details class="card">
-      <summary><strong>${dataIT(s.data)}</strong>&nbsp;· ${esc(s.nomeGiorno ?? '')}</summary>
-      ${s.esercizi.map((x) => {
+      <summary><span class="storico__testa"><span class="storico__data">${dataIT(s.data)}</span>
+        <strong>${esc((s.nomeGiorno ?? '').replace(/^Giorno \d+\s*[—-]\s*/, ''))}</strong>
+        <span class="chips"><span class="chip">${fatti.length} ${fatti.length === 1 ? 'esercizio' : 'esercizi'}</span><span class="chip">${serie} serie</span>${s.scarico ? '<span class="chip chip--avviso">scarico</span>' : ''}</span></span></summary>
+      ${fatti.map((x) => {
         const fatte = x.serie.filter((r) => r.rip > 0);
-        if (!fatte.length) return '';
-        return `<p><strong>${esc(esercizio(x.id)?.nome ?? x.id)}</strong><br>
-          <span class="campo__aiuto">${fatte.map((r) => `${r.kg ? `${num(r.kg, r.kg % 1 ? 1 : 0)} kg × ` : ''}${r.rip}`).join(' · ')}</span></p>`;
+        return `<div class="storico__riga"><strong>${esc(esercizio(x.id)?.nome ?? x.id)}</strong>
+          <span class="campo__aiuto">${fatte.map((r) => `${r.kg ? `${num(r.kg, r.kg % 1 ? 1 : 0)} kg × ` : ''}${r.rip}`).join(' · ')}</span></div>`;
       }).join('')}
       <button type="button" class="btn btn--pericolo" data-elimina="${esc(s.id)}">Elimina questo allenamento</button>
-    </details>`).join('');
+    </details>`;
+  }).join('');
 }
 
 export function disegnaDiario(contenitore) {
@@ -212,8 +238,9 @@ export function disegnaDiario(contenitore) {
 
   const proposto = prossimoGiorno(diario, scheda.giorni.length);
   contenitore.innerHTML = `
-    <form class="card" data-nuova>
-      <h3>Nuovo allenamento</h3>
+    <form class="card card--evidenza" data-nuova>
+      <span class="sopratitolo">Nuovo allenamento</span>
+      <p class="titolo-grande">Pronto ad allenarti?</p>
       <div class="campo">
         <label for="d-giorno">Quale giorno della scheda?</label>
         <select id="d-giorno" name="giorno">
@@ -224,9 +251,9 @@ export function disegnaDiario(contenitore) {
         <label for="d-data">Data</label>
         <input id="d-data" name="data" type="date" value="${oggiISO()}" max="${oggiISO()}">
       </div>
-      <button type="submit" class="btn btn--primario btn--blocco">Inizia</button>
+      <button type="submit" class="btn btn--primario btn--grande btn--blocco">${ICONE.play}Inizia</button>
     </form>
-    <h3>Storico</h3>
+    <div class="titolo-sezione"><h3>Storico</h3>${diario.length ? `<span class="chip">${diario.length} ${diario.length === 1 ? 'allenamento' : 'allenamenti'}</span>` : ''}</div>
     ${htmlStorico(diario)}`;
 
   contenitore.querySelector('[data-nuova]').addEventListener('submit', (ev) => {

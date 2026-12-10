@@ -2,6 +2,13 @@
 
 ## Versione 2.1 — dicembre 2026
 
+- **Nuova grafica** in tutte le sezioni (sempre tema scuro, solo CSS, nessuna libreria):
+  - intestazione con logo e avviso medico compatto, sempre visibile, che si apre per leggere il testo intero;
+  - Scheda: card "Prossimo allenamento" con pulsante **Inizia allenamento** che apre subito il diario, barra delle settimane del ciclo, esercizi numerati con etichette (serie × ripetizioni, RIR, recupero);
+  - Diario: card dell'allenamento in corso, esercizi numerati, suggerimenti con icona, colonne kg/ripetizioni più leggibili, timer come card sopra la barra, storico con numero di esercizi e serie;
+  - Alimentazione: calorie in grande e macronutrienti in tre riquadri;
+  - Progressi: grafico con area colorata e riquadri con ultimo valore, variazione e numero di misure;
+  - Profilo: riquadro con obiettivo, età, peso e altezza; questionario dentro una card.
 - **Porzioni realistiche** nelle giornate di esempio: ogni alimento ha una porzione massima per pasto (es. patate 400 g, pasta e riso 150 g crudi, carne 250 g) che non viene più "gonfiata" per chi ha un fabbisogno alto. Se servono più calorie o proteine, pranzo e cena ricevono un secondo alimento (es. pane accanto alle patate). Prima, su profili con molte calorie, si arrivava a 1 kg di patate.
 - Patate allineate ai valori CREA (72 kcal per 100 g crude).
 - Con fabbisogni molto alti (oltre ~3800 kcal) l'app avvisa se le giornate restano sotto le calorie e suggerisce uno spuntino in più.
