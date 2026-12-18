@@ -1,6 +1,6 @@
 # FONTI.md — Regole numeriche e loro fonti
 
-> File generato automaticamente da `data/linee-guida.json` (versione 2.0, aggiornata il 2026-12-05) con `python tools/genera-fonti.py`. **Non modificarlo a mano.**
+> File generato automaticamente da `data/linee-guida.json` (versione 2.0, aggiornata il 2026-12-18) con `python tools/genera-fonti.py`. **Non modificarlo a mano.**
 
 Ogni numero che influenza scheda e dieta sta nella knowledge base `data/linee-guida.json`; il codice lo legge da lì (`js/regole.js`). La verifica sulle fonti originali è descritta in [verifica-fonti-v2.md](verifica-fonti-v2.md).
 
@@ -50,6 +50,13 @@ Legenda: ✅ verificato = scritto nella fonte · 🟡 scelta = l'app sceglie un 
 | `allenamento.durata.minutiRiscaldamento` | 8 | minuti | stima della durata | 🔧 pratico | — | Stima del tempo di riscaldamento. |
 | `allenamento.muscoliAccessori` | polpacci–addome | gruppi muscolari | conteggio del volume | 🔧 pratico | — | Per polpacci e addome il volume minimo non viene imposto: lavorano anche negli esercizi multiarticolari e sono i primi a essere tolti se manca tempo. |
 | `allenamento.isometricoSecondi` | 20–45 | secondi per serie | esercizi di tenuta (es. plank) | 🔧 pratico | — | Durata pratica delle serie di tenuta, al posto delle ripetizioni. |
+| `allenamento.analisiVideo.estensioneMinima` | 150 | gradi di angolo del gomito in basso | analisi video del curl (ripresa di lato) | 🟡 scelta | [pallares2021](#pallares2021) | In basso il braccio deve essere quasi disteso (180° = dritto). La meta-analisi indica che l'ampiezza completa dà in generale adattamenti uguali o migliori di quella parziale; la soglia di 150° è una scelta dell'app, tollerante perché la misura dal video ha qualche grado di errore. |
+| `allenamento.analisiVideo.flessioneMassima` | 60 | gradi di angolo del gomito in alto | analisi video del curl (ripresa di lato) | 🟡 scelta | [pallares2021](#pallares2021) | In alto il gomito deve chiudersi bene (angolo piccolo). Come per l'estensione, l'ampiezza completa è preferibile; il valore di 60° è una scelta dell'app. |
+| `allenamento.analisiVideo.discesaMinima` | 1 | secondi di discesa (fase eccentrica) | analisi video del curl | 🟡 scelta | [schoenfeld2015durata](#schoenfeld2015durata), [acsm2009](#acsm2009) | Durate della ripetizione tra 0,5 e 8 secondi danno un'ipertrofia simile (Schoenfeld 2015); ACSM 2009 consiglia velocità lente o moderate a chi non è esperto. Sotto 1 secondo l'app considera la discesa 'lasciata cadere': è una soglia scelta dall'app, non un valore indicato dalle fonti. |
+| `allenamento.analisiVideo.oscillazioneBustoMassima` | 10 | gradi di oscillazione del busto in una ripetizione | analisi video del curl | 🔧 pratico | — | Se il busto si inclina avanti e indietro di più di 10° il peso sale con lo slancio e non solo con il bicipite. Valore pratico dell'app, non scientifico. |
+| `allenamento.analisiVideo.gomitoAvantiMassimo` | 25 | gradi di spostamento in avanti del braccio | analisi video del curl | 🔧 pratico | — | Nel curl classico il gomito resta vicino al fianco; se il braccio si alza in avanti di più di 25° lavora anche la spalla. Valore pratico dell'app, non scientifico. |
+| `allenamento.analisiVideo.rallentamentoFatica` | 0,3 | aumento della durata della salita (0,3 = +30%) tra prima e ultima ripetizione | analisi video del curl | 🔧 pratico | — | Quando le ultime salite durano molto più della prima, la serie è vicina al cedimento. Serve solo come informazione; il valore è pratico, non scientifico. |
+| `allenamento.analisiVideo.parametriTecnici` | fotogrammiAlSecondo: 15 · durataMassima: 90 · visibilitaMinima: 0,5 · finestraLisciatura: 5 · ampiezzaMinimaRipetizione: 40 · isteresi: 0,15 · margineFasi: 0,05 · fotogrammiConPersonaMinimi: 0,6 · rapportoSpalleFrontale: 0,5 · quotaErroriConsiglio: 0,3 | parametri del programma di analisi | analisi video | 🔧 pratico | — | Impostazioni tecniche dell'analisi: fotogrammi analizzati al secondo, durata massima del video in secondi, affidabilità minima dei punti (0-1), fotogrammi usati per togliere il tremolio, ampiezza minima in gradi per contare una ripetizione, quote per riconoscere salita/discesa, quota minima di fotogrammi con la persona, rapporto spalle/busto oltre il quale il video sembra girato di fronte, quota di ripetizioni sbagliate oltre la quale compare un consiglio. |
 
 ## Nutrizione
 
@@ -113,6 +120,8 @@ Legenda: ✅ verificato = scritto nella fonte · 🟡 scelta = l'app sceglie un 
 - <a id="regue1169"></a>**regUE1169** — Unione Europea. Regolamento (UE) n. 1169/2011 relativo alla fornitura di informazioni sugli alimenti ai consumatori (Allegati II e XIV). *Gazzetta ufficiale dell'Unione europea L 304*, 2011. https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32011R1169
 - <a id="parq2023"></a>**parq2023** — Warburton DER et al., PAR-Q+ Collaboration. PAR-Q+ (Physical Activity Readiness Questionnaire for Everyone). *Health Fit J Can*, 2023. https://eparmedx.com/
 - <a id="crea"></a>**crea** — CREA – Centro di ricerca Alimenti e Nutrizione. Tabelle di composizione degli alimenti. *CREA*, 2019. https://www.alimentinutrizione.it/tabelle-nutrizionali
+- <a id="schoenfeld2015durata"></a>**schoenfeld2015durata** — Schoenfeld BJ, Ogborn DI, Krieger JW. Effect of Repetition Duration During Resistance Training on Muscle Hypertrophy: A Systematic Review and Meta-Analysis. *Sports Med 45(4):577-585*, 2015. doi:10.1007/s40279-015-0304-0 
+- <a id="pallares2021"></a>**pallares2021** — Pallarés JG, Hernández-Belmonte A, Martínez-Cava A, Vetrovsky T, Steffl M, Courel-Ibáñez J. Effects of range of motion on resistance training adaptations: A systematic review and meta-analysis. *Scand J Med Sci Sports 31(10):1866-1881*, 2021. doi:10.1111/sms.14006 
 
 ## Regole non numeriche (sicurezza)
 

@@ -19,6 +19,10 @@ App web personale (un solo utente) per la palestra:
 
 ## Vincoli tecnici (non negoziabili)
 - Solo **HTML, CSS, JavaScript puri**. Nessun framework, nessuna libreria esterna, nessun CDN, nessun `npm`.
+  - **Unica eccezione decisa dall'utente (dicembre 2026): MediaPipe Pose** per la sezione Analisi video.
+    I file stanno **dentro il repository** in `vendor/mediapipe/` (versione 0.10.14 di `@mediapipe/tasks-vision`
+    + modello `pose_landmarker_lite.task`, licenza Apache 2.0): niente CDN, il video non lascia mai il telefono.
+    Si caricano solo quando l'utente preme "Analizza" (import dinamico in `js/video.js`). Non aggiungere altre librerie.
 - **Nessun server, nessuna chiave API, nessuna chiamata di rete** per i dati. L'app funziona offline.
 - Dati salvati **solo in `localStorage`**, mai inviati altrove.
 - Pubblicazione su **GitHub Pages** (repository pubblico, gratuito). Quindi: percorsi **relativi** (`./css/style.css`, mai `/css/style.css`).
@@ -43,6 +47,9 @@ js/nutrizione.js      calcolo calorie/macro e giornate esempio (logica pura)
 js/diario.js          diario e progressione
 js/timer.js           timer di recupero
 js/grafico.js         grafico disegnato a mano (SVG)
+js/video.js           sezione Analisi video (carica il video, usa MediaPipe, mostra il risultato)
+js/analisi-curl.js    valutazione del curl dai punti del corpo (logica pura)
+vendor/mediapipe/     MediaPipe Pose salvato nel repository (vedi eccezione sopra)
 js/data/esercizi.js   database esercizi
 js/data/alimenti.js   database alimenti (valori per 100 g)
 tests/test.html       pagina che esegue i test della logica

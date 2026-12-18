@@ -3,7 +3,9 @@
 // senza rete, o se la rete non risponde entro 3 secondi, si usa la copia salvata.
 // Se aggiungi un file all'app, aggiungilo anche a FILE (un test in tests/ lo controlla).
 
-const CACHE = 'palestra-v9';
+const CACHE = 'palestra-v10';
+// I file di MediaPipe (vendor/mediapipe, ~15 MB) NON sono in elenco: si scaricano solo se usi l'Analisi video
+// e da quel momento restano salvati automaticamente (vedi "rispondi" più sotto).
 const ATTESA_RETE_MS = 3000;
 
 const FILE = [
@@ -26,6 +28,8 @@ const FILE = [
   './js/storage.js',
   './js/timer.js',
   './js/util.js',
+  './js/video.js',
+  './js/analisi-curl.js',
   './js/perche.js',
   './js/immagini.js',
   './js/icone.js',

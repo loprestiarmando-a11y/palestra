@@ -566,6 +566,30 @@ body.con-timer .toast { bottom: calc(var(--altezza-barra) + env(safe-area-inset-
 .barra__voce[aria-current="page"] { color: var(--colore-primario); }
 .barra__voce[aria-current="page"] svg { background: var(--colore-primario-tenue); }
 
+/* ---------- Analisi video ---------- */
+.chip--errore { background: var(--colore-errore-sfondo); color: var(--colore-errore); }
+.lista-breve { margin: 0 0 var(--spazio-m); padding-left: 20px; }
+.lista-breve li { margin-bottom: var(--spazio-xs); }
+.carica-video { cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.video-box { position: relative; background: #000; border-radius: var(--raggio); overflow: hidden; margin-bottom: var(--spazio-s); }
+.video-box video { display: block; width: 100%; max-height: 70vh; }
+.video-box canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.consiglio p:first-child { margin-bottom: var(--spazio-xs); }
+.grafico-v { display: block; width: 100%; height: auto; margin: var(--spazio-s) 0; background: var(--colore-superficie-2); border-radius: var(--raggio); }
+.grafico-v__linea { fill: none; stroke: var(--colore-primario); stroke-width: 2; stroke-linejoin: round; }
+.grafico-v__soglia { stroke: var(--colore-testo-tenue); stroke-width: 1; stroke-dasharray: 4 4; }
+.grafico-v__rip { fill: var(--colore-primario-tenue); }
+.grafico-v__num { fill: var(--colore-testo-tenue); font-size: 10px; text-anchor: middle; }
+.ripetizioni { display: grid; gap: var(--spazio-s); margin-top: var(--spazio-m); }
+.ripetizione {
+  display: block; width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer;
+  background: var(--colore-superficie-2); border: 1px solid var(--colore-bordo); border-radius: var(--raggio);
+  padding: var(--spazio-s) var(--spazio-m); min-height: var(--tocco-min);
+}
+.ripetizione:hover { border-color: var(--colore-bordo-forte); }
+.ripetizione__testa { display: flex; justify-content: space-between; gap: var(--spazio-s); font-variant-numeric: tabular-nums; }
+.ripetizione__dati { display: block; font-size: var(--testo-piccolo); color: var(--colore-testo-tenue); }
+
 /* ---------- Schermi più grandi (tablet / computer) ---------- */
 @media (min-width: 768px) {
   .barra__voce { font-size: var(--testo-piccolo); }

@@ -10,8 +10,9 @@ import { disegnaDiario } from './diario.js';
 import { ripristinaTimer } from './timer.js';
 import { disegnaProgressi } from './grafico.js';
 import { htmlTutteLeRegole } from './perche.js';
+import { disegnaVideo } from './video.js';
 
-const SEZIONI = ['profilo', 'scheda', 'alimentazione', 'diario', 'progressi'];
+const SEZIONI = ['profilo', 'scheda', 'alimentazione', 'diario', 'video', 'progressi'];
 const SEZIONE_INIZIALE = 'profilo';
 
 // Funzione che "disegna" ogni sezione quando viene aperta
@@ -25,6 +26,7 @@ const disegnatori = {
   scheda: () => disegnaScheda(document.getElementById('scheda-contenuto')),
   alimentazione: () => disegnaAlimentazione(document.getElementById('alimentazione-contenuto')),
   diario: () => disegnaDiario(document.getElementById('diario-contenuto')),
+  video: () => disegnaVideo(document.getElementById('video-contenuto')),
   progressi: () => disegnaProgressi(document.getElementById('progressi-contenuto')),
 };
 

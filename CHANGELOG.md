@@ -1,5 +1,15 @@
 # Novità
 
+## Versione 2.2 — dicembre 2026
+
+- **Nuova sezione "Video"** (barra in basso): carichi il video di una serie di **curl per bicipiti** girato di lato e l'app
+  conta le ripetizioni, misura l'angolo del gomito in basso e in alto, i tempi di salita e di discesa, lo slancio del busto
+  e lo spostamento del gomito, poi dà un consiglio con la priorità. Lo scheletro disegnato sopra il video permette di rivedere ogni ripetizione.
+- Usa **MediaPipe Pose** (Google, Apache 2.0) salvato dentro l'app in `vendor/mediapipe/`: il video non lascia mai il telefono.
+  È l'unica libreria esterna dell'app (eccezione scritta in `CLAUDE.md`); si scarica solo la prima volta che si preme "Analizza".
+- Nuove regole `allenamento.analisiVideo.*` nella knowledge base, con due fonti nuove (Schoenfeld 2015 sulla durata della
+  ripetizione, Pallarés 2021 sull'ampiezza del movimento). Le soglie di busto e gomito sono valori pratici dell'app, segnalati come tali.
+
 ## Versione 2.1 — dicembre 2026
 
 - **Nuova grafica** in tutte le sezioni (sempre tema scuro, solo CSS, nessuna libreria):

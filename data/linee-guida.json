@@ -1,6 +1,6 @@
 {
   "versione": "2.0",
-  "aggiornato": "2026-12-05",
+  "aggiornato": "2026-12-18",
   "nota": "Knowledge base dell'app: OGNI numero che influenza scheda e dieta sta qui. affidabilita: verificato = scritto nella fonte (testo letto); scelta = l'app sceglie un punto dentro quanto dice la fonte; debole = evidenza debole o non verificata sul testo originale; pratico = dato pratico, non scientifico.",
   "fonti": {
     "acsm2026": {
@@ -220,6 +220,20 @@
       "anno": 2019,
       "rivista": "CREA",
       "link": "https://www.alimentinutrizione.it/tabelle-nutrizionali"
+    },
+    "schoenfeld2015durata": {
+      "titolo": "Effect of Repetition Duration During Resistance Training on Muscle Hypertrophy: A Systematic Review and Meta-Analysis",
+      "autori": "Schoenfeld BJ, Ogborn DI, Krieger JW",
+      "anno": 2015,
+      "rivista": "Sports Med 45(4):577-585",
+      "doi": "10.1007/s40279-015-0304-0"
+    },
+    "pallares2021": {
+      "titolo": "Effects of range of motion on resistance training adaptations: A systematic review and meta-analysis",
+      "autori": "Pallarés JG, Hernández-Belmonte A, Martínez-Cava A, Vetrovsky T, Steffl M, Courel-Ibáñez J",
+      "anno": 2021,
+      "rivista": "Scand J Med Sci Sports 31(10):1866-1881",
+      "doi": "10.1111/sms.14006"
     }
   },
   "regole": [
@@ -1113,6 +1127,87 @@
       ],
       "affidabilita": "verificato",
       "spiegazione": "OMS: tra i 5 e i 17 anni in media almeno 60 minuti al giorno di attività moderata-vigorosa, soprattutto aerobica, più attività che rinforzano muscoli e ossa almeno 3 giorni a settimana."
+    },
+    {
+      "id": "allenamento.analisiVideo.estensioneMinima",
+      "valore": 150,
+      "unita": "gradi di angolo del gomito in basso",
+      "siApplicaA": "analisi video del curl (ripresa di lato)",
+      "fonti": [
+        "pallares2021"
+      ],
+      "affidabilita": "scelta",
+      "spiegazione": "In basso il braccio deve essere quasi disteso (180° = dritto). La meta-analisi indica che l'ampiezza completa dà in generale adattamenti uguali o migliori di quella parziale; la soglia di 150° è una scelta dell'app, tollerante perché la misura dal video ha qualche grado di errore."
+    },
+    {
+      "id": "allenamento.analisiVideo.flessioneMassima",
+      "valore": 60,
+      "unita": "gradi di angolo del gomito in alto",
+      "siApplicaA": "analisi video del curl (ripresa di lato)",
+      "fonti": [
+        "pallares2021"
+      ],
+      "affidabilita": "scelta",
+      "spiegazione": "In alto il gomito deve chiudersi bene (angolo piccolo). Come per l'estensione, l'ampiezza completa è preferibile; il valore di 60° è una scelta dell'app."
+    },
+    {
+      "id": "allenamento.analisiVideo.discesaMinima",
+      "valore": 1,
+      "unita": "secondi di discesa (fase eccentrica)",
+      "siApplicaA": "analisi video del curl",
+      "fonti": [
+        "schoenfeld2015durata",
+        "acsm2009"
+      ],
+      "affidabilita": "scelta",
+      "spiegazione": "Durate della ripetizione tra 0,5 e 8 secondi danno un'ipertrofia simile (Schoenfeld 2015); ACSM 2009 consiglia velocità lente o moderate a chi non è esperto. Sotto 1 secondo l'app considera la discesa 'lasciata cadere': è una soglia scelta dall'app, non un valore indicato dalle fonti."
+    },
+    {
+      "id": "allenamento.analisiVideo.oscillazioneBustoMassima",
+      "valore": 10,
+      "unita": "gradi di oscillazione del busto in una ripetizione",
+      "siApplicaA": "analisi video del curl",
+      "fonti": [],
+      "affidabilita": "pratico",
+      "spiegazione": "Se il busto si inclina avanti e indietro di più di 10° il peso sale con lo slancio e non solo con il bicipite. Valore pratico dell'app, non scientifico."
+    },
+    {
+      "id": "allenamento.analisiVideo.gomitoAvantiMassimo",
+      "valore": 25,
+      "unita": "gradi di spostamento in avanti del braccio",
+      "siApplicaA": "analisi video del curl",
+      "fonti": [],
+      "affidabilita": "pratico",
+      "spiegazione": "Nel curl classico il gomito resta vicino al fianco; se il braccio si alza in avanti di più di 25° lavora anche la spalla. Valore pratico dell'app, non scientifico."
+    },
+    {
+      "id": "allenamento.analisiVideo.rallentamentoFatica",
+      "valore": 0.3,
+      "unita": "aumento della durata della salita (0,3 = +30%) tra prima e ultima ripetizione",
+      "siApplicaA": "analisi video del curl",
+      "fonti": [],
+      "affidabilita": "pratico",
+      "spiegazione": "Quando le ultime salite durano molto più della prima, la serie è vicina al cedimento. Serve solo come informazione; il valore è pratico, non scientifico."
+    },
+    {
+      "id": "allenamento.analisiVideo.parametriTecnici",
+      "valore": {
+        "fotogrammiAlSecondo": 15,
+        "durataMassima": 90,
+        "visibilitaMinima": 0.5,
+        "finestraLisciatura": 5,
+        "ampiezzaMinimaRipetizione": 40,
+        "isteresi": 0.15,
+        "margineFasi": 0.05,
+        "fotogrammiConPersonaMinimi": 0.6,
+        "rapportoSpalleFrontale": 0.5,
+        "quotaErroriConsiglio": 0.3
+      },
+      "unita": "parametri del programma di analisi",
+      "siApplicaA": "analisi video",
+      "fonti": [],
+      "affidabilita": "pratico",
+      "spiegazione": "Impostazioni tecniche dell'analisi: fotogrammi analizzati al secondo, durata massima del video in secondi, affidabilità minima dei punti (0-1), fotogrammi usati per togliere il tremolio, ampiezza minima in gradi per contare una ripetizione, quote per riconoscere salita/discesa, quota minima di fotogrammi con la persona, rapporto spalle/busto oltre il quale il video sembra girato di fronte, quota di ripetizioni sbagliate oltre la quale compare un consiglio."
     }
   ]
 }
