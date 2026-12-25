@@ -1,12 +1,18 @@
 // sw.js — "service worker": salva i file dell'app nel dispositivo così funziona anche senza internet.
 // Strategia "prima la rete": con internet si usano sempre i file aggiornati (e se ne salva una copia);
 // senza rete, o se la rete non risponde entro 3 secondi, si usa la copia salvata.
+// In palestra il segnale è spesso debole: dopo un'attesa a vuoto, per un po' si usano SUBITO le copie salvate
+// (altrimenti ogni file aspetterebbe i suoi 3 secondi). I disegni e MediaPipe non cambiano: sempre prima la copia.
 // Se aggiungi un file all'app, aggiungilo anche a FILE (un test in tests/ lo controlla).
 
-const CACHE = 'palestra-v10';
+const CACHE = 'palestra-v11';
 // I file di MediaPipe (vendor/mediapipe, ~15 MB) NON sono in elenco: si scaricano solo se usi l'Analisi video
 // e da quel momento restano salvati automaticamente (vedi "rispondi" più sotto).
 const ATTESA_RETE_MS = 3000;
+const PAUSA_RETE_MS = 30000;
+// cache a parte, che resta quando esce una versione nuova dell'app: così i 15 MB non si riscaricano
+const CACHE_VIDEO = 'palestra-mediapipe-0.10.14';
+let reteLentaFino = 0;
 
 const FILE = [
   './',
@@ -16,6 +22,11 @@ const FILE = [
   './css/style.css',
   './js/app.js',
   './js/alimentazione.js',
+  './js/allenamento.js',
+  './js/catalogo.js',
+  './js/oggi.js',
+  './js/progressione.js',
+  './js/statistiche.js',
   './js/backup.js',
   './js/diario.js',
   './js/grafico.js',
@@ -134,7 +145,7 @@ self.addEventListener('activate', (evento) => {
   // elimina le copie di versioni vecchie
   evento.waitUntil(
     caches.keys()
-      .then((nomi) => Promise.all(nomi.filter((n) => n !== CACHE).map((n) => caches.delete(n))))
+      .then((nomi) => Promise.all(nomi.filter((n) => n !== CACHE && n !== CACHE_VIDEO).map((n) => caches.delete(n))))
       .then(() => self.clients.claim()),
   );
 });
@@ -152,7 +163,19 @@ self.addEventListener('fetch', (evento) => {
 });
 
 async function rispondi(richiesta) {
-  const cache = await caches.open(CACHE);
+  const video = richiesta.url.includes('/vendor/mediapipe/');
+  const cache = await caches.open(video ? CACHE_VIDEO : CACHE);
+  const fisso = video || richiesta.url.includes('/img/') || richiesta.url.includes('/icons/');
+  if (fisso || Date.now() < reteLentaFino) {
+    const copia = await cache.match(richiesta, { ignoreSearch: true });
+    if (copia) return copia;
+    if (video) {
+      // file grandi: nessun limite di tempo
+      const risposta = await fetch(richiesta);
+      if (risposta.ok) cache.put(richiesta, risposta.clone());
+      return risposta;
+    }
+  }
   try {
     // "no-cache": chiede sempre al server se il file è cambiato (evita copie vecchie del browser)
     // (per l'apertura della pagina il browser non permette opzioni sulla richiesta originale: si usa l'indirizzo)
@@ -163,6 +186,7 @@ async function rispondi(richiesta) {
     if (risposta.ok) cache.put(richiesta, risposta.clone());
     return risposta;
   } catch {
+    reteLentaFino = Date.now() + PAUSA_RETE_MS;
     const salvata = await cache.match(richiesta, { ignoreSearch: true });
     if (salvata) return salvata;
     if (richiesta.mode === 'navigate') return cache.match('./index.html');

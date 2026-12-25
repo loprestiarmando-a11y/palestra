@@ -3,6 +3,8 @@
 // Le funzioni accettano una "memoria" opzionale: nell'app è localStorage, nei test un finto oggetto.
 
 export const CHIAVE = 'palestra-app';
+/** Copia di sicurezza dei dati illeggibili: così un salvataggio successivo non li cancella per sempre. */
+export const CHIAVE_ROVINATI = 'palestra-app-rovinati';
 export const VERSIONE = 2;
 
 /** Versione del motore che genera la scheda: se la scheda salvata è più vecchia, l'app propone di aggiornarla. */
@@ -65,12 +67,14 @@ function memoriaPredefinita() {
 
 /** Legge i dati. Se mancano o sono rovinati restituisce dati vuoti (l'app non si blocca mai). */
 export function leggi(memoria = memoriaPredefinita()) {
+  let testo = null;
   try {
-    const testo = memoria?.getItem(CHIAVE);
+    testo = memoria?.getItem(CHIAVE);
     if (!testo) return datiVuoti();
     return migra(JSON.parse(testo));
   } catch (errore) {
     console.warn('Dati salvati illeggibili, uso dati vuoti:', errore);
+    try { if (testo) memoria.setItem(CHIAVE_ROVINATI, testo); } catch { /* memoria piena */ }
     return datiVuoti();
   }
 }
@@ -82,6 +86,8 @@ export function salva(dati, memoria = memoriaPredefinita()) {
     return true;
   } catch (errore) {
     console.error('Impossibile salvare:', errore);
+    // l'interfaccia (app.js) ascolta questo evento e avvisa l'utente: un errore qui non deve passare inosservato
+    globalThis.dispatchEvent?.(new Event('palestra-errore-salvataggio'));
     return false;
   }
 }
@@ -97,7 +103,7 @@ export function aggiorna(modifica, memoria = memoriaPredefinita()) {
 
 /** Cancella tutti i dati dell'app. */
 export function cancellaTutto(memoria = memoriaPredefinita()) {
-  try { memoria.removeItem(CHIAVE); } catch { /* niente da fare */ }
+  try { memoria.removeItem(CHIAVE); memoria.removeItem(CHIAVE_ROVINATI); } catch { /* niente da fare */ }
 }
 
 // ---------- Backup ----------
@@ -124,6 +130,7 @@ export function importaJSON(testo) {
 
 /** Nome del file di backup, es. "palestra-backup-2026-11-30.json". */
 export function nomeFileBackup(data = new Date()) {
-  const g = data.toISOString().slice(0, 10);
+  const p = (n) => String(n).padStart(2, '0');
+  const g = `${data.getFullYear()}-${p(data.getMonth() + 1)}-${p(data.getDate())}`; // giorno locale, non UTC
   return `palestra-backup-${g}.json`;
 }

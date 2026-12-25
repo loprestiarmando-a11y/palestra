@@ -1,8 +1,8 @@
 // backup.js — riquadro "I tuoi dati": esporta, importa, cancella.
 // La logica (controllo del file, versioni) sta in storage.js; qui c'è solo l'interfaccia.
 
-import { leggi, salva, esportaJSON, importaJSON, nomeFileBackup, cancellaTutto } from './storage.js';
-import { avviso } from './util.js';
+import { leggi, salva, aggiorna, esportaJSON, importaJSON, nomeFileBackup, cancellaTutto } from './storage.js';
+import { avviso, conferma, oggiISO } from './util.js';
 
 export function disegnaBackup(contenitore, dopoCambio) {
   contenitore.innerHTML = `
@@ -31,6 +31,7 @@ export function disegnaBackup(contenitore, dopoCambio) {
     link.click();
     link.remove();
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    aggiorna((d) => { d.impostazioni = { ...d.impostazioni, ultimoBackup: oggiISO() }; });
     avviso('Backup esportato');
   });
 
@@ -42,17 +43,16 @@ export function disegnaBackup(contenitore, dopoCambio) {
     if (!file) return;
     try {
       const dati = importaJSON(await file.text());
-      if (!confirm('Importare questo backup? I dati attuali verranno sostituiti.')) return;
-      salva(dati);
-      avviso('Backup importato');
+      if (!await conferma('Importare questo backup?', 'I dati attuali verranno sostituiti con quelli del file.', { ok: 'Importa' })) return;
+      if (salva(dati)) avviso('Backup importato');
       dopoCambio?.();
     } catch (errore) {
-      alert(`Importazione non riuscita: ${errore.message}`);
+      avviso(`Importazione non riuscita: ${errore.message}`);
     }
   });
 
-  contenitore.querySelector('[data-azione="cancella"]').addEventListener('click', () => {
-    if (!confirm('Cancellare TUTTI i dati (profilo, scheda, diario, pesi)? Non si può annullare: esporta prima un backup se ti serve.')) return;
+  contenitore.querySelector('[data-azione="cancella"]').addEventListener('click', async () => {
+    if (!await conferma('Cancellare tutti i dati?', 'Profilo, scheda, diario e pesi spariranno e non si può annullare. Se ti servono, esporta prima un backup.', { ok: 'Cancella tutto', pericolo: true })) return;
     cancellaTutto();
     avviso('Dati cancellati');
     dopoCambio?.();

@@ -396,3 +396,43 @@ export function sostitutiAlimento(idAlimento, ruolo, grammi, p, quanti = 4) {
 export function baseSostituzione(ruolo) {
   return REGOLA_PROTEINE.includes(ruolo) ? 'proteine' : 'calorie';
 }
+
+/**
+ * Lista della spesa per un certo numero di giorni: le giornate di esempio si ripetono in ordine
+ * e i grammi dello stesso alimento si sommano. Restituisce [{ categoria, voci: [{ id, nome, g }] }].
+ */
+export function listaSpesa(giornate, giorni) {
+  if (!giornate.length) return [];
+  const somma = new Map();
+  for (let i = 0; i < giorni; i += 1) {
+    for (const a of giornate[i % giornate.length].pasti.flatMap((x) => x.alimenti)) {
+      somma.set(a.id, (somma.get(a.id) ?? 0) + a.g);
+    }
+  }
+  const gruppi = new Map();
+  for (const c of ALIMENTI) {
+    if (!somma.has(c.id)) continue;
+    if (!gruppi.has(c.categoria)) gruppi.set(c.categoria, []);
+    gruppi.get(c.categoria).push({ id: c.id, nome: c.nome, g: somma.get(c.id) });
+  }
+  return [...gruppi].map(([categoria, voci]) => ({ categoria, voci }));
+}
+
+/**
+ * Pasti segnati oggi. Ogni giorno si riparte da zero, con la giornata di esempio successiva
+ * (così i menù girano da soli). salvati = impostazioni.pastiOggi: { data, giornata, fatti: [indici] }.
+ */
+export function pastiDiOggi(salvati, oggi, quanteGiornate) {
+  if (salvati?.data === oggi && salvati.giornata < quanteGiornate) return salvati;
+  const giorno = Math.floor(Date.parse(oggi) / 86400000);
+  return { data: oggi, giornata: quanteGiornate ? giorno % quanteGiornate : 0, fatti: [] };
+}
+
+/** Somma di calorie e macronutrienti dei pasti segnati. */
+export function mangiatoOggi(giornata, fatti) {
+  const t = { kcal: 0, proteine: 0, carboidrati: 0, grassi: 0 };
+  giornata?.pasti.forEach((p, i) => {
+    if (fatti.includes(i)) for (const k of Object.keys(t)) t[k] += p.totali[k] ?? 0;
+  });
+  return t;
+}

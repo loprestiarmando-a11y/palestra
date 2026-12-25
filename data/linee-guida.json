@@ -1,6 +1,6 @@
 {
-  "versione": "2.0",
-  "aggiornato": "2026-12-18",
+  "versione": "2.1",
+  "aggiornato": "2026-12-25",
   "nota": "Knowledge base dell'app: OGNI numero che influenza scheda e dieta sta qui. affidabilita: verificato = scritto nella fonte (testo letto); scelta = l'app sceglie un punto dentro quanto dice la fonte; debole = evidenza debole o non verificata sul testo originale; pratico = dato pratico, non scientifico.",
   "fonti": {
     "acsm2026": {
@@ -234,6 +234,13 @@
       "anno": 2021,
       "rivista": "Scand J Med Sci Sports 31(10):1866-1881",
       "doi": "10.1111/sms.14006"
+    },
+    "mayhew2008": {
+      "titolo": "Accuracy of prediction equations for determining one repetition maximum bench press in women before and after resistance training",
+      "autori": "Mayhew JL et al.",
+      "anno": 2008,
+      "rivista": "J Strength Cond Res 22(5):1570-1577",
+      "link": "https://pubmed.ncbi.nlm.nih.gov/18714230/"
     }
   },
   "regole": [
@@ -1208,6 +1215,58 @@
       "fonti": [],
       "affidabilita": "pratico",
       "spiegazione": "Impostazioni tecniche dell'analisi: fotogrammi analizzati al secondo, durata massima del video in secondi, affidabilità minima dei punti (0-1), fotogrammi usati per togliere il tremolio, ampiezza minima in gradi per contare una ripetizione, quote per riconoscere salita/discesa, quota minima di fotogrammi con la persona, rapporto spalle/busto oltre il quale il video sembra girato di fronte, quota di ripetizioni sbagliate oltre la quale compare un consiglio."
+    },
+    {
+      "id": "allenamento.massimale",
+      "valore": {
+        "divisore": 30,
+        "ripetizioniMassime": 10
+      },
+      "unita": "formula di Epley: kg × (1 + ripetizioni / 30)",
+      "siApplicaA": "statistiche dei progressi (non decide la scheda)",
+      "fonti": [
+        "mayhew2008"
+      ],
+      "affidabilita": "debole",
+      "spiegazione": "Il massimale stimato (1RM) è il peso che potresti sollevare una volta sola, calcolato da una serie normale con la formula di Epley. Le formule sono più precise con meno di 10 ripetizioni, quindi le serie più lunghe non si contano. È una stima: se ti fermi con ripetizioni in riserva il massimale vero è più alto. Serve a vedere se migliori, non a provare quel peso."
+    },
+    {
+      "id": "allenamento.bilanciere",
+      "valore": {
+        "pesiBarraKg": [
+          20,
+          15,
+          10
+        ],
+        "dischiKg": [
+          25,
+          20,
+          15,
+          10,
+          5,
+          2.5,
+          1.25
+        ]
+      },
+      "unita": "kg",
+      "siApplicaA": "calcolo dei dischi da mettere sul bilanciere",
+      "fonti": [],
+      "affidabilita": "pratico",
+      "spiegazione": "Bilancieri e dischi che si trovano di solito in palestra: 20 kg è il bilanciere olimpico, 15 kg quello più leggero."
+    },
+    {
+      "id": "nutrizione.andamentoPeso",
+      "valore": {
+        "giorniMedia": 7,
+        "giorniTendenza": 28,
+        "giorniMinimi": 14,
+        "misureMinime": 4
+      },
+      "unita": "giorni e numero di misure",
+      "siApplicaA": "lettura del peso corporeo nei Progressi",
+      "fonti": [],
+      "affidabilita": "pratico",
+      "spiegazione": "Il peso cambia ogni giorno per acqua e cibo. L'app mostra la media degli ultimi 7 giorni e calcola la tendenza sulle ultime 4 settimane, solo se ci sono almeno 4 misure in 2 settimane."
     }
   ]
 }

@@ -2,12 +2,14 @@
 
 App web personale per la palestra, in italiano, che funziona anche offline.
 
+- **Oggi**: la schermata iniziale con il prossimo allenamento, la settimana, i pasti e il peso.
 - **Profilo**: questionario su dati fisici, obiettivo, esperienza, giorni e durata, attrezzi, dolori e salute (ispirato al PAR-Q+), alimentazione e allergie.
 - **Scheda**: allenamento settimanale generato da regole basate su linee guida (ACSM 2026, OMS 2020) e meta-analisi, con passaggi di esecuzione, disegni del movimento (dove disponibili) e settimana di scarico ogni 5.
-- **Alimentazione**: calorie (Mifflin-St Jeor), macronutrienti e proteine secondo ISSN, 3 giornate di esempio con grammature e sostituti, integratori con prove solide.
-- **Diario**: carichi e ripetizioni di ogni serie, con suggerimento di progressione del carico.
+- **Alimentazione**: calorie (Mifflin-St Jeor), macronutrienti e proteine secondo ISSN, 3 giornate di esempio con grammature e sostituti, pasti da spuntare, lista della spesa, integratori con prove solide.
+- **Diario**: un esercizio alla volta, con spunta delle serie, carico suggerito, dischi da montare e note.
+- **Catalogo esercizi** con ricerca e filtri.
 - **Timer** di recupero tra le serie.
-- **Progressi**: grafici del peso corporeo e dei carichi.
+- **Progressi**: peso con media e tendenza, carichi, massimali stimati, record, costanza e serie per muscolo.
 - **Backup**: esporta/importa tutti i dati in un file `.json`.
 
 > ⚠️ L'app dà indicazioni generali e **non sostituisce medico, nutrizionista o personal trainer**.

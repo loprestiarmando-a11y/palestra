@@ -4,7 +4,7 @@ import { test, vero, uguale } from './mini-test.js';
 import { REGOLE } from '../js/regole.js';
 import { generaScheda, volumePer, giorniConPesi, eAnziano, MUSCOLI_PRINCIPALI, schemaObiettivo } from '../js/motore-scheda.js';
 import { pianoCalorico, metabolismoBasale, integratori, generaGiornate } from '../js/nutrizione.js';
-import { caricoSuccessivo, incrementoPer } from '../js/diario.js';
+import { caricoSuccessivo, incrementoPer } from '../js/progressione.js';
 import { esercizio } from '../js/data/esercizi.js';
 
 const R = REGOLE.allenamento;

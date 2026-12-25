@@ -1,5 +1,5 @@
 import { test, uguale, vero, lancia, memoriaFinta } from './mini-test.js';
-import { CHIAVE, VERSIONE, datiVuoti, leggi, salva, aggiorna, migra, esportaJSON, importaJSON, cancellaTutto, nomeFileBackup } from '../js/storage.js';
+import { CHIAVE, VERSIONE, datiVuoti, leggi, salva, aggiorna, migra, esportaJSON, importaJSON, cancellaTutto, nomeFileBackup, CHIAVE_ROVINATI } from '../js/storage.js';
 
 test('memoria vuota → dati vuoti con versione', () => {
   const d = leggi(memoriaFinta());
@@ -85,4 +85,10 @@ test('un backup della versione 1 si importa nella versione 2', () => {
 
 test('nome del file di backup contiene la data', () => {
   uguale(nomeFileBackup(new Date('2026-03-05T10:00:00Z')), 'palestra-backup-2026-03-05.json');
+});
+
+test('dati illeggibili: se ne tiene una copia, così il salvataggio successivo non li distrugge', () => {
+  const m = memoriaFinta({ 'palestra-app': '{rotto' });
+  leggi(m);
+  uguale(m.getItem(CHIAVE_ROVINATI), '{rotto');
 });

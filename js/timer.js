@@ -4,6 +4,7 @@
 // Lo stato è salvato in impostazioni.timer, così sopravvive anche a un ricaricamento.
 
 import { leggi, aggiorna } from './storage.js';
+import { ICONE } from './icone.js';
 
 // ---------- Logica pura ----------
 
@@ -32,9 +33,12 @@ export function riprendi(stato, ora = Date.now()) {
 }
 
 export function aggiungi(stato, secondi, ora = Date.now()) {
+  // "secondi" può essere negativo (−15 s): il tempo rimasto non scende mai sotto zero
+  const restanti = Math.max(0, secondiRestanti(stato, ora) + secondi);
+  const totale = Math.max(stato.totale, restanti);
   return stato.inPausa
-    ? { ...stato, restanti: stato.restanti + secondi, totale: stato.totale + secondi }
-    : { ...stato, fine: Math.max(stato.fine, ora) + secondi * 1000, totale: stato.totale + secondi };
+    ? { ...stato, restanti, totale }
+    : { ...stato, fine: Math.max(ora, Math.max(stato.fine, ora) + secondi * 1000), totale };
 }
 
 // ---------- Interfaccia ----------
@@ -62,21 +66,27 @@ function barra() {
       <div class="timer__progresso"><span></span></div>
       <div class="timer__riga">
         <span class="timer__tempo" aria-live="off">0:00</span>
-        <button type="button" class="btn" data-t="pausa">Pausa</button>
-        <button type="button" class="btn" data-t="piu">+15 s</button>
-        <button type="button" class="btn" data-t="stop" aria-label="Ferma il timer">Stop</button>
+        <button type="button" class="btn" data-t="meno" aria-label="Togli 15 secondi">−15</button>
+        <button type="button" class="btn" data-t="piu" aria-label="Aggiungi 15 secondi">+15</button>
+        <button type="button" class="btn btn--icona" data-t="pausa"></button>
+        <button type="button" class="btn btn--icona" data-t="stop" aria-label="Ferma il timer">${ICONE.chiudi}</button>
       </div>`;
     document.body.append(el);
+    // a timer finito (stato vuoto) i pulsanti Pausa e ±15 sono nascosti: vedi .timer--finito nel CSS
     el.querySelector('[data-t="pausa"]').addEventListener('click', () => {
-      stato = stato?.inPausa ? riprendi(stato) : pausa(stato);
+      if (!stato) return;
+      stato = stato.inPausa ? riprendi(stato) : pausa(stato);
       salvaStato();
       aggiornaVista();
     });
-    el.querySelector('[data-t="piu"]').addEventListener('click', () => {
-      stato = aggiungi(stato, 15);
-      salvaStato();
-      aggiornaVista();
-    });
+    for (const [nome, secondi] of [['meno', -15], ['piu', 15]]) {
+      el.querySelector(`[data-t="${nome}"]`).addEventListener('click', () => {
+        if (!stato) return;
+        stato = aggiungi(stato, secondi);
+        salvaStato();
+        aggiornaVista();
+      });
+    }
     el.querySelector('[data-t="stop"]').addEventListener('click', ferma);
   }
   return el;
@@ -93,7 +103,12 @@ function aggiornaVista() {
   document.body.classList.add('con-timer');
   const restanti = secondiRestanti(stato);
   el.querySelector('.timer__tempo').textContent = formattaTempo(restanti);
-  el.querySelector('[data-t="pausa"]').textContent = stato.inPausa ? 'Riprendi' : 'Pausa';
+  const pulsantePausa = el.querySelector('[data-t="pausa"]');
+  const etichetta = stato.inPausa ? 'Riprendi' : 'Pausa';
+  if (pulsantePausa.getAttribute('aria-label') !== etichetta) {
+    pulsantePausa.setAttribute('aria-label', etichetta);
+    pulsantePausa.innerHTML = stato.inPausa ? ICONE.play : ICONE.pausa;
+  }
   el.querySelector('.timer__progresso > span').style.width = `${Math.min(100, (100 * restanti) / (stato.totale || 1))}%`;
   el.classList.toggle('timer--finito', restanti === 0);
   if (restanti === 0 && !stato.inPausa) fine();
@@ -142,7 +157,12 @@ function avviaGiro() {
   aggiornaVista();
 }
 
-/** Avvia il timer (chiamato dal pulsante "Avvia recupero" del diario). */
+/** Ferma il timer (chiamato quando l'allenamento finisce o viene annullato). */
+export function fermaTimer() {
+  if (stato) ferma();
+}
+
+/** Avvia il timer (chiamato dal diario quando si spunta una serie). */
 export function avviaTimer(secondi) {
   // il suono va "sbloccato" durante un tocco dell'utente (regola dei browser)
   try {

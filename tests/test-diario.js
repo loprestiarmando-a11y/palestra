@@ -1,5 +1,5 @@
 import { test, vero, uguale } from './mini-test.js';
-import { suggerimento, caricoSuccessivo, incrementoPer, prossimoGiorno, nuovaSeduta, storicoEsercizio } from '../js/diario.js';
+import { suggerimento, caricoSuccessivo, incrementoPer, prossimoGiorno, nuovaSeduta, storicoEsercizio, obiettivoSerie } from '../js/progressione.js';
 import { esercizio } from '../js/data/esercizi.js';
 
 // Voce di scheda di esempio: panca con manubri 3 × 8–12, RIR 2
@@ -90,4 +90,13 @@ test('nuova seduta in settimana di scarico: serie ridotte', () => {
   const s = nuovaSeduta(scheda, 0, '2026-02-02');
   vero(s.scarico);
   uguale(s.esercizi[0].serie.length, 2);
+});
+
+test('obiettivo di una serie: +1 ripetizione a pari carico, minimo se il carico cambia, mai oltre il massimo', () => {
+  const diario = [seduta('2026-01-05', 20, [10, 12, 5])];
+  uguale(obiettivoSerie(diario, panca, 0, 20), 11);
+  uguale(obiettivoSerie(diario, panca, 1, 20), 12); // già al massimo
+  uguale(obiettivoSerie(diario, panca, 2, 20), 8);  // sotto il minimo → minimo
+  uguale(obiettivoSerie(diario, panca, 0, 21), 8);  // carico nuovo → si riparte dal minimo
+  uguale(obiettivoSerie([], panca, 0, null), 8);
 });

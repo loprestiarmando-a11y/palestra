@@ -2,16 +2,16 @@
 // Ogni scelta ha il suo "Perché?" con la regola e la fonte (dalla knowledge base).
 
 import { leggi, aggiorna, VERSIONE_MOTORE } from './storage.js';
-import { esc, oggiISO, avviso, num } from './util.js';
+import { esc, oggiISO, avviso, num, conferma, nomeGiorno } from './util.js';
 import {
-  generaScheda, sostituti, parametri, settimanaDelCiclo, eScarico, eserciziScarico, MUSCOLI_PRINCIPALI, durataSeduta,
+  generaScheda, sostituti, parametri, settimanaDelCiclo, eScarico, eserciziScarico, MUSCOLI_PRINCIPALI, durataSeduta, volumeSettimanale,
 } from './motore-scheda.js';
 import { esercizio, MUSCOLI, ESERCIZI_EQUILIBRIO } from './data/esercizi.js';
-import { PASSI } from './data/passi-esercizi.js';
 import { bloccoSicurezza } from './sicurezza.js';
 import { htmlPerche } from './perche.js';
-import { fotoEsercizio } from './immagini.js';
-import { prossimoGiorno, iniziaAllenamento } from './diario.js';
+import { htmlEsecuzione } from './catalogo.js';
+import { prossimoGiorno } from './progressione.js';
+import { iniziaAllenamento } from './allenamento.js';
 import { ICONE } from './icone.js';
 
 /** Crea e salva una scheda nuova per il profilo (se lo screening di sicurezza lo permette). */
@@ -30,7 +30,6 @@ function testoRipetizioni(x) {
 function htmlEsercizio(x, indiceGiorno, indice, profilo) {
   const e = esercizio(x.id);
   if (!e) return '';
-  const passi = PASSI[x.id] ?? [e.descrizione];
   // le schede create prima della v2 non hanno l'elenco delle regole: lo si ricalcola
   const regole = x.regole ?? parametri(x.ruolo, profilo, e).regole;
   return `
@@ -47,11 +46,7 @@ function htmlEsercizio(x, indiceGiorno, indice, profilo) {
         </span>
       </summary>
       <div class="esercizio__dettagli">
-        ${fotoEsercizio(x.id)}
-        <p><strong>Come si esegue</strong></p>
-        <ol class="passi-esecuzione">${passi.map((t) => `<li>${esc(t)}</li>`).join('')}</ol>
-        <p><strong>Errori da evitare</strong></p>
-        <ul>${e.errori.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+        ${htmlEsecuzione(x.id)}
         <p class="campo__aiuto">RIR ${x.rir} = fermati quando senti di poter fare ancora circa ${x.rir} ripetizioni ben eseguite.</p>
         ${htmlPerche(regole, 'Perché queste serie, ripetizioni e recuperi?')}
         <div class="riga-pulsanti">
@@ -116,7 +111,7 @@ function htmlProssimo(scheda, dati, scarico) {
   return `
     <section class="card card--evidenza">
       <span class="sopratitolo">${bozza ? 'Allenamento in corso' : 'Prossimo allenamento'}</span>
-      <p class="titolo-grande">${esc(g.nome.replace(/^Giorno \d+\s*[—-]\s*/, ''))}</p>
+      <p class="titolo-grande">${esc(nomeGiorno(g.nome))}</p>
       <div class="chips">
         <span class="chip">${ICONE.orologio}circa ${Math.round(durataSeduta(esercizi))} min</span>
         <span class="chip">${ICONE.lista}${esercizi.length} esercizi</span>
@@ -189,7 +184,7 @@ export function disegnaScheda(contenitore) {
       return `
       <section class="card giorno" id="giorno-${ig}">
         <span class="sopratitolo">Giorno ${ig + 1}</span>
-        <h3>${esc(g.nome.replace(/^Giorno \d+\s*[—-]\s*/, ''))}</h3>
+        <h3>${esc(nomeGiorno(g.nome))}</h3>
         <div class="chips">
           <span class="chip">${ICONE.orologio}circa ${Math.round(durataSeduta(esercizi))} min</span>
           <span class="chip">${ICONE.lista}${esercizi.length} esercizi</span>
@@ -209,7 +204,7 @@ export function disegnaScheda(contenitore) {
     </details>
     <div class="riga-pulsanti">
       <button type="button" class="btn" data-azione="rigenera">Rigenera la scheda</button>
-      <a class="btn btn--primario" href="#diario">Vai al diario</a>
+      <a class="btn" href="#esercizi">Catalogo esercizi</a>
     </div>`;
 
   const rigenera = () => {
@@ -226,8 +221,8 @@ export function disegnaScheda(contenitore) {
     ev.preventDefault();
     contenitore.querySelector(ev.currentTarget.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
-  contenitore.querySelector('[data-azione="rigenera"]').addEventListener('click', () => {
-    if (confirm('Creare una nuova scheda? Le sostituzioni fatte a mano andranno perse; il diario resta.')) rigenera();
+  contenitore.querySelector('[data-azione="rigenera"]').addEventListener('click', async () => {
+    if (await conferma('Creare una nuova scheda?', 'Le sostituzioni fatte a mano andranno perse; il diario resta.', { ok: 'Crea nuova' })) rigenera();
   });
 
   for (const b of contenitore.querySelectorAll('[data-sostituisci]')) {
@@ -250,6 +245,8 @@ export function disegnaScheda(contenitore) {
         aggiorna((d) => {
           const x = d.scheda.giorni[ig].esercizi[ie];
           d.scheda.giorni[ig].esercizi[ie] = { ...x, id: nuovo.id, ...parametri(x.ruolo, profilo, nuovo) };
+          // il volume va ricalcolato: il nuovo esercizio può lavorare muscoli secondari diversi
+          d.scheda.volume = volumeSettimanale(d.scheda.giorni);
           d.scheda.giorni[ig].durataStimata = Math.round(durataSeduta(d.scheda.giorni[ig].esercizi));
         });
         avviso(`Sostituito con ${nuovo.nome}`);

@@ -32,7 +32,8 @@ App web personale (un solo utente) per la palestra:
 - **Mobile-first**: si progetta per uno schermo di 375 px di larghezza, poi si allarga per il computer.
 - **Tema sempre scuro** (niente modalità chiara).
 - Pulsanti e campi grandi (minimo 44×44 px), testo minimo 16 px nei campi (evita lo zoom automatico su iPhone).
-- Navigazione con barra in basso: Profilo · Scheda · Alimentazione · Diario · Progressi.
+- Navigazione con barra in basso: Oggi · Scheda · Diario · Cibo · Progressi (su computer la barra è a sinistra).
+  Il Profilo si apre dal pulsante in alto a destra; Catalogo esercizi e Analisi video dalla schermata Oggi.
 - Colori e misure definiti come variabili CSS in `:root`, non ripetuti a mano.
 
 ## Struttura dei file
@@ -44,9 +45,14 @@ js/storage.js         lettura/scrittura localStorage + backup
 js/questionario.js    form del profilo
 js/motore-scheda.js   regole che generano la scheda (logica pura, niente DOM)
 js/nutrizione.js      calcolo calorie/macro e giornate esempio (logica pura)
-js/diario.js          diario e progressione
+js/oggi.js            schermata iniziale: cosa fare oggi
+js/diario.js          sezione Diario: avvio di un allenamento e storico
+js/allenamento.js     schermata dell'allenamento in corso (serie, spunte, recupero, riepilogo)
+js/progressione.js    regole di progressione del carico (logica pura)
+js/statistiche.js     record, massimali stimati, settimane, volume fatto, tendenza del peso (logica pura)
+js/catalogo.js        catalogo esercizi e blocco "come si esegue"
 js/timer.js           timer di recupero
-js/grafico.js         grafico disegnato a mano (SVG)
+js/grafico.js         grafici disegnati a mano (SVG) e pagina Progressi
 js/video.js           sezione Analisi video (carica il video, usa MediaPipe, mostra il risultato)
 js/analisi-curl.js    valutazione del curl dai punti del corpo (logica pura)
 vendor/mediapipe/     MediaPipe Pose salvato nel repository (vedi eccezione sopra)
@@ -80,6 +86,7 @@ manifest.json, sw.js  installazione su telefono e funzionamento offline
 
 ## Dati (localStorage)
 - Una sola chiave: `palestra-app`, che contiene un oggetto con un campo `versione`.
+  (Se i dati sono illeggibili se ne salva una copia in `palestra-app-rovinati`, per non perderli.)
 - Se cambia la struttura dei dati, si scrive una **migrazione** dalla versione vecchia: i dati dell'utente non si perdono mai.
 - Leggere sempre con `try/catch`: dati rovinati non devono bloccare l'app.
 

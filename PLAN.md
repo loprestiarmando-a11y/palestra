@@ -84,3 +84,7 @@ Alla fine di ogni fase: commit git e `[x]` qui sotto.
 - Crei tu il repository su GitHub (ti guido); colleghiamo la cartella e carichiamo i file (l'accesso lo fai tu nel browser).
 - Attiviamo GitHub Pages.
 - **Verifica:** apro `https://<tuonome>.github.io/<repo>/` dal telefono, compilo il profilo, ricarico: tutto funziona.
+
+## Fase 17 — Versione 3: Oggi, allenamento dal vivo, progressi  [x]
+- Schermata iniziale, allenamento un esercizio alla volta, statistiche e record, pasti da spuntare e lista della spesa, catalogo esercizi, versione per computer.
+- **Verifica:** test verdi; allenamento completo da "Inizia" al riepilogo in vista telefono; nessuno scorrimento orizzontale a 320, 375 e 768 px; l'app si apre senza internet.

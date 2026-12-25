@@ -410,7 +410,7 @@ export function disegnaQuestionario(contenitore, alSalvataggio) {
     salvaBozza(leggiForm(form, passo.id, p));
     passoAttuale -= 1;
     disegnaQuestionario(contenitore, alSalvataggio);
-    contenitore.scrollIntoView();
+    window.scrollTo(0, 0);
   });
 
   form.addEventListener('submit', (evento) => {
@@ -434,14 +434,14 @@ export function disegnaQuestionario(contenitore, alSalvataggio) {
       inModifica = false;
       passoAttuale = 0;
       avviso('Profilo salvato');
-      alSalvataggio?.();
       disegnaQuestionario(contenitore, alSalvataggio);
-      contenitore.scrollIntoView();
+      window.scrollTo(0, 0);
+      alSalvataggio?.();
       return;
     }
     salvaBozza(nuovo);
     passoAttuale += 1;
     disegnaQuestionario(contenitore, alSalvataggio);
-    contenitore.scrollIntoView();
+    window.scrollTo(0, 0);
   });
 }

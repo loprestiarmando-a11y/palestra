@@ -2,9 +2,11 @@
 // integratori e consigli. Il piano si ricalcola dal profilo ogni volta che la pagina si apre.
 // Ogni numero ha il suo "Perché?" con la regola e la fonte (knowledge base).
 
-import { leggi } from './storage.js';
-import { esc, num } from './util.js';
-import { pianoCalorico, generaGiornate, avvisiGiornate, integratori, sostitutiAlimento, baseSostituzione } from './nutrizione.js';
+import { leggi, aggiorna } from './storage.js';
+import { esc, num, oggiISO, finestra } from './util.js';
+import { htmlAvanzamento } from './oggi.js';
+import { ICONE } from './icone.js';
+import { pianoCalorico, generaGiornate, avvisiGiornate, integratori, sostitutiAlimento, baseSostituzione, listaSpesa, pastiDiOggi, mangiatoOggi } from './nutrizione.js';
 import { REGOLE } from './regole.js';
 import { bloccoSicurezza } from './sicurezza.js';
 import { htmlPerche } from './perche.js';
@@ -52,17 +54,53 @@ function htmlAlimento(a, profilo) {
     </li>`;
 }
 
-function htmlGiornata(g, aperta, profilo) {
+/** Giornata scelta per oggi: si cambia con i pulsanti 1-2-3 e ogni pasto si può segnare come mangiato. */
+function htmlGiornata(giornate, segnati, piano, profilo) {
+  const g = giornate[segnati.giornata];
+  const t = mangiatoOggi(g, segnati.fatti);
   return `
-    <details class="card giornata" ${aperta ? 'open' : ''}>
-      <summary><strong>${esc(g.nome)}</strong><span class="chips"><span class="chip">${num(g.totali.kcal)} kcal</span><span class="chip chip--primario">${num(g.totali.proteine)} g proteine</span></span></summary>
-      ${g.pasti.map((pasto) => `
-        <h4>${esc(pasto.nome)} <span class="campo__aiuto">${num(pasto.totali.kcal)} kcal · ${num(pasto.totali.proteine)} g proteine</span></h4>
-        <p class="campo__aiuto">${esc(SPIEGAZIONE_PASTO[pasto.tipo] ?? '')}</p>
-        <ul class="lista-alimenti">${pasto.alimenti.map((a) => htmlAlimento(a, profilo)).join('')}</ul>`).join('')}
-      <p class="campo__aiuto">Totale: ${num(g.totali.kcal)} kcal · proteine ${num(g.totali.proteine)} g · carboidrati ${num(g.totali.carboidrati)} g · grassi ${num(g.totali.grassi)} g · fibre ${num(g.totali.fibre)} g.
+    <section class="card giornata">
+      <div class="segmenti" role="group" aria-label="Scegli la giornata di esempio">
+        ${giornate.map((x, i) => `<button type="button" data-giornata="${i}" aria-pressed="${i === segnati.giornata}">${esc(x.nome)}</button>`).join('')}
+      </div>
+      ${htmlAvanzamento('Calorie mangiate', t.kcal, piano.kcal, 'kcal', '')}
+      ${htmlAvanzamento('Proteine mangiate', t.proteine, piano.proteine, 'g', 'macro--proteine')}
+      ${g.pasti.map((pasto, i) => `
+        <div class="pasto ${segnati.fatti.includes(i) ? 'pasto--fatto' : ''}">
+          <div class="pasto__testa">
+            <h4>${esc(pasto.nome)}<span class="campo__aiuto">${num(pasto.totali.kcal)} kcal · ${num(pasto.totali.proteine)} g proteine</span></h4>
+            <button type="button" class="spunta" data-pasto="${i}" aria-pressed="${segnati.fatti.includes(i)}" aria-label="${esc(pasto.nome)}: mangiato">${ICONE.fatto}</button>
+          </div>
+          <ul class="lista-alimenti">${pasto.alimenti.map((a) => htmlAlimento(a, profilo)).join('')}</ul>
+          <p class="campo__aiuto">${esc(SPIEGAZIONE_PASTO[pasto.tipo] ?? '')}</p>
+        </div>`).join('')}
+      <p class="campo__aiuto">Totale della giornata: ${num(g.totali.kcal)} kcal · proteine ${num(g.totali.proteine)} g · carboidrati ${num(g.totali.carboidrati)} g · grassi ${num(g.totali.grassi)} g · fibre ${num(g.totali.fibre)} g.
       Tutti i pesi sono a crudo (pasta, riso, carne, pesce e legumi secchi), prima della cottura. Tocca un alimento per vedere i sostituti.</p>
-    </details>`;
+      <button type="button" class="btn btn--blocco" data-spesa>${ICONE.lista}Lista della spesa</button>
+    </section>`;
+}
+
+const NOMI_CATEGORIE = {
+  cereali: 'Cereali e pane', tuberi: 'Patate', legumi: 'Legumi e derivati', carne: 'Carne', pesce: 'Pesce', uova: 'Uova',
+  latticino: 'Latte e derivati', verdura: 'Verdura', frutta: 'Frutta', frutta_secca: 'Frutta secca', semi: 'Semi', grassi: 'Condimenti',
+};
+
+function quantita(g) {
+  return g >= 1000 ? `${num(g / 1000, 1)} kg` : `${num(g)} g`;
+}
+
+async function mostraSpesa(giornate, giorni = 7) {
+  const gruppi = listaSpesa(giornate, giorni);
+  const scelta = await finestra(`
+    <h3>Lista della spesa</h3>
+    <div class="segmenti" role="group" aria-label="Per quanti giorni">
+      ${[3, 5, 7].map((n) => `<button value="${n}" aria-pressed="${n === giorni}">${n} giorni</button>`).join('')}
+    </div>
+    <p class="campo__aiuto">Le ${giornate.length} giornate di esempio ripetute per ${giorni} giorni, per una persona. Pesi a crudo e senza scarti: compra un po' di più di verdura e frutta da sbucciare.</p>
+    ${gruppi.map((g) => `<h4>${NOMI_CATEGORIE[g.categoria] ?? esc(g.categoria)}</h4>
+      <div class="spesa">${g.voci.map((v) => `<label><input type="checkbox"><span>${esc(v.nome)}</span><strong>${quantita(v.g)}</strong></label>`).join('')}</div>`).join('')}
+    <div class="riga-pulsanti riga-pulsanti--fissa"><button class="btn btn--primario" value="">Chiudi</button></div>`, 'Lista della spesa');
+  if (scelta) await mostraSpesa(giornate, Number(scelta));
 }
 
 function htmlIntegratori(lista) {
@@ -104,7 +142,8 @@ function htmlConsigliGenerali() {
 }
 
 export function disegnaAlimentazione(contenitore) {
-  const profilo = leggi().profilo;
+  const dati = leggi();
+  const { profilo } = dati;
   if (!profilo?.completo) {
     contenitore.innerHTML = `
       <div class="card">
@@ -147,6 +186,7 @@ export function disegnaAlimentazione(contenitore) {
   }
 
   const giornate = generaGiornate(profilo, piano);
+  const segnati = pastiDiOggi(dati.impostazioni?.pastiOggi, oggiISO(), giornate.length);
   const avvisi = [...piano.avvisi, ...avvisiGiornate(giornate, piano)];
   const variazione = piano.variazioneSettimanaleKg;
   const perche = piano.perche;
@@ -175,9 +215,9 @@ export function disegnaAlimentazione(contenitore) {
     </div>
     ${avvisi.map((a) => `<p class="msg msg--avviso">${esc(a)}</p>`).join('')}
 
-    <div class="titolo-sezione"><h3>Giornate di esempio</h3><span class="chip">${giornate.length} giornate</span></div>
+    <div class="titolo-sezione"><h3>Cosa mangiare oggi</h3></div>
     <p class="campo__aiuto">Esempi per orientarti, non un menù obbligatorio: ogni alimento si può scambiare con uno dei sostituti proposti.</p>
-    ${giornate.map((g, i) => htmlGiornata(g, i === 0, profilo)).join('')}
+    ${giornate.length ? htmlGiornata(giornate, segnati, piano, profilo) : ''}
 
     ${htmlIntegratori(integratori(profilo, piano))}
 
@@ -192,4 +232,25 @@ export function disegnaAlimentazione(contenitore) {
       ${htmlConsigliGenerali()}
       ${htmlPerche([...perche.fibre, ...perche.acqua, 'salute.attivitaAerobica'])}
     </div>`;
+
+  // Cambiare giornata azzera le spunte: i pasti sono altri
+  const segna = (nuovi, fuoco) => {
+    aggiorna((d) => { d.impostazioni = { ...d.impostazioni, pastiOggi: nuovi }; });
+    disegnaAlimentazione(contenitore);
+    contenitore.querySelector(fuoco)?.focus({ preventScroll: true });
+  };
+  for (const b of contenitore.querySelectorAll('[data-giornata]')) {
+    b.addEventListener('click', () => {
+      const giornata = Number(b.dataset.giornata);
+      if (giornata !== segnati.giornata) segna({ ...segnati, giornata, fatti: [] }, `[data-giornata="${giornata}"]`);
+    });
+  }
+  for (const b of contenitore.querySelectorAll('[data-pasto]')) {
+    b.addEventListener('click', () => {
+      const i = Number(b.dataset.pasto);
+      const fatti = segnati.fatti.includes(i) ? segnati.fatti.filter((x) => x !== i) : [...segnati.fatti, i];
+      segna({ ...segnati, fatti }, `[data-pasto="${i}"]`);
+    });
+  }
+  contenitore.querySelector('[data-spesa]')?.addEventListener('click', () => mostraSpesa(giornate));
 }

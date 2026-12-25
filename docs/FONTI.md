@@ -1,6 +1,6 @@
 # FONTI.md — Regole numeriche e loro fonti
 
-> File generato automaticamente da `data/linee-guida.json` (versione 2.0, aggiornata il 2026-12-18) con `python tools/genera-fonti.py`. **Non modificarlo a mano.**
+> File generato automaticamente da `data/linee-guida.json` (versione 2.1, aggiornata il 2026-12-25) con `python tools/genera-fonti.py`. **Non modificarlo a mano.**
 
 Ogni numero che influenza scheda e dieta sta nella knowledge base `data/linee-guida.json`; il codice lo legge da lì (`js/regole.js`). La verifica sulle fonti originali è descritta in [verifica-fonti-v2.md](verifica-fonti-v2.md).
 
@@ -57,6 +57,8 @@ Legenda: ✅ verificato = scritto nella fonte · 🟡 scelta = l'app sceglie un 
 | `allenamento.analisiVideo.gomitoAvantiMassimo` | 25 | gradi di spostamento in avanti del braccio | analisi video del curl | 🔧 pratico | — | Nel curl classico il gomito resta vicino al fianco; se il braccio si alza in avanti di più di 25° lavora anche la spalla. Valore pratico dell'app, non scientifico. |
 | `allenamento.analisiVideo.rallentamentoFatica` | 0,3 | aumento della durata della salita (0,3 = +30%) tra prima e ultima ripetizione | analisi video del curl | 🔧 pratico | — | Quando le ultime salite durano molto più della prima, la serie è vicina al cedimento. Serve solo come informazione; il valore è pratico, non scientifico. |
 | `allenamento.analisiVideo.parametriTecnici` | fotogrammiAlSecondo: 15 · durataMassima: 90 · visibilitaMinima: 0,5 · finestraLisciatura: 5 · ampiezzaMinimaRipetizione: 40 · isteresi: 0,15 · margineFasi: 0,05 · fotogrammiConPersonaMinimi: 0,6 · rapportoSpalleFrontale: 0,5 · quotaErroriConsiglio: 0,3 | parametri del programma di analisi | analisi video | 🔧 pratico | — | Impostazioni tecniche dell'analisi: fotogrammi analizzati al secondo, durata massima del video in secondi, affidabilità minima dei punti (0-1), fotogrammi usati per togliere il tremolio, ampiezza minima in gradi per contare una ripetizione, quote per riconoscere salita/discesa, quota minima di fotogrammi con la persona, rapporto spalle/busto oltre il quale il video sembra girato di fronte, quota di ripetizioni sbagliate oltre la quale compare un consiglio. |
+| `allenamento.massimale` | divisore: 30 · ripetizioniMassime: 10 | formula di Epley: kg × (1 + ripetizioni / 30) | statistiche dei progressi (non decide la scheda) | ⚠️ debole | [mayhew2008](#mayhew2008) | Il massimale stimato (1RM) è il peso che potresti sollevare una volta sola, calcolato da una serie normale con la formula di Epley. Le formule sono più precise con meno di 10 ripetizioni, quindi le serie più lunghe non si contano. È una stima: se ti fermi con ripetizioni in riserva il massimale vero è più alto. Serve a vedere se migliori, non a provare quel peso. |
+| `allenamento.bilanciere` | pesiBarraKg: 20–15–10 · dischiKg: 25–20–15–10–5–2,5–1,25 | kg | calcolo dei dischi da mettere sul bilanciere | 🔧 pratico | — | Bilancieri e dischi che si trovano di solito in palestra: 20 kg è il bilanciere olimpico, 15 kg quello più leggero. |
 
 ## Nutrizione
 
@@ -80,6 +82,7 @@ Legenda: ✅ verificato = scritto nella fonte · 🟡 scelta = l'app sceglie un 
 | `nutrizione.kcalPerGrammo` | proteine: 4 · carboidrati: 4 · grassi: 9 · fibre: 2 | kcal per grammo | tutti i calcoli | ✅ verificato | [regUE1169](#regue1169) | Coefficienti di legge per le etichette (Reg. UE 1169/2011, Allegato XIV). |
 | `nutrizione.integratori.creatina` | mantenimentoG: 3–5 · caricoGPerKg: 0,3 · caricoGiorni: 5–7 · alternativaG: 3 · alternativaGiorni: 28 | g al giorno / giorni | adulti sani senza segnali di rischio | ✅ verificato | [issnCreatina2017](#issncreatina2017) | Creatina monoidrato 3-5 g al giorno. Fase di carico facoltativa: 0,3 g/kg al giorno (circa 5 g × 4) per 5-7 giorni; in alternativa 3 g al giorno per 28 giorni. Sicura anche a lungo termine nelle persone sane. |
 | `nutrizione.integratori.caffeina` | efficaceMgKg: 3–6 · propostaMgKg: 3 · minutiPrima: 60 · maxDoseSingolaMg: 200 · maxGiornoMg: 400 | mg/kg, minuti, mg | adulti sani, non in gravidanza | 🟡 scelta | [issnCaffeina2021](#issncaffeina2021), [efsa2015](#efsa2015) | Dosi efficaci 3-6 mg/kg circa 60 minuti prima (ISSN 2021). Per sicurezza l'app propone il minimo efficace (3 mg/kg), senza superare 200 mg per dose né 400 mg al giorno in tutto, caffè compreso (EFSA 2015). |
+| `nutrizione.andamentoPeso` | giorniMedia: 7 · giorniTendenza: 28 · giorniMinimi: 14 · misureMinime: 4 | giorni e numero di misure | lettura del peso corporeo nei Progressi | 🔧 pratico | — | Il peso cambia ogni giorno per acqua e cibo. L'app mostra la media degli ultimi 7 giorni e calcola la tendenza sulle ultime 4 settimane, solo se ci sono almeno 4 misure in 2 settimane. |
 
 ## Salute
 
@@ -122,6 +125,7 @@ Legenda: ✅ verificato = scritto nella fonte · 🟡 scelta = l'app sceglie un 
 - <a id="crea"></a>**crea** — CREA – Centro di ricerca Alimenti e Nutrizione. Tabelle di composizione degli alimenti. *CREA*, 2019. https://www.alimentinutrizione.it/tabelle-nutrizionali
 - <a id="schoenfeld2015durata"></a>**schoenfeld2015durata** — Schoenfeld BJ, Ogborn DI, Krieger JW. Effect of Repetition Duration During Resistance Training on Muscle Hypertrophy: A Systematic Review and Meta-Analysis. *Sports Med 45(4):577-585*, 2015. doi:10.1007/s40279-015-0304-0 
 - <a id="pallares2021"></a>**pallares2021** — Pallarés JG, Hernández-Belmonte A, Martínez-Cava A, Vetrovsky T, Steffl M, Courel-Ibáñez J. Effects of range of motion on resistance training adaptations: A systematic review and meta-analysis. *Scand J Med Sci Sports 31(10):1866-1881*, 2021. doi:10.1111/sms.14006 
+- <a id="mayhew2008"></a>**mayhew2008** — Mayhew JL et al.. Accuracy of prediction equations for determining one repetition maximum bench press in women before and after resistance training. *J Strength Cond Res 22(5):1570-1577*, 2008. https://pubmed.ncbi.nlm.nih.gov/18714230/
 
 ## Regole non numeriche (sicurezza)
 

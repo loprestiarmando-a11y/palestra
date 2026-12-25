@@ -33,3 +33,9 @@ test('formato minuti:secondi', () => {
   uguale(formattaTempo(5), '0:05');
   uguale(formattaTempo(180), '3:00');
 });
+
+test('−15 s toglie tempo ma non scende sotto zero', () => {
+  uguale(secondiRestanti(aggiungi(nuovoStato(60, T0), -15, T0), T0), 45);
+  uguale(secondiRestanti(aggiungi(nuovoStato(10, T0), -15, T0), T0), 0);
+  uguale(secondiRestanti(aggiungi(pausa(nuovoStato(10, T0), T0), -15, T0), T0), 0);
+});

@@ -1,5 +1,28 @@
 # Novità
 
+## Versione 3 — dicembre 2026
+
+- **Nuova schermata "Oggi"**, la prima che si apre: prossimo allenamento, giorni allenati della settimana, pasti e peso da registrare al volo.
+  La barra in basso passa a 5 voci (Oggi, Scheda, Diario, Cibo, Progressi); il Profilo è in alto a destra.
+- **Allenamento dal vivo** rifatto: un esercizio alla volta, tocchi ✓ e il recupero parte da solo. L'app mostra cosa hai fatto l'ultima volta e
+  l'obiettivo di ogni serie, calcola i dischi per lato del bilanciere, ricorda le tue note, permette di cambiare esercizio solo per oggi e di
+  aggiungere o togliere serie. Lo schermo resta acceso (se il telefono lo permette). Alla fine c'è un riepilogo con i record battuti.
+- **Progressi** ampliati: media del peso su 7 giorni e tendenza confrontata con il piano (con avviso se il peso scende troppo in fretta),
+  massimale stimato, record personali, calendario di 12 settimane, serie fatte per muscolo. Toccando i grafici si leggono i valori.
+- **Alimentazione**: scegli la giornata, spunti i pasti e vedi calorie e proteine mangiate; **lista della spesa** per 3, 5 o 7 giorni.
+- **Catalogo** degli 81 esercizi con ricerca, filtro per muscolo e "solo adatti a me".
+- **Timer** con −15 secondi; versione per **computer** con barra laterale e due colonne; finestre di conferma più chiare.
+- Più veloce con poco segnale; i file dell'analisi video non si riscaricano a ogni aggiornamento.
+- Nuove regole nella knowledge base: `allenamento.massimale` (Epley; fonte Mayhew 2008, segnata "debole" perché il testo completo non è stato letto),
+  `allenamento.bilanciere` e `nutrizione.andamentoPeso` (dati pratici).
+
+### Corretti
+- Alcune sezioni si aprivano con il titolo nascosto sotto l'intestazione.
+- Premere "+15 s" o "Pausa" appena finito il recupero causava un errore.
+- Dopo aver sostituito un esercizio, le serie settimanali per muscolo non venivano ricalcolate.
+- Dati salvati illeggibili venivano sovrascritti al salvataggio successivo: ora se ne tiene una copia.
+- Se il salvataggio falliva (memoria piena) l'app non lo diceva.
+
 ## Versione 2.2 — dicembre 2026
 
 - **Nuova sezione "Video"** (barra in basso): carichi il video di una serie di **curl per bicipiti** girato di lato e l'app
