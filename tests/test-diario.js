@@ -1,5 +1,5 @@
 import { test, vero, uguale } from './mini-test.js';
-import { suggerimento, caricoSuccessivo, incrementoPer, prossimoGiorno, nuovaSeduta, storicoEsercizio, obiettivoSerie, serieSospetta } from '../js/progressione.js';
+import { suggerimento, caricoSuccessivo, incrementoPer, prossimoGiorno, nuovaSeduta, storicoEsercizio, obiettivoSerie, serieSospetta, serveRiscaldamento, serieRiscaldamento } from '../js/progressione.js';
 import { esercizio } from '../js/data/esercizi.js';
 
 // Voce di scheda di esempio: panca con manubri 3 × 8–12, RIR 2
@@ -137,4 +137,19 @@ test('errori di battitura: 425 kg o 100 ripetizioni sono sospetti, un aumento no
   vero(serieSospetta(diario, panca, { kg: 40, rip: 100 }));
   uguale(serieSospetta(diario, panca, { kg: 45, rip: 12 }), null);
   uguale(serieSospetta([], panca, { kg: 60, rip: 10 }), null);
+});
+
+test('riscaldamento: 40% e 80% del peso, arrotondati e mai sotto il bilanciere', () => {
+  uguale(serieRiscaldamento('panca_piana_bil', 100, 20), [{ kg: 40, rip: 6 }, { kg: 80, rip: 6 }]);
+  uguale(serieRiscaldamento('panca_piana_bil', 30, 20).map((s) => s.kg), [20, 25]);
+  uguale(serieRiscaldamento('panca_piana_bil', 20, 20), []); // solo il bilanciere: niente di più leggero
+  for (const kg of [1, 2, 7.5, 22, 60]) vero(serieRiscaldamento('panca_piana_man', kg).every((s) => s.kg > 0 && s.kg < kg));
+});
+
+test('riscaldamento solo per il primo esercizio di ogni gruppo muscolare, e solo con i pesi', () => {
+  const seduta = ['panca_piana_man', 'panca_piana_bil', 'squat_bil', 'plank'].map((id) => ({ id, unita: id === 'plank' ? 'secondi' : 'ripetizioni' }));
+  uguale(seduta.map((x, i) => serveRiscaldamento(seduta, i)), [true, false, true, false]);
+  uguale(serveRiscaldamento([{ id: 'piegamenti' }], 0), false);
+  uguale(serveRiscaldamento([{ id: 'squat_bil' }, { id: 'stacco_bil' }], 1), true); // femorali solo di aiuto nello squat
+  uguale(serveRiscaldamento([{ id: 'rematore_bil' }, { id: 'curl_bil' }], 1), false);
 });

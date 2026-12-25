@@ -1,5 +1,11 @@
 # Novità
 
+## Versione 3.2 — dicembre 2026
+
+- **Riscaldamento**: prima del primo esercizio di ogni gruppo muscolare l'app propone due serie leggere (40% e 80% del peso, 6 ripetizioni),
+  con chili e dischi già calcolati. Fonti lette per intero: Ribeiro 2020 e Iversen 2021; regola segnata "debole" perché lo studio
+  riguarda 40 uomini allenati e due esercizi.
+
 ## Versione 3.1 — dicembre 2026
 
 Correzioni nate da una revisione critica della versione 3.

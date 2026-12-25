@@ -1,5 +1,5 @@
 {
-  "versione": "2.1",
+  "versione": "2.2",
   "aggiornato": "2026-12-25",
   "nota": "Knowledge base dell'app: OGNI numero che influenza scheda e dieta sta qui. affidabilita: verificato = scritto nella fonte (testo letto); scelta = l'app sceglie un punto dentro quanto dice la fonte; debole = evidenza debole o non verificata sul testo originale; pratico = dato pratico, non scientifico.",
   "fonti": {
@@ -241,6 +241,22 @@
       "anno": 2008,
       "rivista": "J Strength Cond Res 22(5):1570-1577",
       "link": "https://pubmed.ncbi.nlm.nih.gov/18714230/"
+    },
+    "ribeiro2020": {
+      "titolo": "The Role of Specific Warm-up during Bench Press and Squat Exercises: A Novel Approach",
+      "autori": "Ribeiro B et al.",
+      "anno": 2020,
+      "rivista": "Int J Environ Res Public Health 17(18):6882",
+      "doi": "10.3390/ijerph17186882",
+      "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7558980/"
+    },
+    "iversen2021": {
+      "titolo": "No Time to Lift? Designing Time-Efficient Training Programs for Strength and Hypertrophy: A Narrative Review",
+      "autori": "Iversen VM et al.",
+      "anno": 2021,
+      "rivista": "Sports Med 51(10):2079-2095",
+      "doi": "10.1007/s40279-021-01490-1",
+      "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8449772/"
     }
   },
   "regole": [
@@ -791,7 +807,7 @@
       "siApplicaA": "stima della durata",
       "fonti": [],
       "affidabilita": "pratico",
-      "spiegazione": "Stima del tempo di riscaldamento."
+      "spiegazione": "Stima del tempo per le serie leggere di riscaldamento, con le loro pause."
     },
     {
       "id": "allenamento.muscoliAccessori",
@@ -1253,6 +1269,36 @@
       "fonti": [],
       "affidabilita": "pratico",
       "spiegazione": "Bilancieri e dischi che si trovano di solito in palestra: 20 kg è il bilanciere olimpico, 15 kg quello più leggero."
+    },
+    {
+      "id": "allenamento.riscaldamento.serie",
+      "valore": {
+        "frazioniDelCarico": [
+          0.4,
+          0.8
+        ],
+        "ripetizioni": 6,
+        "pausaSecondi": 60
+      },
+      "unita": "frazione del peso di lavoro, ripetizioni, secondi",
+      "siApplicaA": "esercizi con i pesi",
+      "fonti": [
+        "ribeiro2020",
+        "iversen2021"
+      ],
+      "affidabilita": "debole",
+      "spiegazione": "Prima delle serie vere si fanno 2 serie leggere dello stesso esercizio: 6 ripetizioni con il 40% del peso di oggi e, dopo 1 minuto, 6 con l'80%. È il riscaldamento progressivo provato da Ribeiro (2020) su panca e squat; la sola serie al 40% era la meno efficace. Limiti: 40 uomini già allenati di 19-30 anni e solo due esercizi, qui estesi agli altri; nello studio si riposava 3 minuti prima delle serie vere, qui si usa il recupero dell'esercizio. Un altro studio, citato da Iversen (2021), non ha trovato vantaggi sul numero di ripetizioni. Che il riscaldamento prevenga gli infortuni non è dimostrato: la revisione citata da Iversen non ha trovato studi sul tema. Se una zona ti fa male, fermati."
+    },
+    {
+      "id": "allenamento.riscaldamento.quando",
+      "valore": "primo esercizio per ogni gruppo muscolare",
+      "unita": "esercizi con serie leggere",
+      "siApplicaA": "esercizi con i pesi",
+      "fonti": [
+        "iversen2021"
+      ],
+      "affidabilita": "scelta",
+      "spiegazione": "Per non allungare la seduta, le serie leggere si fanno solo nel primo esercizio di ogni gruppo muscolare. Scelta dell'app: per gli esercizi che muovono una sola articolazione (es. curl) basta che il muscolo abbia già aiutato in un esercizio precedente; per quelli più impegnativi (es. stacco) no. Servono soprattutto con carichi pesanti. Cyclette o corsa prima dei pesi non sono necessarie se hai poco tempo. Lo stretching statico lungo riduce per un po' la forza: meglio non farlo prima dei pesi."
     },
     {
       "id": "nutrizione.andamentoPeso",

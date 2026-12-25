@@ -6,12 +6,13 @@ import { leggi, aggiorna } from './storage.js';
 import { esc, kg, dataIT, oggiISO, avviso, conferma, finestra, nomeGiorno, numeroDaTesto, num } from './util.js';
 import { REGOLE } from './regole.js';
 import { esercizio, attrezzoDiCarico } from './data/esercizi.js';
-import { suggerimento, storicoEsercizio, obiettivoSerie, nuovaSeduta, serieSospetta } from './progressione.js';
+import { suggerimento, storicoEsercizio, obiettivoSerie, nuovaSeduta, serieSospetta, serveRiscaldamento, serieRiscaldamento } from './progressione.js';
 import { sostituti, parametri } from './motore-scheda.js';
 import { serieFatte, riassuntoSeduta, recordBattuti, dischiPerLato } from './statistiche.js';
 import { bloccoSicurezza } from './sicurezza.js';
 import { avviaTimer, fermaTimer } from './timer.js';
 import { htmlEsecuzione } from './catalogo.js';
+import { htmlPerche } from './perche.js';
 import { ICONE } from './icone.js';
 
 // Oltre questo tempo la seduta è stata quasi certamente dimenticata aperta: la durata non si registra.
@@ -122,6 +123,35 @@ function htmlDischi(x, e, barra) {
   return `<span><strong>Dischi per lato:</strong> ${testo}</span>`;
 }
 
+/** Le serie leggere da fare prima; si aggiornano mentre si scrivono i chili. */
+function htmlSerieLeggere(x, barra) {
+  const { frazioniDelCarico, ripetizioni, pausaSecondi } = REGOLE.allenamento.riscaldamento.serie;
+  const peso = x.serie[0].kg;
+  if (!peso) {
+    return `<p>${frazioniDelCarico.map((f) => `${ripetizioni} ripetizioni (${num(f * 100)}%)`).join(' e poi ')} con una parte del peso che userai. Scrivi i chili e te li calcolo.</p>`;
+  }
+  const leggere = serieRiscaldamento(x.id, peso, barra);
+  if (!leggere.length) return '<p>Il peso è già leggero: parti dalla prima serie, con calma.</p>';
+  const bilanciere = attrezzoDiCarico(esercizio(x.id)) === 'bilanciere';
+  return `<ul>${leggere.map((s) => {
+    const dischi = bilanciere ? dischiPerLato(s.kg, barra)?.dischi : null;
+    return `<li><strong>${kg(s.kg)} kg × ${s.rip}</strong>${dischi ? ` <span class="campo__aiuto">${dischi.length ? `${dischi.map(kg).join(' + ')} per lato` : 'solo il bilanciere'}</span>` : ''}</li>`;
+  }).join('')}</ul>
+    <p class="campo__aiuto">${leggere.length > 1 ? `${pausaSecondi} s di pausa tra l'una e l'altra, poi` : 'Poi'} riposa ${x.recupero} s e inizia. Non vanno segnate.</p>`;
+}
+
+/** Riscaldamento: si vede finché non si è spuntata la prima serie (e mai quando si corregge un allenamento passato). */
+function htmlRiscaldamento(bozza, i, barra) {
+  const x = bozza.esercizi[i];
+  if (bozza.modificaId || x.serie.some(finita) || !serveRiscaldamento(bozza.esercizi, i)) return '';
+  return `
+    <div class="msg msg--neutro riscaldamento">
+      <strong>Prima scaldati</strong>
+      <div data-riscaldamento>${htmlSerieLeggere(x, barra)}</div>
+      ${htmlPerche(['allenamento.riscaldamento.serie', 'allenamento.riscaldamento.quando'])}
+    </div>`;
+}
+
 function htmlSerie(x, r, is, diario, scarico) {
   const secondi = x.unita === 'secondi';
   return `
@@ -200,6 +230,7 @@ function htmlEsercizioAttivo(bozza, i, dati) {
       ${ultima ? `<p class="campo__aiuto"><strong>L'ultima volta</strong> (${dataIT(ultima.data).slice(0, 5)}): ${esc(testoSerie(ultima))}</p>` : ''}
       ${nota ? `<p class="campo__aiuto"><strong>La tua nota:</strong> ${esc(nota)}</p>` : ''}
 
+      ${htmlRiscaldamento(bozza, i, barra)}
       <div class="serie ${secondi ? 'serie--secondi' : ''}">
         <div class="serie-intestazione"><span>Serie</span>${secondi ? '' : '<span>kg</span>'}<span>${secondi ? 'Secondi' : 'Ripet.'}</span><span>Fatta</span></div>
         ${x.serie.map((r, is) => htmlSerie(x, r, is, diario, bozza.scarico)).join('')}
@@ -281,7 +312,10 @@ function collega(contenitore, bozza, i, alTermine) {
   };
   const aggiornaDischi = () => {
     const el = contenitore.querySelector('[data-dischi]');
-    if (el) el.innerHTML = htmlDischi(x, esercizio(x.id), Number(contenitore.querySelector('[data-barra]').value));
+    const barra = Number(contenitore.querySelector('[data-barra]')?.value ?? 0);
+    if (el) el.innerHTML = htmlDischi(x, esercizio(x.id), barra);
+    const leggere = contenitore.querySelector('[data-riscaldamento]');
+    if (leggere) leggere.innerHTML = htmlSerieLeggere(x, barra);
   };
 
   // Durante la scrittura si salva senza ridisegnare (altrimenti la tastiera del telefono si chiuderebbe).

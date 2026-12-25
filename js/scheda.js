@@ -190,7 +190,8 @@ export function disegnaScheda(contenitore) {
           <span class="chip">${ICONE.lista}${esercizi.length} esercizi</span>
           <span class="chip">${ICONE.serie}${esercizi.reduce((t, x) => t + x.serie, 0)} serie</span>
         </div>
-        <p class="campo__aiuto">Riscaldamento compreso. Tocca un esercizio per vedere come si fa.</p>
+        <p class="campo__aiuto">Riscaldamento compreso: durante l'allenamento trovi le serie leggere da fare prima. Tocca un esercizio per vedere come si fa.</p>
+        ${htmlPerche(['allenamento.riscaldamento.serie', 'allenamento.riscaldamento.quando'], 'Come ci si scalda e perché')}
         ${esercizi.map((x, ie) => htmlEsercizio(x, ig, ie, profilo)).join('')}
       </section>`;
     }).join('')}

@@ -129,6 +129,33 @@ export function serieSospetta(diario, voce, { kg, rip }) {
   return null;
 }
 
+const W = REGOLE.allenamento.riscaldamento.serie;
+
+/** Serve scaldarsi? Solo con i pesi, e solo se il muscolo principale non ha già lavorato negli esercizi prima. */
+export function serveRiscaldamento(esercizi, indice) {
+  const e = esercizio(esercizi[indice].id);
+  if (!e || !attrezzoDiCarico(e) || esercizi[indice].unita === 'secondi') return false;
+  const giaCaldi = esercizi.slice(0, indice).flatMap((x) => {
+    const prima = esercizio(x.id);
+    if (!prima) return [];
+    // per un esercizio impegnativo (es. stacco dopo lo squat) aver solo "aiutato" prima non basta
+    return e.tipo === 'multi' ? prima.primari : [...prima.primari, ...prima.secondari];
+  });
+  return !giaCaldi.includes(e.primari[0]);
+}
+
+/**
+ * Serie leggere prima di quelle vere, con chili che si possono davvero caricare.
+ * Con pesi già molto bassi può restarne una sola o nessuna (non esiste un carico più leggero).
+ */
+export function serieRiscaldamento(idEsercizio, kg, barra = 0) {
+  const attrezzo = attrezzoDiCarico(esercizio(idEsercizio));
+  const passo = P.passoMinimoKg[attrezzo] ?? 1;
+  const minimo = attrezzo === 'bilanciere' ? barra : passo;
+  const pesi = W.frazioniDelCarico.map((f) => Math.max(minimo, Math.round((kg * f) / passo) * passo));
+  return [...new Set(pesi)].filter((p) => p < kg).map((p) => ({ kg: p, rip: W.ripetizioni }));
+}
+
 /** Indice del giorno di scheda da proporre: quello dopo l'ultimo allenamento registrato. */
 export function prossimoGiorno(diario, numeroGiorni) {
   if (!diario.length || !numeroGiorni) return 0;

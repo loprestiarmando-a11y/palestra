@@ -92,4 +92,8 @@ Alla fine di ogni fase: commit git e `[x]` qui sotto.
 ## Fase 18 — Correzioni dopo la revisione critica  [x]
 - Blocco medico nel Diario, aggiornamenti senza file mescolati, allenamenti correggibili, scarico e progressione, cibi esclusi, importazione sicura (elenco completo in `CHANGELOG.md`).
 - **Verifica:** test verdi; provati nel browser i casi segnalati dal revisore; aggiornamento con segnale debole e senza rete.
-- **Restano fuori:** indicazioni sul riscaldamento (serve prima una fonte verificata); prova su telefoni veri.
+- **Resta fuori:** prova su telefoni veri.
+
+## Fase 19 — Riscaldamento  [x]
+- Serie leggere prima del primo esercizio di ogni gruppo muscolare, con fonti lette per intero (Ribeiro 2020, Iversen 2021).
+- **Verifica:** test verdi; in vista telefono i chili si aggiornano mentre si scrive e il riquadro sparisce dopo la prima ✓.

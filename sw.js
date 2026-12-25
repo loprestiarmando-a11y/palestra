@@ -8,7 +8,7 @@
 // Il telefono capisce che c'è una versione nuova da IMPRONTA: dopo ogni modifica lancia  python tools/aggiorna-versione.py
 // Se aggiungi un file all'app, aggiungilo anche a FILE (i test controllano entrambe le cose).
 
-const IMPRONTA = 'c01b091e88bc';
+const IMPRONTA = 'c8921a06835c';
 const CACHE = `palestra-${IMPRONTA}`;
 // I file di MediaPipe (vendor/mediapipe, ~15 MB) NON sono in elenco: si scaricano solo se usi l'Analisi video.
 // Stanno in una cache a parte, che resta quando esce una versione nuova dell'app: così non si riscaricano.

@@ -687,6 +687,10 @@ body.con-timer .toast { bottom: calc(var(--altezza-barra) + env(safe-area-inset-
 [data-elenco] .chip { white-space: normal; }
 [data-elenco] .esercizio:first-child { border-top: 0; }
 
+/* serie leggere prima di quelle vere */
+.riscaldamento ul { margin: var(--spazio-s) 0; padding-left: 20px; }
+.riscaldamento p { margin: var(--spazio-s) 0 0; }
+
 /* esercizi a tempo (plank): niente colonna dei chili */
 .serie--secondi > div { grid-template-columns: 32px minmax(0, 1fr) 48px; }
 /* a fine esercizio: resta visibile sopra il timer e la barra in basso */
