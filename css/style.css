@@ -303,6 +303,7 @@ fieldset { border: 0; padding: 0; margin: 0 0 var(--spazio-m); }
   left: 50%;
   bottom: calc(var(--altezza-barra) + env(safe-area-inset-bottom) + var(--spazio-m));
   transform: translateX(-50%) translateY(20px);
+  width: max-content;
   max-width: calc(100% - 2 * var(--spazio-m));
   padding: 10px var(--spazio-m);
   background: var(--colore-superficie-3);
