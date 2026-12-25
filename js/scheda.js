@@ -159,7 +159,7 @@ export function disegnaScheda(contenitore) {
   contenitore.innerHTML = `
     ${motoreVecchio || profiloCambiato ? `<div class="msg msg--avviso">
         ${motoreVecchio
-          ? 'L\'app è stata aggiornata con regole nuove (versione 2, basate sulla posizione ACSM 2026 e sulle linee guida ISSN e OMS).'
+          ? 'L\'app ora sceglie meglio gli esercizi: se hai pesi o macchine, come principali usa quelli a cui puoi aggiungere carico un po\' alla volta. Il diario resta.'
           : 'Hai modificato il profilo dopo aver creato questa scheda.'}
         <div class="riga-pulsanti"><button type="button" class="btn btn--primario" data-azione="rigenera-subito">Aggiorna la scheda</button></div></div>` : ''}
     ${htmlProssimo(scheda, dati, scarico)}

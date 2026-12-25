@@ -1,7 +1,7 @@
 import { test, uguale, vero, circa } from './mini-test.js';
 import {
   lunediDi, spostaData, massimaleStimato, riassuntoSeduta, recordPersonali, recordBattuti, massimalePerSeduta, settimanaCorrente,
-  settimaneDiFila, calendario, volumeFatto, mediaMobile, tendenzaPeso, dischiPerLato,
+  settimaneDiFila, calendario, volumeFatto, mediaMobile, tendenzaPeso, dischiPerLato, pesoDaAggiornare,
 } from '../js/statistiche.js';
 
 const s = (data, id, serie, extra = {}) => ({ data, esercizi: [{ id, serie: serie.map(([kg, rip]) => ({ kg, rip })), ...extra }] });
@@ -87,4 +87,12 @@ test('dischi per lato', () => {
   uguale(dischiPerLato(20, 20), { dischi: [], resto: 0 });
   uguale(dischiPerLato(61, 20).resto, 0.5);
   uguale(dischiPerLato(15, 20), null);
+});
+
+test('peso da aggiornare nel piano: solo da 2 kg di differenza, con misure recenti e più nuove del profilo', () => {
+  const pesi = [{ data: '2026-01-20', kg: 80.5 }, { data: '2026-01-22', kg: 80.3 }];
+  uguale(pesoDaAggiornare({ peso: 78 }, pesi, '2026-01-23'), 80.4);
+  uguale(pesoDaAggiornare({ peso: 79 }, pesi, '2026-01-23'), null);
+  uguale(pesoDaAggiornare({ peso: 78 }, pesi, '2026-04-01'), null);
+  uguale(pesoDaAggiornare({ peso: 78, aggiornatoIl: '2026-01-23T08:00:00Z' }, pesi, '2026-01-23'), null);
 });

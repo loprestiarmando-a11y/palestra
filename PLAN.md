@@ -88,3 +88,8 @@ Alla fine di ogni fase: commit git e `[x]` qui sotto.
 ## Fase 17 — Versione 3: Oggi, allenamento dal vivo, progressi  [x]
 - Schermata iniziale, allenamento un esercizio alla volta, statistiche e record, pasti da spuntare e lista della spesa, catalogo esercizi, versione per computer.
 - **Verifica:** test verdi; allenamento completo da "Inizia" al riepilogo in vista telefono; nessuno scorrimento orizzontale a 320, 375 e 768 px; l'app si apre senza internet.
+
+## Fase 18 — Correzioni dopo la revisione critica  [x]
+- Blocco medico nel Diario, aggiornamenti senza file mescolati, allenamenti correggibili, scarico e progressione, cibi esclusi, importazione sicura (elenco completo in `CHANGELOG.md`).
+- **Verifica:** test verdi; provati nel browser i casi segnalati dal revisore; aggiornamento con segnale debole e senza rete.
+- **Restano fuori:** indicazioni sul riscaldamento (serve prima una fonte verificata); prova su telefoni veri.

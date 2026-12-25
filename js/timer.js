@@ -46,11 +46,14 @@ export function aggiungi(stato, secondi, ora = Date.now()) {
 let stato = null;
 let intervallo = null;
 let audio = null;
+let finitoAlle = null;   // quando è finito il recupero: il riquadro resta e conta il tempo in più
+let alTermine = null;    // cosa fare alla fine (usato per contare i secondi del plank)
 
 function salvaStato() {
   aggiorna((d) => {
     d.impostazioni = { ...d.impostazioni };
-    if (stato) d.impostazioni.timer = stato;
+    // il conto di una posizione (plank) non si riprende dopo una ricarica: non saprebbe più quale serie segnare
+    if (stato && !alTermine) d.impostazioni.timer = stato;
     else delete d.impostazioni.timer;
   });
 }
@@ -94,6 +97,11 @@ function barra() {
 
 function aggiornaVista() {
   const el = barra();
+  el.classList.toggle('timer--finito', !stato && Boolean(finitoAlle));
+  if (!stato && finitoAlle) {
+    el.querySelector('.timer__tempo').textContent = `Recupero finito · +${formattaTempo((Date.now() - finitoAlle) / 1000)}`;
+    return;
+  }
   if (!stato) {
     el.hidden = true;
     document.body.classList.remove('con-timer');
@@ -110,7 +118,6 @@ function aggiornaVista() {
     pulsantePausa.innerHTML = stato.inPausa ? ICONE.play : ICONE.pausa;
   }
   el.querySelector('.timer__progresso > span').style.width = `${Math.min(100, (100 * restanti) / (stato.totale || 1))}%`;
-  el.classList.toggle('timer--finito', restanti === 0);
   if (restanti === 0 && !stato.inPausa) fine();
 }
 
@@ -132,21 +139,28 @@ function suona() {
 }
 
 function fine() {
-  clearInterval(intervallo);
-  intervallo = null;
   suona();
   // vibrazione: funziona su Android; su iPhone il browser non la permette
   try { navigator.vibrate?.([300, 150, 300, 150, 500]); } catch { /* niente */ }
-  barra().querySelector('.timer__tempo').textContent = 'Recupero finito!';
+  const azione = alTermine;
+  finitoAlle = stato.fine;
   stato = null;
+  alTermine = null;
   salvaStato();
-  setTimeout(() => { if (!stato) aggiornaVista(); }, 4000);
+  if (azione) {
+    ferma();
+    azione();
+    return;
+  }
+  aggiornaVista();
 }
 
 function ferma() {
   clearInterval(intervallo);
   intervallo = null;
   stato = null;
+  finitoAlle = null;
+  alTermine = null;
   salvaStato();
   aggiornaVista();
 }
@@ -159,16 +173,21 @@ function avviaGiro() {
 
 /** Ferma il timer (chiamato quando l'allenamento finisce o viene annullato). */
 export function fermaTimer() {
-  if (stato) ferma();
+  if (stato || finitoAlle) ferma();
 }
 
-/** Avvia il timer (chiamato dal diario quando si spunta una serie). */
-export function avviaTimer(secondi) {
+/**
+ * Avvia il timer (chiamato dal diario quando si spunta una serie).
+ * Con "azione" il conto alla rovescia non è un recupero: alla fine si esegue l'azione (es. segnare il plank).
+ */
+export function avviaTimer(secondi, azione = null) {
   // il suono va "sbloccato" durante un tocco dell'utente (regola dei browser)
   try {
     audio = audio ?? new (window.AudioContext || window.webkitAudioContext)();
     audio.resume?.();
   } catch { audio = null; }
+  finitoAlle = null;
+  alTermine = azione;
   stato = nuovoStato(secondi);
   salvaStato();
   avviaGiro();

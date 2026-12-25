@@ -1,5 +1,36 @@
 # Novità
 
+## Versione 3.1 — dicembre 2026
+
+Correzioni nate da una revisione critica della versione 3.
+
+### Sicurezza
+- Il **blocco medico vale anche nel Diario**: prima si poteva iniziare un allenamento da lì. Lo storico resta leggibile.
+- Se segnali un dolore dopo aver creato la scheda, prima di allenarti va aggiornata.
+
+### Dati che non si perdono
+- **Aggiornamenti tutto-o-niente**: con poco segnale l'app poteva mescolare file vecchi e nuovi e restare vuota. Se non parte, ora lo dice e propone "Ricarica".
+- **Allenamenti correggibili** dallo storico, data compresa; conferma sui numeri improbabili (425 kg invece di 42,5).
+- **Importazione**: i file vuoti o danneggiati vengono rifiutati, si vede cosa contiene il file e si può tornare indietro.
+- Avviso in Oggi se i dati salvati si sono rovinati, con la copia da scaricare.
+- Le modifiche al profilo valgono solo dopo "Salva profilo".
+
+### Allenamento
+- Le **settimane di scarico** non dicono più "aumenta" e non falsano i consigli successivi.
+- Conta solo ✓: le serie scritte ma non spuntate vengono chieste al salvataggio; se mancano i kg l'app li chiede (niente più "0 kg").
+- A fine esercizio il pulsante per il prossimo è subito sotto le serie; il resto è in "Altro".
+- Plank ed esercizi a tempo: niente kg, conto alla rovescia che segna la serie da solo.
+- Il recupero finito resta visibile con il tempo in più. Un allenamento rimasto aperto si può salvare, continuare o eliminare.
+- Chi ha i pesi non riceve più elastici o corpo libero come **esercizio principale** (le schede esistenti vanno aggiornate con il pulsante).
+
+### Cibo
+- **Cibi esclusi**: capisce gruppi ("pesce", "latticini"), singolare e plurale, e mostra subito cosa toglie e cosa non riconosce.
+- Se il peso medio si allontana di 2 kg da quello del profilo, propone di ricalcolare il piano (`nutrizione.aggiornaPeso`, dato pratico).
+- Le spunte della lista della spesa restano.
+
+### Altro
+- Guida "Mettila nella schermata Home"; sul telefono il backup si può condividere.
+
 ## Versione 3 — dicembre 2026
 
 - **Nuova schermata "Oggi"**, la prima che si apre: prossimo allenamento, giorni allenati della settimana, pasti e peso da registrare al volo.

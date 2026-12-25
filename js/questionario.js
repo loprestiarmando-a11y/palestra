@@ -3,6 +3,7 @@
 
 import { leggi, aggiorna } from './storage.js';
 import { esc, avviso } from './util.js';
+import { riconosciEsclusi } from './nutrizione.js';
 import { domandeSalutePer, bloccoSicurezza, eMinorenne, DOMANDE_BLOCCANTI } from './sicurezza.js';
 
 export { domandeSalutePer, bloccoSicurezza, eMinorenne, DOMANDE_BLOCCANTI };
@@ -188,6 +189,13 @@ function htmlAvvisi(p) {
   return avvisiSalute(p).map((a) => `<p class="msg ${a.medico ? 'msg--errore' : 'msg--avviso'}" role="alert">${esc(a.testo)}</p>`).join('');
 }
 
+/** Dice subito cosa verrà tolto dai menù e quali parole l'app non conosce. */
+function htmlEsclusi(elenco) {
+  const { trovati, ignoti } = riconosciEsclusi(elenco);
+  return trovati.map((t) => `<span class="campo__aiuto">✓ <strong>${esc(t.testo)}</strong>: tolgo ${esc(t.nomi.join(', '))}</span>`).join('')
+    + (ignoti.length ? `<span class="errore-campo">Non trovo: ${esc(ignoti.join(', '))}. Non è nei menù dell'app, oppure prova con un'altra parola.</span>` : '');
+}
+
 function htmlPasso(id, p) {
   const op = (arr) => arr.map((n) => ({ id: n, nome: String(n) }));
   switch (id) {
@@ -233,7 +241,8 @@ function htmlPasso(id, p) {
         + `<div class="campo">
              <label for="q-esclusi">Cibi che non vuoi mangiare</label>
              <input id="q-esclusi" name="esclusi" type="text" placeholder="es. funghi, tonno" value="${esc((p.esclusi ?? []).join(', '))}">
-             <span class="campo__aiuto">Separali con una virgola.</span>
+             <span class="campo__aiuto">Separali con una virgola. Vanno bene anche i gruppi: carne, pesce, latticini, formaggi…</span>
+             <div data-esclusi role="status">${htmlEsclusi(p.esclusi ?? [])}</div>
            </div>`
         + gruppo('pasti', 'Quanti pasti al giorno preferisci?', `<div class="scelte--riga">${scelteRadio('pasti', op(PASTI), p.pasti)}</div>`);
     case 'riepilogo':
@@ -339,25 +348,59 @@ function mostraErrori(form, errori) {
   primo?.closest('.campo, fieldset')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
+/**
+ * Salva le risposte date finora. Se si sta modificando un profilo già completo si scrive a parte (bozzaProfilo):
+ * il profilo vero, e quindi scheda e piano, cambiano solo con "Salva profilo".
+ */
 function salvaBozza(p) {
-  aggiorna((d) => { d.profilo = p; });
+  aggiorna((d) => {
+    if (d.profilo?.completo) d.impostazioni = { ...d.impostazioni, bozzaProfilo: p };
+    else d.profilo = p;
+  });
+}
+
+function salvaProfilo(p) {
+  aggiorna((d) => {
+    d.profilo = p;
+    d.impostazioni = { ...d.impostazioni };
+    delete d.impostazioni.bozzaProfilo;
+  });
+}
+
+function scartaModifiche() {
+  aggiorna((d) => { d.impostazioni = { ...d.impostazioni }; delete d.impostazioni.bozzaProfilo; });
+  inModifica = false;
+  passoAttuale = 0;
 }
 
 /** Disegna la sezione Profilo. */
 export function disegnaQuestionario(contenitore, alSalvataggio) {
   const dati = leggi();
-  const p = { ...profiloIniziale(), ...(dati.profilo ?? {}) };
+  const bozza = dati.profilo?.completo ? dati.impostazioni?.bozzaProfilo : null;
+  if (!dati.profilo?.completo) inModifica = false; // es. dopo aver cancellato i dati
+  const p = { ...profiloIniziale(), ...(dati.profilo ?? {}), ...(inModifica ? bozza : null) };
 
   if (p.completo && !inModifica) {
     contenitore.innerHTML = `
+      ${bozza ? `<div class="msg msg--avviso">
+        <p>Hai delle modifiche al profilo non ancora salvate: per ora valgono le risposte qui sotto.</p>
+        <div class="riga-pulsanti"><button type="button" class="btn btn--primario" data-azione="modifica">Riprendi</button>
+          <button type="button" class="btn" data-azione="scarta">Scarta</button></div></div>` : ''}
       ${htmlRiepilogo(p)}
       <div class="riga-pulsanti">
         <button type="button" class="btn" data-azione="modifica">Modifica profilo</button>
         <a class="btn btn--primario" href="#scheda">Vai alla scheda</a>
       </div>`;
-    contenitore.querySelector('[data-azione="modifica"]').addEventListener('click', () => {
-      inModifica = true;
-      passoAttuale = 0;
+    for (const b of contenitore.querySelectorAll('[data-azione="modifica"]')) {
+      b.addEventListener('click', () => {
+        inModifica = true;
+        passoAttuale = 0;
+        disegnaQuestionario(contenitore, alSalvataggio);
+        window.scrollTo(0, 0);
+      });
+    }
+    contenitore.querySelector('[data-azione="scarta"]')?.addEventListener('click', () => {
+      scartaModifiche();
       disegnaQuestionario(contenitore, alSalvataggio);
     });
     return;
@@ -384,6 +427,7 @@ export function disegnaQuestionario(contenitore, alSalvataggio) {
         ${passoAttuale > 0 ? '<button type="button" class="btn" data-azione="indietro">Indietro</button>' : ''}
         <button type="submit" class="btn btn--primario">${ultimo ? 'Salva profilo' : 'Avanti'}</button>
       </div>
+      ${inModifica ? '<button type="button" class="btn btn--blocco" data-azione="scarta" style="margin-top:8px">Lascia tutto com\'era</button>' : ''}
     </form>`;
 
   const form = contenitore.querySelector('form');
@@ -405,6 +449,17 @@ export function disegnaQuestionario(contenitore, alSalvataggio) {
       form.querySelector('[data-avvisi]').innerHTML = htmlAvvisi(leggiForm(form, 'salute', p));
     });
   }
+
+  if (passo.id === 'alimentazione') {
+    form.elements.esclusi.addEventListener('input', (ev) => {
+      form.querySelector('[data-esclusi]').innerHTML = htmlEsclusi(elencoDaTesto(ev.target.value));
+    });
+  }
+  form.querySelector('[data-azione="scarta"]')?.addEventListener('click', () => {
+    scartaModifiche();
+    disegnaQuestionario(contenitore, alSalvataggio);
+    window.scrollTo(0, 0);
+  });
 
   form.querySelector('[data-azione="indietro"]')?.addEventListener('click', () => {
     salvaBozza(leggiForm(form, passo.id, p));
@@ -430,7 +485,7 @@ export function disegnaQuestionario(contenitore, alSalvataggio) {
       return;
     }
     if (ultimo) {
-      salvaBozza({ ...nuovo, completo: true, aggiornatoIl: new Date().toISOString() });
+      salvaProfilo({ ...nuovo, completo: true, aggiornatoIl: new Date().toISOString() });
       inModifica = false;
       passoAttuale = 0;
       avviso('Profilo salvato');

@@ -5,10 +5,12 @@
 export const CHIAVE = 'palestra-app';
 /** Copia di sicurezza dei dati illeggibili: così un salvataggio successivo non li cancella per sempre. */
 export const CHIAVE_ROVINATI = 'palestra-app-rovinati';
+/** Copia dei dati di prima dell'ultima importazione: permette di tornare indietro. */
+export const CHIAVE_PRIMA_IMPORT = 'palestra-app-prima-import';
 export const VERSIONE = 2;
 
 /** Versione del motore che genera la scheda: se la scheda salvata è più vecchia, l'app propone di aggiornarla. */
-export const VERSIONE_MOTORE = 2;
+export const VERSIONE_MOTORE = 3;
 
 /** Dati di partenza per un utente nuovo. */
 export function datiVuoti() {
@@ -103,7 +105,7 @@ export function aggiorna(modifica, memoria = memoriaPredefinita()) {
 
 /** Cancella tutti i dati dell'app. */
 export function cancellaTutto(memoria = memoriaPredefinita()) {
-  try { memoria.removeItem(CHIAVE); memoria.removeItem(CHIAVE_ROVINATI); } catch { /* niente da fare */ }
+  try { for (const k of [CHIAVE, CHIAVE_ROVINATI, CHIAVE_PRIMA_IMPORT]) memoria.removeItem(k); } catch { /* niente da fare */ }
 }
 
 // ---------- Backup ----------
@@ -125,7 +127,55 @@ export function importaJSON(testo) {
     throw new Error('Il file non sembra un backup di questa app.');
   }
   const { app, esportatoIl, ...dati } = grezzo;
-  return migra(dati);
+  if (!dati.profilo && !dati.scheda && !dati.diario?.length && !dati.pesi?.length) {
+    throw new Error('Il backup è vuoto: i dati attuali non sono stati toccati.');
+  }
+  return controlla(migra(dati));
+}
+
+const DATA = /^\d{4}-\d{2}-\d{2}$/;
+const oggetto = (x) => Boolean(x) && typeof x === 'object' && !Array.isArray(x);
+const sedutaValida = (s) => oggetto(s) && DATA.test(s.data) && Array.isArray(s.esercizi)
+  && s.esercizi.every((x) => oggetto(x) && typeof x.id === 'string' && Array.isArray(x.serie) && x.serie.every(oggetto));
+
+/** Un file danneggiato non deve sostituire dati buoni: se qualcosa non torna, l'importazione si ferma. */
+function controlla(d) {
+  const problemi = [];
+  if (d.profilo && !oggetto(d.profilo)) problemi.push('il profilo');
+  if (d.scheda && !(Array.isArray(d.scheda.giorni) && d.scheda.giorni.every((g) => oggetto(g) && Array.isArray(g.esercizi)))) problemi.push('la scheda');
+  if (!d.diario.every(sedutaValida)) problemi.push('il diario');
+  if (!d.pesi.every((p) => oggetto(p) && DATA.test(p.data) && Number.isFinite(p.kg))) problemi.push('i pesi');
+  if (!oggetto(d.impostazioni)) problemi.push('le impostazioni');
+  if (problemi.length) throw new Error(`Il file è danneggiato (${problemi.join(', ')}): i dati attuali non sono stati toccati.`);
+  return d;
+}
+
+/** Riassunto leggibile dei dati, per confrontarli prima di importare. */
+export function riassuntoDati(d) {
+  const ultima = d.diario.map((s) => s.data).sort().pop();
+  return { allenamenti: d.diario.length, pesi: d.pesi.length, profilo: Boolean(d.profilo?.completo), ultima: ultima ?? null };
+}
+
+/** Sostituisce i dati con quelli importati, tenendo una copia di quelli di prima. */
+export function sostituisciDati(nuovi, memoria = memoriaPredefinita()) {
+  try {
+    memoria.setItem(CHIAVE_PRIMA_IMPORT, memoria.getItem(CHIAVE) ?? '');
+  } catch { return false; } // senza la copia di sicurezza non si sostituisce niente
+  return salva(nuovi, memoria);
+}
+
+/** Torna ai dati di prima dell'importazione. */
+export function annullaImportazione(memoria = memoriaPredefinita()) {
+  const prima = leggiCopia(CHIAVE_PRIMA_IMPORT, memoria);
+  if (!prima) return false;
+  memoria.setItem(CHIAVE, prima);
+  memoria.removeItem(CHIAVE_PRIMA_IMPORT);
+  return true;
+}
+
+/** Testo di una copia di sicurezza, o null se non c'è. */
+export function leggiCopia(chiave, memoria = memoriaPredefinita()) {
+  try { return memoria.getItem(chiave) || null; } catch { return null; }
 }
 
 /** Nome del file di backup, es. "palestra-backup-2026-11-30.json". */

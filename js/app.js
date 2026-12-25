@@ -87,8 +87,14 @@ document.addEventListener('visibilitychange', () => {
 // Avvio
 apri();
 ripristinaTimer();
+document.documentElement.dataset.avviata = 'si'; // vedi la rete di sicurezza in index.html
+document.getElementById('non-parte').hidden = true;
 
 // Funzionamento offline: registra il service worker (percorso relativo, va bene anche su GitHub Pages)
 if ('serviceWorker' in navigator) {
+  const aggiornamento = Boolean(navigator.serviceWorker.controller); // alla prima visita non c'è niente da aggiornare
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (aggiornamento) avviso('Nuova versione pronta: la vedrai alla prossima apertura');
+  });
   navigator.serviceWorker.register('./sw.js').catch((errore) => console.warn('Service worker non registrato:', errore));
 }

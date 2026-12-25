@@ -1,5 +1,6 @@
+import { riconosciEsclusi } from '../js/nutrizione.js';
 import { test, vero, uguale } from './mini-test.js';
-import { ALIMENTI } from '../js/data/alimenti.js';
+import { ALIMENTI, alimento } from '../js/data/alimenti.js';
 import { ALLERGENI } from '../js/data/opzioni.js';
 import { pianoCalorico, generaGiornate, alimentoPermesso, avvisiGiornate } from '../js/nutrizione.js';
 
@@ -115,4 +116,23 @@ test('grammature in multipli di 5', () => {
   for (const g of generaGiornate(base, pianoCalorico(base))) {
     for (const x of g.pasti.flatMap((y) => y.alimenti)) vero(x.g % 5 === 0, `${x.id}: ${x.g}`);
   }
+});
+
+test('cibi esclusi: gruppi, singolare e plurale', () => {
+  const tolti = (testo) => riconosciEsclusi([testo]).trovati[0]?.nomi ?? [];
+  uguale(tolti('Pesce').length, 5);
+  vero(tolti('uova').includes('Albume d\'uovo') && tolti('uovo').includes('Uova'));
+  uguale(tolti('zucchina'), ['Zucchine']);
+  uguale(tolti('broccolo'), ['Broccoli']);
+  uguale(tolti('fungo'), ['Funghi champignon']);
+  uguale(tolti('pesca'), ['Pesca']);
+  uguale(tolti('mela'), ['Mela']); // non le melanzane
+  vero(tolti('latticini').includes('Skyr') && tolti('frutta secca').includes('Noci') && !tolti('frutta').includes('Noci'));
+  uguale(riconosciEsclusi(['lumache']).ignoti, ['lumache']);
+});
+
+test('con "pesce, latticini, carne" non ne compare nessuno nelle giornate', () => {
+  const p = { ...base, esclusi: ['pesce', 'latticini', 'carne'] };
+  const categorie = generaGiornate(p, pianoCalorico(p)).flatMap((g) => g.pasti.flatMap((x) => x.alimenti.map((a) => alimento(a.id).categoria)));
+  vero(categorie.length > 0 && !categorie.some((c) => ['pesce', 'latticino', 'carne'].includes(c)), categorie.join(','));
 });

@@ -45,3 +45,14 @@ test('nessun percorso assoluto (che si romperebbe su GitHub Pages)', () => {
   vero(!/(href|src)="\/(?!\/)/.test(index), 'index.html contiene un percorso che inizia con /');
   for (const i of manifest.icons) vero(i.src.startsWith('./'), i.src);
 });
+
+const elencoFile = sw.slice(sw.indexOf('const FILE = ['), sw.indexOf('];'));
+const nomi = [...elencoFile.matchAll(/'\.\/([^']+)'/g)].map((m) => m[1]);
+const contenuti = await Promise.all(nomi.map(async (f) => new Uint8Array(await (await fetch(`../${f}`, { cache: 'no-store' })).arrayBuffer())));
+const tutto = new Uint8Array(contenuti.reduce((t, c) => t + c.length, 0));
+contenuti.reduce((dove, c) => { tutto.set(c, dove); return dove + c.length; }, 0);
+const impronta = [...new Uint8Array(await crypto.subtle.digest('SHA-256', tutto))].map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 12);
+
+test('l\'impronta della versione è aggiornata (lancia: python tools/aggiorna-versione.py)', () => {
+  vero(sw.includes(`const IMPRONTA = '${impronta}'`), `in sw.js manca ${impronta}`);
+});

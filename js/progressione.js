@@ -1,7 +1,7 @@
 // progressione.js — regole del diario: suggerimento di progressione del carico, prossimo giorno, seduta nuova.
 // Logica pura: riceve dati, restituisce dati. Niente DOM, niente localStorage.
 
-import { num } from './util.js';
+import { kg as kgIT } from './util.js';
 import { REGOLE } from './regole.js';
 import { esercizio, attrezzoDiCarico } from './data/esercizi.js';
 import { settimanaDelCiclo, eScarico, eserciziScarico } from './motore-scheda.js';
@@ -47,51 +47,86 @@ function alMassimo(x, numeroSerie) {
   return tutteFatte && ripOk && rirOk;
 }
 
+const chili = (n) => `${kgIT(n)} kg`;
+
 /**
  * Suggerimento per la prossima seduta di un esercizio.
- * @returns {{ tipo: 'primo'|'aumenta'|'mantieni'|'ripetizioni'|'difficolta', kg?: number, testo: string }}
+ * Le settimane di scarico non contano: lì si lavora apposta di meno, non sono una misura dei progressi.
+ * @param {{ scarico?: boolean }} [opzioni] scarico: la seduta da preparare è in settimana di scarico
+ * @returns {{ tipo: 'primo'|'scarico'|'aumenta'|'mantieni'|'ripetizioni'|'difficolta', kg?: number, testo: string }}
  */
-export function suggerimento(diario, voceScheda) {
+export function suggerimento(diario, voceScheda, { scarico = false } = {}) {
   const e = esercizio(voceScheda.id);
-  const storico = storicoEsercizio(diario, voceScheda.id);
-  const unita = voceScheda.unita === 'secondi' ? 'secondi' : 'ripetizioni';
+  const storico = storicoEsercizio(diario.filter((s) => !s.scarico), voceScheda.id);
+  const secondi = voceScheda.unita === 'secondi';
+  const unita = secondi ? 'secondi' : 'ripetizioni';
+  const intervallo = `${voceScheda.ripMin}–${voceScheda.ripMax} ${unita}`;
+  const conPeso = Boolean(e && attrezzoDiCarico(e));
   if (!storico.length) {
-    return { tipo: 'primo', testo: `Prima volta: scegli un carico con cui arrivi a ${voceScheda.ripMin}–${voceScheda.ripMax} ${unita} lasciandone circa ${voceScheda.rir} in riserva.` };
+    const testo = secondi ? `Prima volta: tieni la posizione per ${intervallo} e fermati quando non riesci più a mantenerla bene.`
+      : conPeso ? `Prima volta: scegli un carico con cui arrivi a ${intervallo} lasciandone circa ${voceScheda.rir} in riserva.`
+        : `Prima volta: fai ${intervallo} per serie, lasciandone circa ${voceScheda.rir} in riserva.`;
+    return { tipo: 'primo', testo };
   }
   const ultima = storico[0];
   const kg = caricoSeduta(ultima);
+  if (scarico) {
+    return { tipo: 'scarico', kg: kg || undefined, testo: `Settimana di scarico: ${kg ? `stesso carico dell'ultima volta (${chili(kg)}), ` : ''}meno serie e più margine. Oggi non si aumenta: serve a recuperare.` };
+  }
+  if (conPeso && kg === 0) {
+    return { tipo: 'primo', testo: `L'ultima volta non hai scritto il carico: segnalo oggi, così la prossima volta l'app può dirti quando aumentare. Obiettivo ${intervallo}.` };
+  }
   const recenti = storico.slice(0, P.sedutePerConferma);
   const confermato = recenti.length >= P.sedutePerConferma
     && recenti.every((x) => alMassimo(x, voceScheda.serie) && caricoSeduta(x) === kg);
 
   if (confermato) {
-    if (!attrezzoDiCarico(e) || kg === 0) {
-      return { tipo: 'difficolta', testo: `Hai raggiunto ${voceScheda.ripMax} ${unita} in tutte le serie per ${P.sedutePerConferma} sedute: passa a una variante più difficile (o aggiungi un carico).` };
+    if (!conPeso) {
+      return { tipo: 'difficolta', kg: kg || undefined, testo: `Hai raggiunto ${voceScheda.ripMax} ${unita} in tutte le serie per ${P.sedutePerConferma} sedute: passa a una variante più difficile${secondi ? '' : ' (o aggiungi un carico)'}.` };
     }
     const nuovo = caricoSuccessivo(kg, e);
-    return { tipo: 'aumenta', kg: nuovo, testo: `Ottimo! Massimo raggiunto per ${P.sedutePerConferma} sedute di fila: aumenta a ${num(nuovo, nuovo % 1 ? 1 : 0)} kg e riparti da ${voceScheda.ripMin} ${unita}.` };
+    return { tipo: 'aumenta', kg: nuovo, testo: `Ottimo! Massimo raggiunto per ${P.sedutePerConferma} sedute di fila: aumenta a ${chili(nuovo)} e riparti da ${voceScheda.ripMin} ${unita}.` };
   }
-  if (alMassimo(ultima, voceScheda.serie)) {
-    return { tipo: 'mantieni', kg, testo: `Massimo raggiunto: conferma ${num(kg, kg % 1 ? 1 : 0)} kg anche questa volta; se ci riesci di nuovo, la prossima volta si aumenta.` };
-  }
+  const base = { kg: kg || undefined };
   const fatte = ultima.serie.filter((r) => r.rip > 0);
+  if (alMassimo(ultima, voceScheda.serie)) {
+    return { ...base, tipo: 'mantieni', testo: kg
+      ? `Massimo raggiunto: conferma ${chili(kg)} anche questa volta; se ci riesci di nuovo, la prossima volta si aumenta.`
+      : `Massimo raggiunto: ripeti ${voceScheda.ripMax} ${unita}; se ci riesci di nuovo, si passa a qualcosa di più difficile.` };
+  }
   if (fatte.some((r) => r.rip < ultima.ripMin)) {
-    return { tipo: 'mantieni', kg, testo: `L'ultima volta alcune serie sono rimaste sotto ${ultima.ripMin} ${unita}: mantieni ${num(kg, kg % 1 ? 1 : 0)} kg. Se succede ancora, riduci un po' il carico.` };
+    return { ...base, tipo: 'mantieni', testo: `L'ultima volta alcune serie sono rimaste sotto ${ultima.ripMin} ${unita}: ${kg
+      ? `mantieni ${chili(kg)}. Se succede ancora, riduci un po' il carico.` : 'punta ad arrivarci in tutte. Se succede ancora, scegli una variante più facile.'}` };
   }
   if (ultima.rirFatto !== undefined && ultima.rirFatto !== null && ultima.rirFatto < ultima.rir && fatte.every((r) => r.rip >= ultima.ripMax)) {
-    return { tipo: 'mantieni', kg, testo: `Hai fatto tutte le ripetizioni ma più vicino al cedimento del previsto: ripeti ${num(kg, kg % 1 ? 1 : 0)} kg.` };
+    return { ...base, tipo: 'mantieni', testo: `Hai fatto tutte le ripetizioni ma più vicino al cedimento del previsto: ripeti ${kg ? chili(kg) : 'uguale'}.` };
   }
-  return { tipo: 'ripetizioni', kg, testo: `Stesso carico (${num(kg, kg % 1 ? 1 : 0)} kg): prova ad aggiungere 1 ripetizione per serie, fino a ${voceScheda.ripMax}.` };
+  return { ...base, tipo: 'ripetizioni', testo: `${kg ? `Stesso carico (${chili(kg)}): prova ad aggiungere` : 'Prova ad aggiungere'} ${secondi ? 'qualche secondo' : '1 ripetizione'} per serie, fino a ${voceScheda.ripMax}.` };
 }
 
 /**
  * Ripetizioni (o secondi) da provare in una serie: una in più dell'ultima volta se il carico è lo stesso,
- * il minimo previsto se il carico cambia o è la prima volta. Mai fuori dall'intervallo della scheda.
+ * il minimo previsto se il carico cambia, se è la prima volta o in scarico. Mai fuori dall'intervallo della scheda.
  */
-export function obiettivoSerie(diario, voce, indice, kg) {
-  const ultima = storicoEsercizio(diario, voce.id)[0]?.serie[indice];
-  if (!ultima?.rip || (ultima.kg ?? null) !== (kg ?? null)) return voce.ripMin;
+export function obiettivoSerie(diario, voce, indice, kg, scarico = false) {
+  if (scarico) return voce.ripMin;
+  const ultima = storicoEsercizio(diario.filter((s) => !s.scarico), voce.id)[0]?.serie[indice];
+  if (!ultima?.rip || (ultima.kg || 0) !== (kg || 0)) return voce.ripMin;
   return Math.min(voce.ripMax, Math.max(voce.ripMin, ultima.rip + 1));
+}
+
+// Controllo errori di battitura (non regole scientifiche): oltre questi limiti l'app chiede conferma
+const SOSPETTO = { volteIlCarico: 1.5, chiliInPiu: 10, primaVoltaKg: 200, volteLeRipetizioni: 3 };
+
+/** Domanda da fare se una serie sembra un errore di battitura (425 invece di 42,5); null se è plausibile. */
+export function serieSospetta(diario, voce, { kg, rip }) {
+  const passati = storicoEsercizio(diario, voce.id).map(caricoSeduta);
+  const massimo = Math.max(0, ...passati);
+  if (kg > 0 && (massimo ? kg > massimo * SOSPETTO.volteIlCarico && kg > massimo + SOSPETTO.chiliInPiu : kg > SOSPETTO.primaVoltaKg)) {
+    return massimo ? `Hai scritto ${chili(kg)}, ma finora il massimo era ${chili(massimo)}.` : `Hai scritto ${chili(kg)}: è giusto?`;
+  }
+  if (rip > voce.ripMax * SOSPETTO.volteLeRipetizioni) return `Hai scritto ${rip} ${voce.unita === 'secondi' ? 'secondi' : 'ripetizioni'}: è giusto?`;
+  return null;
 }
 
 /** Indice del giorno di scheda da proporre: quello dopo l'ultimo allenamento registrato. */
@@ -112,7 +147,7 @@ export function nuovaSeduta(scheda, indiceGiorno, data, diario = []) {
     nomeGiorno: giorno.nome,
     scarico,
     esercizi: voci.map((x) => {
-      const s = suggerimento(diario, x);
+      const s = suggerimento(diario, x, { scarico });
       return {
         id: x.id,
         ruolo: x.ruolo,
@@ -122,7 +157,7 @@ export function nuovaSeduta(scheda, indiceGiorno, data, diario = []) {
         rir: x.rir,
         recupero: x.recupero,
         rirFatto: null,
-        serie: Array.from({ length: x.serie }, () => ({ kg: s.kg ?? null, rip: null })),
+        serie: Array.from({ length: x.serie }, () => ({ kg: s.kg ?? null, rip: null, fatta: false })),
       };
     }),
   };

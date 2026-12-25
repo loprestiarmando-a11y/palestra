@@ -1,18 +1,20 @@
 // sw.js — "service worker": salva i file dell'app nel dispositivo così funziona anche senza internet.
-// Strategia "prima la rete": con internet si usano sempre i file aggiornati (e se ne salva una copia);
-// senza rete, o se la rete non risponde entro 3 secondi, si usa la copia salvata.
-// In palestra il segnale è spesso debole: dopo un'attesa a vuoto, per un po' si usano SUBITO le copie salvate
-// (altrimenti ogni file aspetterebbe i suoi 3 secondi). I disegni e MediaPipe non cambiano: sempre prima la copia.
-// Se aggiungi un file all'app, aggiungilo anche a FILE (un test in tests/ lo controlla).
+//
+// Regola: una versione dell'app è TUTTA nuova o TUTTA vecchia, mai mescolata. I file si scaricano insieme
+// all'installazione (se anche uno solo non arriva, resta la versione di prima) e poi si leggono sempre dalla copia
+// salvata: l'app si apre subito anche con poco segnale. La versione nuova si scarica in sottofondo e vale dalla
+// prossima apertura (js/app.js avvisa quando è pronta).
+//
+// Il telefono capisce che c'è una versione nuova da IMPRONTA: dopo ogni modifica lancia  python tools/aggiorna-versione.py
+// Se aggiungi un file all'app, aggiungilo anche a FILE (i test controllano entrambe le cose).
 
-const CACHE = 'palestra-v11';
-// I file di MediaPipe (vendor/mediapipe, ~15 MB) NON sono in elenco: si scaricano solo se usi l'Analisi video
-// e da quel momento restano salvati automaticamente (vedi "rispondi" più sotto).
-const ATTESA_RETE_MS = 3000;
-const PAUSA_RETE_MS = 30000;
-// cache a parte, che resta quando esce una versione nuova dell'app: così i 15 MB non si riscaricano
+const IMPRONTA = 'c01b091e88bc';
+const CACHE = `palestra-${IMPRONTA}`;
+// I file di MediaPipe (vendor/mediapipe, ~15 MB) NON sono in elenco: si scaricano solo se usi l'Analisi video.
+// Stanno in una cache a parte, che resta quando esce una versione nuova dell'app: così non si riscaricano.
 const CACHE_VIDEO = 'palestra-mediapipe-0.10.14';
-let reteLentaFino = 0;
+// Sul computer di chi sviluppa si leggono sempre i file freschi (la copia salvata solo se il server è spento)
+const SVILUPPO = self.location.hostname === 'localhost';
 
 const FILE = [
   './',
@@ -145,7 +147,7 @@ self.addEventListener('activate', (evento) => {
   // elimina le copie di versioni vecchie
   evento.waitUntil(
     caches.keys()
-      .then((nomi) => Promise.all(nomi.filter((n) => n !== CACHE && n !== CACHE_VIDEO).map((n) => caches.delete(n))))
+      .then((nomi) => Promise.all(nomi.filter((n) => n.startsWith('palestra-') && n !== CACHE && n !== CACHE_VIDEO).map((n) => caches.delete(n))))
       .then(() => self.clients.claim()),
   );
 });
@@ -159,44 +161,29 @@ self.addEventListener('fetch', (evento) => {
     evento.respondWith(fetch(richiesta, { cache: 'no-store' }));
     return;
   }
-  evento.respondWith(rispondi(evento.request));
+  evento.respondWith(url.pathname.includes('/vendor/mediapipe/') ? fileVideo(richiesta) : fileApp(richiesta));
 });
 
-async function rispondi(richiesta) {
-  const video = richiesta.url.includes('/vendor/mediapipe/');
-  const cache = await caches.open(video ? CACHE_VIDEO : CACHE);
-  const fisso = video || richiesta.url.includes('/img/') || richiesta.url.includes('/icons/');
-  if (fisso || Date.now() < reteLentaFino) {
-    const copia = await cache.match(richiesta, { ignoreSearch: true });
-    if (copia) return copia;
-    if (video) {
-      // file grandi: nessun limite di tempo
-      const risposta = await fetch(richiesta);
-      if (risposta.ok) cache.put(richiesta, risposta.clone());
-      return risposta;
-    }
+async function fileApp(richiesta) {
+  const cache = await caches.open(CACHE);
+  if (SVILUPPO) {
+    try { return await fetch(richiesta.url, { cache: 'no-cache' }); } catch { /* server spento: copia salvata */ }
   }
+  const salvata = await cache.match(richiesta, { ignoreSearch: true });
+  if (salvata) return salvata;
   try {
-    // "no-cache": chiede sempre al server se il file è cambiato (evita copie vecchie del browser)
-    // (per l'apertura della pagina il browser non permette opzioni sulla richiesta originale: si usa l'indirizzo)
-    const rete = richiesta.mode === 'navigate'
-      ? fetch(richiesta.url, { cache: 'no-cache', credentials: 'same-origin' })
-      : fetch(richiesta, { cache: 'no-cache' });
-    const risposta = await conLimite(rete, ATTESA_RETE_MS);
-    if (risposta.ok) cache.put(richiesta, risposta.clone());
-    return risposta;
+    return await fetch(richiesta);
   } catch {
-    reteLentaFino = Date.now() + PAUSA_RETE_MS;
-    const salvata = await cache.match(richiesta, { ignoreSearch: true });
-    if (salvata) return salvata;
     if (richiesta.mode === 'navigate') return cache.match('./index.html');
     return new Response('', { status: 504, statusText: 'Offline' });
   }
 }
 
-function conLimite(promessa, ms) {
-  return new Promise((ok, ko) => {
-    const t = setTimeout(() => ko(new Error('rete lenta')), ms);
-    promessa.then((r) => { clearTimeout(t); ok(r); }, (e) => { clearTimeout(t); ko(e); });
-  });
+async function fileVideo(richiesta) {
+  const cache = await caches.open(CACHE_VIDEO);
+  const salvata = await cache.match(richiesta, { ignoreSearch: true });
+  if (salvata) return salvata;
+  const risposta = await fetch(richiesta);
+  if (risposta.ok) cache.put(richiesta, risposta.clone());
+  return risposta;
 }

@@ -1,13 +1,13 @@
 // oggi.js — la schermata iniziale: cosa fare oggi, in un colpo d'occhio.
 
-import { leggi, aggiorna } from './storage.js';
+import { leggi, aggiorna, leggiCopia, CHIAVE_ROVINATI } from './storage.js';
 import { esc, num, kg, oggiISO, dataIT, avviso, nomeGiorno, numeroDaTesto } from './util.js';
 import { bloccoSicurezza } from './sicurezza.js';
 import { settimanaDelCiclo, eScarico, eserciziScarico, durataSeduta } from './motore-scheda.js';
 import { prossimoGiorno } from './progressione.js';
-import { iniziaAllenamento } from './allenamento.js';
+import { iniziaAllenamento, rimastoAperto } from './allenamento.js';
 import { creaESalvaScheda } from './scheda.js';
-import { settimanaCorrente, settimaneDiFila, riassuntoSeduta } from './statistiche.js';
+import { settimanaCorrente, settimaneDiFila, riassuntoSeduta, pesoDaAggiornare } from './statistiche.js';
 import { pianoCalorico, generaGiornate, pastiDiOggi, mangiatoOggi } from './nutrizione.js';
 import { registraPeso, LIMITI_PESO } from './grafico.js';
 import { ICONE } from './icone.js';
@@ -53,7 +53,7 @@ function htmlAllenamento(scheda, dati, oggi) {
   const esercizi = bozza ? bozza.esercizi.map((x) => ({ ...x, serie: x.serie.length })) : scarico ? eserciziScarico(g.esercizi) : g.esercizi;
   return `
     <section class="card card--evidenza">
-      <span class="sopratitolo">${bozza ? 'Allenamento in corso' : 'Prossimo allenamento'}</span>
+      <span class="sopratitolo">${bozza ? (bozza.modificaId ? 'Correzione in corso' : rimastoAperto(bozza) ? `Rimasto aperto dal ${dataIT(bozza.data)}` : 'Allenamento in corso') : 'Prossimo allenamento'}</span>
       <p class="titolo-grande">${esc(nomeGiorno(g.nome))}</p>
       <div class="chips">
         <span class="chip">${ICONE.orologio}circa ${Math.round(durataSeduta(esercizi))} min</span>
@@ -104,6 +104,7 @@ function htmlCibo(profilo, dati, oggi) {
       <div class="card__testa"><h3>Cibo</h3><span class="chip">${segnati.fatti.length} di ${giornata?.pasti.length ?? 0} pasti</span></div>
       ${htmlAvanzamento('Calorie', t.kcal, piano.kcal, 'kcal', '')}
       ${htmlAvanzamento('Proteine', t.proteine, piano.proteine, 'g', 'macro--proteine')}
+      ${pesoDaAggiornare(profilo, dati.pesi ?? [], oggi) ? '<p class="msg msg--avviso">Il tuo peso è cambiato: apri il piano per ricalcolare le calorie.</p>' : ''}
       ${prossimo ? `<p class="campo__aiuto"><strong>${esc(prossimo.nome)}:</strong> ${esc(prossimo.alimenti.map((a) => `${a.nome} ${a.g} g`).join(', '))}</p>` : '<p class="campo__aiuto">Hai segnato tutti i pasti di oggi.</p>'}
       <a class="btn btn--blocco" href="#alimentazione">Apri il piano</a>
     </section>`;
@@ -121,6 +122,38 @@ function htmlPeso(pesi, oggi) {
       </form>
       <span class="errore-campo" id="o-errore" role="alert"></span>
     </section>`;
+}
+
+/** Dati illeggibili: lo si dice chiaramente, invece di far sembrare l'app vuota. */
+function htmlRecupero() {
+  return leggiCopia(CHIAVE_ROVINATI) ? `
+    <div class="msg msg--errore">
+      <p><strong>I dati salvati si sono rovinati.</strong> Ne ho tenuto una copia. Se hai un backup, importalo dal profilo.</p>
+      <a class="btn btn--blocco" href="#profilo">Vai a "I tuoi dati"</a>
+    </div>` : '';
+}
+
+/** Guida per mettere l'app nella schermata Home: solo su telefono, solo se non è già installata, si può chiudere. */
+function htmlInstalla(dati) {
+  const installata = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  if (installata || dati.impostazioni?.guidaInstallaVista || !matchMedia('(pointer: coarse)').matches) return '';
+  const iphone = /iPhone|iPad|iPod/.test(navigator.userAgent);
+  const haDati = Boolean(dati.profilo?.completo);
+  return `
+    <section class="card" data-installa>
+      <h3>Mettila nella schermata Home</h3>
+      <p>${iphone ? 'In Safari tocca <strong>Condividi</strong> e poi <strong>Aggiungi alla schermata Home</strong>.' : 'Nel menu del browser (⋮) tocca <strong>Installa app</strong> o <strong>Aggiungi a schermata Home</strong>.'}
+        Si apre come un'app e funziona senza internet.</p>
+      ${iphone ? `<p class="campo__aiuto">Fallo ${haDati ? 'presto' : 'prima del questionario'}: Safari può cancellare i dati dei siti che non apri per un po', e l'app nella Home può avere una memoria separata.${haDati ? ' Prima esporta un backup dal profilo, poi importalo nell\'app installata.' : ''}</p>` : ''}
+      <button type="button" class="btn btn--blocco" data-installa-chiudi>Ho capito</button>
+    </section>`;
+}
+
+function collegaInstalla(contenitore) {
+  contenitore.querySelector('[data-installa-chiudi]')?.addEventListener('click', () => {
+    aggiorna((d) => { d.impostazioni = { ...d.impostazioni, guidaInstallaVista: true }; });
+    contenitore.querySelector('[data-installa]').remove();
+  });
 }
 
 function serveBackup(dati, oggi) {
@@ -144,7 +177,8 @@ export function disegnaOggi(contenitore) {
   const testa = `<p class="data-oggi">${esc(data)}</p>`;
 
   if (!profilo?.completo) {
-    contenitore.innerHTML = htmlBenvenuto(Boolean(profilo)) + VOCI_UTILI;
+    contenitore.innerHTML = htmlRecupero() + htmlInstalla(dati) + htmlBenvenuto(Boolean(profilo)) + VOCI_UTILI;
+    collegaInstalla(contenitore);
     return;
   }
   if (bloccoSicurezza(profilo).bloccato) {
@@ -163,6 +197,7 @@ export function disegnaOggi(contenitore) {
 
   contenitore.innerHTML = `
     ${testa}
+    ${htmlRecupero()}${htmlInstalla(dati)}
     ${daAggiornare ? '<p class="msg msg--avviso">Hai cambiato il profilo: <a href="#scheda">aggiorna la scheda</a> per usare le nuove risposte.</p>' : ''}
     <div class="colonne">
       ${htmlAllenamento(scheda, dati, oggi)}
@@ -173,6 +208,7 @@ export function disegnaOggi(contenitore) {
     ${serveBackup(dati, oggi) ? `<p class="msg msg--neutro">I tuoi dati stanno solo su questo dispositivo. <a href="#profilo">Esporta un backup</a> per non perderli.</p>` : ''}
     ${VOCI_UTILI}`;
 
+  collegaInstalla(contenitore);
   contenitore.querySelector('[data-inizia]')?.addEventListener('click', (ev) => {
     iniziaAllenamento(Number(ev.currentTarget.dataset.inizia));
     location.hash = '#diario';

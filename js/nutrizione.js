@@ -180,6 +180,43 @@ export function integratori(p, piano) {
 // Giornate di esempio
 // =====================================================================
 
+// Parole comuni che indicano un gruppo di alimenti: categorie del database o elenco di id
+const GRUPPI = {
+  carne: ['carne'], pesce: ['pesce'], latticini: ['latticino'], latticino: ['latticino'], uova: ['uova'], uovo: ['uova'],
+  verdura: ['verdura'], verdure: ['verdura'], frutta: ['frutta'], 'frutta secca': ['frutta_secca'], legumi: ['legumi'], cereali: ['cereali'],
+  formaggio: ['ricotta', 'mozzarella', 'parmigiano', 'fiocchi_latte'], formaggi: ['ricotta', 'mozzarella', 'parmigiano', 'fiocchi_latte'],
+  maiale: ['maiale', 'prosciutto_crudo'], salumi: ['bresaola', 'prosciutto_crudo'], affettati: ['bresaola', 'prosciutto_crudo'],
+  'carne rossa': ['manzo', 'maiale', 'bresaola', 'prosciutto_crudo'], 'carne bianca': ['pollo', 'tacchino'],
+  crostacei: ['gamberi'], molluschi: ['cozze'], soia: ['tofu', 'tempeh', 'edamame', 'bevanda_soia', 'yogurt_soia'],
+};
+
+const senzaAccenti = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+/** Radice di una parola: "broccolo" e "broccoli", "fungo" e "funghi" diventano uguali. */
+const radice = (parola) => (parola.length < 4 ? parola : parola.replace(/[aeiou]+$/, '').replace(/([cg])h$/, '$1'));
+const radici = (testo) => senzaAccenti(testo).split(/[^a-z0-9]+/).filter((w) => w.length > 2).map(radice);
+
+/** Il testo scritto dall'utente ("pesce", "zucchina", "uova") indica questo alimento? */
+export function esclusoDa(cibo, testo) {
+  const t = senzaAccenti(testo ?? '');
+  if (!t) return false;
+  if (Object.hasOwn(GRUPPI, t)) return GRUPPI[t].some((x) => x === cibo.categoria || x === cibo.id);
+  // pezzi di parola solo se abbastanza lunghi: "mela" non deve togliere le melanzane
+  if (t.length > 4 && senzaAccenti(cibo.nome).includes(t)) return true;
+  const nel = radici(cibo.nome);
+  const cercate = radici(t);
+  return cercate.length > 0 && cercate.every((r) => nel.includes(r));
+}
+
+/** Cosa succede con le parole scritte: { trovati: [{ testo, nomi }], ignoti: [testo] }. */
+export function riconosciEsclusi(elenco) {
+  const esito = { trovati: [], ignoti: [] };
+  for (const testo of elenco) {
+    const nomi = ALIMENTI.filter((c) => esclusoDa(c, testo)).map((c) => c.nome);
+    if (nomi.length) esito.trovati.push({ testo, nomi }); else esito.ignoti.push(testo);
+  }
+  return esito;
+}
+
 /** L'alimento rispetta dieta, allergie, intolleranze e cibi esclusi del profilo? */
 export function alimentoPermesso(cibo, p) {
   if (p.dieta === 'vegano' && !cibo.vegano) return false;
@@ -188,9 +225,7 @@ export function alimentoPermesso(cibo, p) {
   const intolleranze = p.intolleranze ?? [];
   if (intolleranze.includes('lattosio') && cibo.lattosio) return false;
   if (intolleranze.includes('glutine') && cibo.glutine) return false;
-  const nome = cibo.nome.toLowerCase();
-  if ((p.esclusi ?? []).some((t) => t && (nome.includes(t) || cibo.id.includes(t)))) return false;
-  return true;
+  return !(p.esclusi ?? []).some((t) => esclusoDa(cibo, t));
 }
 
 // Struttura dei pasti: quali "ruoli" di alimento compaiono in ogni pasto

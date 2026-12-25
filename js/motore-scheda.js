@@ -213,7 +213,8 @@ function scegliEsercizio(s, profilo, usatiOggi, usatiSettimana) {
     if (e.primari[0] === s.muscolo) p += 1;
     p -= 2 * (usatiSettimana.get(e.id) ?? 0);
     if (forza && s.ruolo === 'fondamentale' && e.attrezzi.includes('bilanciere')) p += 2;
-    if (haPesi && s.ruolo === 'fondamentale' && e.attrezzi.every((a) => a === 'corpo_libero')) p -= 1;
+    // con i pesi a disposizione, l'esercizio principale dev'essere uno a cui si può aggiungere carico un po' alla volta
+    if (haPesi && s.ruolo === 'fondamentale' && e.attrezzi.every((a) => a === 'corpo_libero' || a === 'elastici')) p -= 4;
     if (profilo.esperienza === 'principiante' || profilo.obiettivo === 'salute' || eAnziano(profilo)) p -= e.difficolta - 1;
     return p;
   };

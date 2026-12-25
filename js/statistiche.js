@@ -161,6 +161,15 @@ export function tendenzaPeso(pesi, oggi) {
   return arrotonda((sopra / sotto) * 7, 2);
 }
 
+/** Peso medio recente da proporre per il piano se è lontano da quello del profilo; altrimenti null. */
+export function pesoDaAggiornare(profilo, pesi, oggi) {
+  const media = mediaMobile(pesi).pop();
+  if (!media || media.data < spostaData(oggi, -PESO.giorniTendenza)) return null; // misura troppo vecchia
+  if (profilo.aggiornatoIl && String(profilo.aggiornatoIl).slice(0, 10) > media.data) return null; // profilo più recente
+  const kg = arrotonda(media.valore);
+  return Math.abs(kg - profilo.peso) >= REGOLE.nutrizione.aggiornaPeso ? kg : null;
+}
+
 /** Dischi da mettere su OGNI lato del bilanciere. "resto" = chili per lato che non si possono comporre. */
 export function dischiPerLato(kg, barra = REGOLE.allenamento.bilanciere.pesiBarraKg[0]) {
   if (!(kg >= barra)) return null;

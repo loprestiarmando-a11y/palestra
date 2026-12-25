@@ -131,3 +131,15 @@ test('volumeSettimanale conta 0,5 per i muscoli secondari', () => {
   uguale(v.petto, 4);
   uguale(v.tricipiti, 2);
 });
+
+test('con tutti gli attrezzi, l\'esercizio principale non è mai con elastici o a corpo libero', () => {
+  for (const esperienza of ['principiante', 'intermedio', 'avanzato']) {
+    for (const giorni of [2, 3, 4]) {
+      for (const g of generaScheda({ ...base, esperienza, giorni, attrezzi: TUTTI }).giorni) {
+        for (const x of g.esercizi.filter((y) => y.ruolo === 'fondamentale')) {
+          vero(!esercizio(x.id).attrezzi.every((a) => a === 'corpo_libero' || a === 'elastici'), `${esperienza} ${giorni}: ${x.id}`);
+        }
+      }
+    }
+  }
+});

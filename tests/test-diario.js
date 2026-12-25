@@ -1,5 +1,5 @@
 import { test, vero, uguale } from './mini-test.js';
-import { suggerimento, caricoSuccessivo, incrementoPer, prossimoGiorno, nuovaSeduta, storicoEsercizio, obiettivoSerie } from '../js/progressione.js';
+import { suggerimento, caricoSuccessivo, incrementoPer, prossimoGiorno, nuovaSeduta, storicoEsercizio, obiettivoSerie, serieSospetta } from '../js/progressione.js';
 import { esercizio } from '../js/data/esercizi.js';
 
 // Voce di scheda di esempio: panca con manubri 3 × 8–12, RIR 2
@@ -99,4 +99,42 @@ test('obiettivo di una serie: +1 ripetizione a pari carico, minimo se il carico 
   uguale(obiettivoSerie(diario, panca, 2, 20), 8);  // sotto il minimo → minimo
   uguale(obiettivoSerie(diario, panca, 0, 21), 8);  // carico nuovo → si riparte dal minimo
   uguale(obiettivoSerie([], panca, 0, null), 8);
+});
+
+const scarica = (s) => ({ ...s, scarico: true });
+
+test('scarico: mai "aumenta", stesso carico dell\'ultima settimana normale', () => {
+  const diario = [seduta('2026-01-05', 20, [12, 12, 12], 2), seduta('2026-01-08', 20, [12, 12, 12], 2)];
+  const s = suggerimento(diario, panca, { scarico: true });
+  uguale([s.tipo, s.kg], ['scarico', 20]);
+  uguale(obiettivoSerie(diario, panca, 0, 20, true), 8);
+});
+
+test('le sedute di scarico non contano per la progressione', () => {
+  // una sola seduta normale al massimo + una di scarico al massimo: non bastano per aumentare
+  uguale(suggerimento([seduta('2026-01-05', 20, [12, 12, 12], 2), scarica(seduta('2026-01-08', 20, [12]))], panca).tipo, 'mantieni');
+  // carico alleggerito in scarico: dopo si riparte da quello normale
+  uguale(suggerimento([seduta('2026-01-05', 20, [10, 10, 10]), scarica(seduta('2026-01-08', 12, [8]))], panca).kg, 20);
+});
+
+test('carico non scritto o corpo libero: mai "0 kg" nei consigli', () => {
+  const p = { id: 'piegamenti', serie: 3, ripMin: 8, ripMax: 12, rir: 2, unita: 'ripetizioni' };
+  for (const rip of [[10, 10, 10], [12, 12, 12], [5, 5, 5]]) {
+    vero(!suggerimento([seduta('2026-01-05', null, rip)], panca).testo.includes('0 kg'));
+    vero(!suggerimento([seduta('2026-01-05', null, rip, null, p)], p).testo.includes('kg'));
+  }
+});
+
+test('esercizi a tempo: si parla di secondi e posizione, non di carico', () => {
+  const plank = { id: 'plank', serie: 3, ripMin: 20, ripMax: 45, rir: 2, unita: 'secondi' };
+  const testo = suggerimento([], plank).testo;
+  vero(testo.includes('secondi') && !testo.includes('carico') && !testo.includes('riserva'));
+});
+
+test('errori di battitura: 425 kg o 100 ripetizioni sono sospetti, un aumento normale no', () => {
+  const diario = [seduta('2026-01-05', 40, [10, 10, 10])];
+  vero(serieSospetta(diario, panca, { kg: 425, rip: 10 }));
+  vero(serieSospetta(diario, panca, { kg: 40, rip: 100 }));
+  uguale(serieSospetta(diario, panca, { kg: 45, rip: 12 }), null);
+  uguale(serieSospetta([], panca, { kg: 60, rip: 10 }), null);
 });

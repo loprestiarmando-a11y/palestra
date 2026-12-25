@@ -66,6 +66,7 @@ js/perche.js          riquadro "Perché?" con regole e fonti
 js/icone.js           piccole icone SVG disegnate a mano
 docs/FONTI.md         generato da linee-guida.json (python tools/genera-fonti.py)
 manifest.json, sw.js  installazione su telefono e funzionamento offline
+tools/aggiorna-versione.py  scrive in sw.js l'impronta dei file: senza, i telefoni non ricevono la versione nuova
 ```
 - JavaScript con **moduli ES** (`import`/`export`). Per questo l'app si prova con un server locale (`python -m http.server`), non aprendo il file con doppio clic.
 - **Logica separata dall'interfaccia**: i calcoli (scheda, nutrizione, progressione) sono funzioni pure che ricevono dati e restituiscono dati, così si possono testare.
@@ -86,13 +87,14 @@ manifest.json, sw.js  installazione su telefono e funzionamento offline
 
 ## Dati (localStorage)
 - Una sola chiave: `palestra-app`, che contiene un oggetto con un campo `versione`.
-  (Se i dati sono illeggibili se ne salva una copia in `palestra-app-rovinati`, per non perderli.)
+  (Se i dati sono illeggibili se ne salva una copia in `palestra-app-rovinati`, per non perderli. Prima di un'importazione i dati di prima vanno in `palestra-app-prima-import`, per poter tornare indietro.)
 - Se cambia la struttura dei dati, si scrive una **migrazione** dalla versione vecchia: i dati dell'utente non si perdono mai.
 - Leggere sempre con `try/catch`: dati rovinati non devono bloccare l'app.
 
 ## Come si lavora
 - Si segue `PLAN.md` **una fase alla volta**. Una fase è finita solo quando la sua verifica è superata.
 - Dopo ogni fase: test in `tests/test.html` verdi (se la fase ha logica) + prova nel browser in vista telefono (375 px).
+- Dopo ogni modifica all'app e prima del commit: `python tools/aggiorna-versione.py` (se lo dimentichi un test diventa rosso).
 - Alla fine di ogni fase: un **commit git** con messaggio in italiano che descrive la fase.
 - Segna in `PLAN.md` le fasi completate (`[x]`).
 - Modifiche piccole e mirate: non riscrivere file interi senza motivo.

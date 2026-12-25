@@ -1267,6 +1267,15 @@
       "fonti": [],
       "affidabilita": "pratico",
       "spiegazione": "Il peso cambia ogni giorno per acqua e cibo. L'app mostra la media degli ultimi 7 giorni e calcola la tendenza sulle ultime 4 settimane, solo se ci sono almeno 4 misure in 2 settimane."
+    },
+    {
+      "id": "nutrizione.aggiornaPeso",
+      "valore": 2,
+      "unita": "kg di differenza",
+      "siApplicaA": "proposta di aggiornare il piano alimentare",
+      "fonti": [],
+      "affidabilita": "pratico",
+      "spiegazione": "Le calorie si calcolano dal peso del profilo. Se la media degli ultimi 7 giorni se ne allontana di almeno 2 kg (più degli alti e bassi quotidiani), l'app propone di ricalcolare il piano. Decidi sempre tu."
     }
   ]
 }

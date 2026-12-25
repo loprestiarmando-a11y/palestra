@@ -3,12 +3,13 @@
 // Ogni numero ha il suo "Perché?" con la regola e la fonte (knowledge base).
 
 import { leggi, aggiorna } from './storage.js';
-import { esc, num, oggiISO, finestra } from './util.js';
+import { esc, num, kg, oggiISO, finestra, avviso } from './util.js';
 import { htmlAvanzamento } from './oggi.js';
 import { ICONE } from './icone.js';
 import { pianoCalorico, generaGiornate, avvisiGiornate, integratori, sostitutiAlimento, baseSostituzione, listaSpesa, pastiDiOggi, mangiatoOggi } from './nutrizione.js';
 import { REGOLE } from './regole.js';
 import { bloccoSicurezza } from './sicurezza.js';
+import { pesoDaAggiornare } from './statistiche.js';
 import { htmlPerche } from './perche.js';
 
 const NOMI_OBIETTIVO = {
@@ -89,18 +90,31 @@ function quantita(g) {
   return g >= 1000 ? `${num(g / 1000, 1)} kg` : `${num(g)} g`;
 }
 
-async function mostraSpesa(giornate, giorni = 7) {
-  const gruppi = listaSpesa(giornate, giorni);
-  const scelta = await finestra(`
+const GIORNI_SPESA = [3, 5, 7];
+
+/** Lista della spesa: giorni e spunte restano salvati, così si può chiudere e riaprire mentre si gira tra gli scaffali. */
+async function mostraSpesa(giornate) {
+  const salva = (spesa) => aggiorna((d) => { d.impostazioni = { ...d.impostazioni, spesa }; });
+  const spesa = { giorni: 7, presi: [], ...leggi().impostazioni?.spesa };
+  const gruppi = listaSpesa(giornate, spesa.giorni);
+  const promessa = finestra(`
     <h3>Lista della spesa</h3>
     <div class="segmenti" role="group" aria-label="Per quanti giorni">
-      ${[3, 5, 7].map((n) => `<button value="${n}" aria-pressed="${n === giorni}">${n} giorni</button>`).join('')}
+      ${GIORNI_SPESA.map((n) => `<button value="${n}" aria-pressed="${n === spesa.giorni}">${n} giorni</button>`).join('')}
     </div>
-    <p class="campo__aiuto">Le ${giornate.length} giornate di esempio ripetute per ${giorni} giorni, per una persona. Pesi a crudo e senza scarti: compra un po' di più di verdura e frutta da sbucciare.</p>
+    <p class="campo__aiuto">Le ${giornate.length} giornate di esempio ripetute per ${spesa.giorni} giorni, per una persona. Pesi a crudo e senza scarti: compra un po' di più di verdura e frutta da sbucciare.</p>
     ${gruppi.map((g) => `<h4>${NOMI_CATEGORIE[g.categoria] ?? esc(g.categoria)}</h4>
-      <div class="spesa">${g.voci.map((v) => `<label><input type="checkbox"><span>${esc(v.nome)}</span><strong>${quantita(v.g)}</strong></label>`).join('')}</div>`).join('')}
-    <div class="riga-pulsanti riga-pulsanti--fissa"><button class="btn btn--primario" value="">Chiudi</button></div>`, 'Lista della spesa');
-  if (scelta) await mostraSpesa(giornate, Number(scelta));
+      <div class="spesa">${g.voci.map((v) => `<label><input type="checkbox" value="${v.id}" ${spesa.presi.includes(v.id) ? 'checked' : ''}><span>${esc(v.nome)}</span><strong>${quantita(v.g)}</strong></label>`).join('')}</div>`).join('')}
+    <div class="riga-pulsanti riga-pulsanti--fissa"><button class="btn" value="azzera">Ricomincia</button><button class="btn btn--primario" value="">Chiudi</button></div>`, 'Lista della spesa');
+  const box = document.querySelector('dialog[open]');
+  box.addEventListener('change', () => {
+    spesa.presi = [...box.querySelectorAll('.spesa :checked')].map((c) => c.value);
+    salva(spesa);
+  });
+  const scelta = await promessa;
+  if (!scelta) return;
+  salva(scelta === 'azzera' ? { ...spesa, presi: [] } : { ...spesa, giorni: Number(scelta) });
+  await mostraSpesa(giornate);
 }
 
 function htmlIntegratori(lista) {
@@ -189,9 +203,15 @@ export function disegnaAlimentazione(contenitore) {
   const segnati = pastiDiOggi(dati.impostazioni?.pastiOggi, oggiISO(), giornate.length);
   const avvisi = [...piano.avvisi, ...avvisiGiornate(giornate, piano)];
   const variazione = piano.variazioneSettimanaleKg;
+  const pesoNuovo = pesoDaAggiornare(profilo, dati.pesi ?? [], oggiISO());
   const perche = piano.perche;
 
   contenitore.innerHTML = `
+    ${pesoNuovo ? `<div class="msg msg--avviso">
+      <p>Il tuo peso medio è <strong>${kg(pesoNuovo)} kg</strong>, ma il piano è calcolato su ${kg(profilo.peso)} kg.</p>
+      <button type="button" class="btn btn--primario btn--blocco" data-peso-nuovo>Ricalcola con ${kg(pesoNuovo)} kg</button>
+      ${htmlPerche(['nutrizione.aggiornaPeso'])}
+    </div>` : ''}
     <div class="card card--evidenza piano">
       <span class="sopratitolo">Il tuo obiettivo giornaliero</span>
       <p class="piano__kcal"><strong>${num(piano.kcal)}</strong> kcal al giorno</p>
@@ -252,5 +272,11 @@ export function disegnaAlimentazione(contenitore) {
       segna({ ...segnati, fatti }, `[data-pasto="${i}"]`);
     });
   }
+  contenitore.querySelector('[data-peso-nuovo]')?.addEventListener('click', () => {
+    // la scheda non dipende dal peso: "aggiornatoIl" non cambia, così non viene proposta di rifarla
+    aggiorna((d) => { d.profilo = { ...d.profilo, peso: pesoNuovo }; });
+    avviso('Piano ricalcolato');
+    disegnaAlimentazione(contenitore);
+  });
   contenitore.querySelector('[data-spesa]')?.addEventListener('click', () => mostraSpesa(giornate));
 }

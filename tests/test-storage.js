@@ -1,5 +1,5 @@
 import { test, uguale, vero, lancia, memoriaFinta } from './mini-test.js';
-import { CHIAVE, VERSIONE, datiVuoti, leggi, salva, aggiorna, migra, esportaJSON, importaJSON, cancellaTutto, nomeFileBackup, CHIAVE_ROVINATI } from '../js/storage.js';
+import { CHIAVE, VERSIONE, datiVuoti, leggi, salva, aggiorna, migra, esportaJSON, importaJSON, cancellaTutto, nomeFileBackup, CHIAVE_ROVINATI, sostituisciDati, annullaImportazione } from '../js/storage.js';
 
 test('memoria vuota → dati vuoti con versione', () => {
   const d = leggi(memoriaFinta());
@@ -91,4 +91,23 @@ test('dati illeggibili: se ne tiene una copia, così il salvataggio successivo n
   const m = memoriaFinta({ 'palestra-app': '{rotto' });
   leggi(m);
   uguale(m.getItem(CHIAVE_ROVINATI), '{rotto');
+});
+
+test('backup vuoto o danneggiato: rifiutato, così non sostituisce dati buoni', () => {
+  const file = (d) => JSON.stringify({ app: 'palestra', versione: 2, ...d });
+  lancia(() => importaJSON(file({})));
+  lancia(() => importaJSON(file({ diario: [{ data: '2026-01-01' }] })));
+  lancia(() => importaJSON(file({ diario: [{ data: 'ieri', esercizi: [] }] })));
+  lancia(() => importaJSON(file({ pesi: [{ data: '2026-01-01', kg: 'x' }] })));
+  uguale(importaJSON(file({ diario: [{ data: '2026-01-01', esercizi: [{ id: 'plank', serie: [{ kg: null, rip: 30 }] }] }] })).diario.length, 1);
+});
+
+test('dopo un\'importazione si può tornare ai dati di prima', () => {
+  const m = memoriaFinta();
+  salva({ ...datiVuoti(), profilo: { eta: 30 } }, m);
+  vero(sostituisciDati({ ...datiVuoti(), profilo: { eta: 50 } }, m));
+  uguale(leggi(m).profilo.eta, 50);
+  vero(annullaImportazione(m));
+  uguale(leggi(m).profilo.eta, 30);
+  uguale(annullaImportazione(m), false);
 });

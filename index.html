@@ -108,6 +108,24 @@
     </a>
   </nav>
 
+  <!-- Rete di sicurezza: se l'app non parte (es. un file non è arrivato) si dice cosa fare invece di restare vuoti -->
+  <div id="non-parte" class="msg msg--avviso" role="alert" hidden>
+    <p><strong>L'app ci mette troppo a partire.</strong> I tuoi dati sono al sicuro sul telefono. Controlla la connessione e riprova.</p>
+    <button type="button" class="btn btn--primario btn--blocco">Ricarica</button>
+  </div>
+  <script>
+    (function () {
+      var box = document.getElementById('non-parte');
+      setTimeout(function () { if (!document.documentElement.dataset.avviata) box.hidden = false; }, 10000);
+      box.querySelector('button').onclick = function () {
+        // con la rete: si buttano le copie dei FILE dell'app (mai i dati) e si riscarica tutto
+        var pulisci = navigator.onLine && window.caches
+          ? caches.keys().then(function (n) { return Promise.all(n.filter(function (x) { return x.indexOf('mediapipe') < 0; }).map(function (x) { return caches.delete(x); })); })
+          : Promise.resolve();
+        pulisci.catch(function () {}).then(function () { location.reload(); });
+      };
+    })();
+  </script>
   <script type="module" src="./js/app.js"></script>
 </body>
 </html>
